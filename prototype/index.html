@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>비가 오는 제주엔 · 플랜B 가이드 프로토타입</title>
+<meta name="claude:search" content="제주 여행 중 비·강풍이 올 때 갈 만한 실내 중심 장소를 코스로 짜주는 모바일 웹 프로토타입. 동행, 날씨, 시간, 이동수단을 버튼으로 고르면 시간대별 코스 카드가 나오고, 더 한적하게나 아이 동반으로 다시 추천받거나 텍스트로 복사할 수 있다. 제주 바다색과 귤색을 쓴 카드형 화면. 여행 플랜B 추천기, 날씨 맞춤 코스 생성기라고도 부를 수 있다.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#1f7a8c; --sea-dark:#14525e; --sea-soft:#e3f1f3;
+  --tang:#f28a2e; --tang-soft:#fff1e3;
+  --stone:#5b6670; --ink:#1d2a30; --bg:#f4f7f6; --card:#ffffff; --line:#dbe5e5;
+  --hero1:#1f7a8c; --hero2:#14525e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 18px 24px}
+header{padding:28px 0 14px;display:flex;align-items:center;gap:12px}
+header .mark{width:44px;height:44px;flex:none}
+header h1{font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--sea-dark);line-height:1.2}
+header p{font-size:13px;color:var(--stone)}
+.hero{background:linear-gradient(160deg,var(--hero1) 0%,var(--hero2) 100%);color:#fff;border-radius:20px;padding:20px 20px 22px;margin:6px 0 22px;position:relative;overflow:hidden}
+.hero p{font-size:13px;opacity:.92;margin-top:12px;position:relative}
+.deco{position:absolute;right:-6px;top:-6px;width:120px;opacity:.28;display:none}
+.d-rain{display:block}
+:root[data-wx="sun"] .d-rain,:root[data-wx="fog"] .d-rain{display:none}
+:root[data-wx="sun"] .d-sun{display:block;opacity:.95}
+:root[data-wx="fog"] .d-fog{display:block}
+.guide{display:flex;gap:12px;align-items:center;position:relative}
+.char{width:56px;height:56px;flex:none}
+.bubble{background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.4}
+.cta{position:sticky;bottom:0;padding:18px 0 20px;background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rtag{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sea-soft);color:var(--sea-dark)}
+.rtag[data-r="제주시"]{background:#DCEFF2;color:#0F4C59}
+.rtag[data-r="서쪽"]{background:#E5F0DD;color:#2F5A1E}
+.rtag[data-r="동쪽"]{background:#FBE7D3;color:#8A4306}
+.rtag[data-r="서귀포"]{background:#EADFF5;color:#4F2B7A}
+.group{margin-bottom:20px}
+.group h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--sea-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;min-height:52px}
+.btn.primary{background:var(--tang);color:#fff;margin-top:0}
+.btn.primary:disabled{background:#cfd8d8;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--sea-dark);border:1.5px solid var(--line);font-size:15px;padding:12px}
+.screen{display:none}
+.screen.on{display:block}
+.loading{text-align:center;padding:90px 0}
+.loading svg{width:72px;height:72px;animation:bob 1.1s ease-in-out infinite}
+.loading p{margin-top:18px;font-weight:700;color:var(--sea-dark)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.loading svg{animation:none}}
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tag{background:var(--sea-soft);color:var(--sea-dark);font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tag.mod{background:var(--tang-soft);color:#a8540a}
+.lead{font-size:14px;color:var(--stone);margin-bottom:14px}
+.timeline{position:relative;padding-left:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card .time{font-size:12.5px;font-weight:700;color:#b4570f}
+.card h4{font-size:18px;font-weight:900;margin:2px 0 4px;letter-spacing:-.01em}
+.card .meta{font-size:12.5px;color:var(--stone);margin-bottom:8px}
+.card .why{font-size:14.5px}
+.card .tip{margin-top:10px;background:var(--tang-soft);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.card .tip b{color:#a8540a}
+.card a.map{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--sea);text-decoration:none;border-bottom:2px solid var(--sea-soft)}
+.move{font-size:12.5px;color:var(--stone);text-align:center;margin:-2px 0 10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 8px}
+.actions .wide{grid-column:1/-1}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{margin-top:26px;font-size:12px;color:var(--stone);border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <svg class="mark" viewBox="0 0 48 48" aria-hidden="true">
+      <circle cx="24" cy="27" r="16" fill="#f28a2e"/>
+      <path d="M24 11c0-4 3-7 7-7-1 4-3 6-7 7z" fill="#3f8f4f"/>
+      <circle cx="18" cy="25" r="2" fill="#1d2a30"/><circle cx="30" cy="25" r="2" fill="#1d2a30"/>
+      <path d="M19 32q5 4 10 0" stroke="#1d2a30" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <h1>비가 오는 제주엔</h1>
+      <p>제주 날씨 맞춤 플랜B 가이드</p>
+    </div>
+  </header>
+
+  <!-- 1. 입력 화면 -->
+  <section id="s-input" class="screen on" aria-label="조건 선택">
+    <div class="hero">
+      <svg class="deco d-rain" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#fff" stroke-width="5" stroke-linecap="round"><line x1="30" y1="20" x2="20" y2="48"/><line x1="62" y1="10" x2="52" y2="38"/><line x1="94" y1="24" x2="84" y2="52"/><line x1="46" y1="58" x2="36" y2="86"/><line x1="80" y1="66" x2="70" y2="94"/></g></svg>
+      <svg class="deco d-sun" viewBox="0 0 120 120" aria-hidden="true"><circle cx="66" cy="54" r="20" fill="#FFD166"/><g stroke="#FFD166" stroke-width="5" stroke-linecap="round"><line x1="66" y1="16" x2="66" y2="26"/><line x1="66" y1="82" x2="66" y2="92"/><line x1="28" y1="54" x2="38" y2="54"/><line x1="94" y1="54" x2="104" y2="54"/><line x1="39" y1="27" x2="46" y2="34"/><line x1="86" y1="74" x2="93" y2="81"/><line x1="93" y1="27" x2="86" y2="34"/><line x1="46" y1="74" x2="39" y2="81"/></g></svg>
+      <svg class="deco d-fog" viewBox="0 0 120 120" aria-hidden="true"><g stroke="#fff" stroke-width="7" stroke-linecap="round"><line x1="20" y1="40" x2="100" y2="40"/><line x1="36" y1="62" x2="112" y2="62"/><line x1="14" y1="84" x2="88" y2="84"/></g></svg>
+      <div class="guide">
+        <svg class="char" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="27" r="16" fill="#f28a2e"/>
+          <path d="M24 11c0-4 3-7 7-7-1 4-3 6-7 7z" fill="#3f8f4f"/>
+          <circle cx="18" cy="25" r="2" fill="#1d2a30"/><circle cx="30" cy="25" r="2" fill="#1d2a30"/>
+          <path d="M19 32q5 4 10 0" stroke="#1d2a30" stroke-width="2" fill="none" stroke-linecap="round"/>
+        </svg>
+        <div class="bubble" id="bubble" aria-live="polite">혼저 옵서예! 오늘 날씨부터 골라 주세요.</div>
+      </div>
+      <p>조건만 고르면 반나절 코스를 짜드려요.</p>
+    </div>
+
+    <div class="group"><h3>누구랑 가요?</h3><div class="chips" data-key="who"></div></div>
+    <div class="group"><h3>오늘 날씨는요? <span style="font-weight:400;color:var(--stone);font-size:12.5px">(여러 개 선택 가능)</span></h3><div class="chips" data-key="weather"></div></div>
+    <div class="group"><h3>얼마나 돌아다닐까요?</h3><div class="chips" data-key="time"></div></div>
+    <div class="group"><h3>이동수단은요?</h3><div class="chips" data-key="move"></div></div>
+
+    <div class="cta"><button class="btn primary" id="go" disabled>코스 짜기</button></div>
+  </section>
+
+  <!-- 2. 로딩 -->
+  <section id="s-loading" class="screen" aria-live="polite" aria-label="코스 생성 중">
+    <div class="loading">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="27" r="16" fill="#f28a2e"/>
+        <path d="M24 11c0-4 3-7 7-7-1 4-3 6-7 7z" fill="#3f8f4f"/>
+        <circle cx="18" cy="25" r="2" fill="#1d2a30"/><circle cx="30" cy="25" r="2" fill="#1d2a30"/>
+        <path d="M19 32q5 4 10 0" stroke="#1d2a30" stroke-width="2" fill="none" stroke-linecap="round"/>
+      </svg>
+      <p id="loadmsg">비 오는 날엔 이쪽이지…</p>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section id="s-result" class="screen" aria-label="추천 코스">
+    <div class="summary" id="summary"></div>
+    <p class="lead" id="lead"></p>
+    <div class="timeline" id="timeline"></div>
+    <div class="actions">
+      <button class="btn ghost" data-mod="quiet">더 한적하게</button>
+      <button class="btn ghost" data-mod="kids">아이 동반</button>
+      <button class="btn ghost" data-mod="again">다른 코스</button>
+      <button class="btn ghost" id="copy">텍스트 복사</button>
+      <button class="btn ghost wide" id="reset">조건 다시 고르기</button>
+    </div>
+  </section>
+
+  <footer>
+    프로토타입 · 장소 정보(소요시간·팁 포함)는 샘플입니다. 실제 이용 전에 운영 여부와 휴관일을 확인하세요. 추천은 규칙 기반이며 AI 연동은 다음 단계에서 붙입니다.
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ---------- 장소 데이터 (기획서 5.3 후보, 소요시간·팁은 샘플) ----------
+const PLACES = [
+  {name:"국립제주박물관",type:"박물관",indoor:"실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"제주시",quiet:true,tip:"제주 역사 입문용으로 좋아요. 첫 곳으로 넣기 편합니다."},
+  {name:"제주도립미술관",type:"미술관",indoor:"실내",who:["커플","혼자","친구"],dur:1.5,region:"제주시",quiet:true,tip:"전시가 바뀌니 가기 전에 현재 전시를 확인해 보세요."},
+  {name:"제주4·3평화기념관",type:"박물관",indoor:"실내",who:["혼자","가족","친구"],dur:1.5,region:"제주시",quiet:true,tip:"차분히 둘러볼 시간이 필요한 곳이라 일정에 여유를 두세요."},
+  {name:"넥슨컴퓨터박물관",type:"체험",indoor:"실내",who:["가족","친구"],dur:1.5,region:"제주시",quiet:false,tip:"직접 해보는 전시가 많아 아이와 친구끼리 가기 좋아요."},
+  {name:"동문시장",type:"시장",indoor:"반실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"제주시",quiet:false,tip:"출출할 때 간식 투어를 넣기 좋은 곳이에요."},
+  {name:"본태박물관",type:"박물관",indoor:"실내",who:["커플","혼자","친구"],dur:2,region:"서쪽",quiet:true,tip:"건물 자체가 볼거리라 사진 찍는 시간을 넉넉히 잡으세요."},
+  {name:"제주현대미술관",type:"미술관",indoor:"실내",who:["커플","혼자","친구"],dur:1.5,region:"서쪽",quiet:true,tip:"전시 관람 뒤 주변 산책은 날씨를 보고 정하세요."},
+  {name:"항공우주박물관",type:"박물관",indoor:"실내",who:["가족","친구"],dur:2,region:"서쪽",quiet:false,tip:"체험형 전시가 있어 아이 동반 일정에 잘 맞아요."},
+  {name:"오설록 티뮤지엄",type:"체험",indoor:"실내",who:["커플","가족","친구"],dur:1,region:"서쪽",quiet:false,tip:"차 한 잔 하며 쉬어가는 코스의 중간 지점으로 좋아요."},
+  {name:"아쿠아플라넷 제주",type:"수족관",indoor:"실내",who:["가족","커플"],dur:2.5,region:"동쪽",quiet:false,tip:"비 오는 날 가장 먼저 떠오르는 실내 코스라 일찍 가는 게 좋아요."},
+  {name:"이중섭미술관",type:"미술관",indoor:"실내",who:["커플","혼자"],dur:1,region:"서귀포",quiet:true,tip:"규모가 아담해서 짧게 들르기 좋습니다."},
+  {name:"테디베어뮤지엄",type:"체험",indoor:"실내",who:["가족","커플"],dur:1.5,region:"서귀포",quiet:false,tip:"사진 찍기 좋은 공간이 많아요."},
+  {name:"서귀포매일올레시장",type:"시장",indoor:"반실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"서귀포",quiet:false,tip:"식사나 간식 시간으로 끼워 넣기 좋아요."}
+];
+const NEXT = {"제주시":["동쪽","서쪽"],"서쪽":["제주시","서귀포"],"서귀포":["서쪽","동쪽"],"동쪽":["제주시","서귀포"]};
+const OPTIONS = {
+  who:["혼자","커플","가족(아이 동반)","친구"],
+  weather:["비","강풍","안개","맑음"],
+  time:["반나절","하루"],
+  move:["렌터카","버스·도보"]
+};
+const WHO_KEY = {"혼자":"혼자","커플":"커플","가족(아이 동반)":"가족","친구":"친구"};
+const LOAD_MSGS = ["비 오는 날엔 이쪽이지…","돌담 사이로 길을 찾는 중…","귤 향기 따라 코스를 짜는 중…"];
+
+const state = {who:null,weather:[],time:null,move:null};
+const hasWx = (...l)=>l.some(x=>state.weather.includes(x));
+const BUBBLES = {def:"혼저 옵서예! 오늘 날씨부터 골라 주세요.",rain:"비 와도 괜찮수다. 실내 명소로 짜 줄게요.",fog:"안개 낀 날엔 천천히, 가까운 곳 위주로 가요.",sun:"날씨 좋은 날도 실내 쉼표는 필요하죠."};
+function setTheme(){
+  const k = hasWx("비","강풍") ? "rain" : hasWx("안개") ? "fog" : hasWx("맑음") ? "sun" : "";
+  if(k) document.documentElement.dataset.wx = k; else delete document.documentElement.dataset.wx;
+  document.getElementById('bubble').textContent = BUBBLES[k||'def'];
+}
+let mods = {quiet:false,kids:false,seed:1};
+let lastCourse = [];
+
+// ---------- 입력 화면 ----------
+document.querySelectorAll('.chips').forEach(box=>{
+  const key = box.dataset.key;
+  OPTIONS[key].forEach(label=>{
+    const b = document.createElement('button');
+    b.className='chip'; b.type='button'; b.textContent=label; b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{
+      if(key==='weather'){ // 날씨는 여러 개 선택 가능
+        const i=state.weather.indexOf(label);
+        if(i>=0) state.weather.splice(i,1); else state.weather.push(label);
+        box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', state.weather.includes(c.textContent)?'true':'false'));
+        setTheme();
+      } else {
+        state[key]=label;
+        box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b ? 'true':'false'));
+      }
+      document.getElementById('go').disabled = !(state.who && state.weather.length && state.time && state.move);
+    };
+    box.appendChild(b);
+  });
+});
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  window.scrollTo(0,0);
+}
+
+// ---------- 추천 로직 (규칙 기반) ----------
+function rng(seed){ // mulberry32
+  let a = seed>>>0;
+  return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+}
+function shuffle(arr,r){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function build(){
+  const r = rng(mods.seed*7919);
+  const who = mods.kids ? "가족" : WHO_KEY[state.who];
+  const need = state.time==="반나절" ? 3 : 5;
+
+  let pool = PLACES.filter(p=>{
+    // 여러 날씨를 고르면 가장 까다로운 조건에 맞춤
+    if(hasWx("비","강풍")) return p.indoor==="실내";
+    if(hasWx("안개")) return p.indoor!=="야외";
+    return true;
+  });
+  let matched = pool.filter(p=>p.who.includes(who));
+  if(matched.length < need) matched = pool; // 조건이 너무 좁으면 동행 조건을 완화
+  const relaxed = matched===pool && !pool.every(p=>p.who.includes(who)) ;
+
+  // 지역 선택: 맞는 장소가 가장 많은 지역에서 시작
+  const count = {};
+  matched.forEach(p=>count[p.region]=(count[p.region]||0)+1);
+  const regions = Object.keys(count).sort((a,b)=>count[b]-count[a] || (r()-.5));
+  if(!regions.length) return {course:[],relaxed:false};
+  const home = regions[0];
+  let allowed = [home];
+  if(state.move==="렌터카"){ // 인접 지역 중 후보가 가장 많은 1곳만 추가 (멀리 건너뛰지 않게)
+    const nb = NEXT[home].filter(x=>count[x]).sort((a,b)=>count[b]-count[a]);
+    if(nb.length) allowed.push(nb[0]);
+  }
+
+  let cand = matched.filter(p=>allowed.includes(p.region));
+  cand = shuffle(cand,r);
+  if(mods.quiet) cand.sort((a,b)=>(b.quiet?1:0)-(a.quiet?1:0));
+  // 유형이 겹치지 않게 우선 선택
+  const picked=[]; const usedTypes=new Set();
+  for(const p of cand){ if(picked.length>=need) break; if(!usedTypes.has(p.type)){picked.push(p);usedTypes.add(p.type);} }
+  for(const p of cand){ if(picked.length>=need) break; if(!picked.includes(p)) picked.push(p); }
+
+  // 지역 순서대로 묶고, 시장은 하루 코스의 점심 자리(두 번째)에 배치
+  picked.sort((a,b)=>allowed.indexOf(a.region)-allowed.indexOf(b.region));
+  if(state.time==="하루"){
+    const mi = picked.findIndex(p=>p.type==="시장");
+    if(mi>1){ const [m]=picked.splice(mi,1); picked.splice(1,0,m); }
+  }
+  return {course:picked,relaxed,home};
+}
+
+function fmt(mins){ const h=Math.floor(mins/60)%24, m=Math.round(mins%60); return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'); }
+
+function schedule(course){
+  let t = (state.time==="반나절" ? 13 : 10)*60;
+  const out=[];
+  course.forEach((p,i)=>{
+    const prev = course[i-1];
+    const gap = i===0 ? 0 : (prev.region===p.region ? 20 : 40);
+    const start=t+gap, end=start+Math.round(p.dur*60);
+    if(end>19*60 && out.length>=2) return; // 19시 넘어가는 일정은 제외
+    t = end;
+    out.push({p,start,end,gap});
+  });
+  return out;
+}
+
+const DESC = {
+  "국립제주박물관":"선사시대부터 근현대까지 제주의 역사와 문화를 한곳에서 볼 수 있는 박물관이에요.",
+  "제주도립미술관":"제주 지역 작가의 작품과 기획전을 만날 수 있는 공립 미술관이에요.",
+  "제주4·3평화기념관":"제주4·3의 역사를 전시와 영상으로 차분히 돌아보는 곳이에요.",
+  "넥슨컴퓨터박물관":"컴퓨터와 게임의 역사를 보고 직접 해볼 수 있는 체험형 박물관이에요.",
+  "동문시장":"제주 먹거리와 특산물을 한자리에서 구경할 수 있는 제주시의 대표 전통시장이에요.",
+  "본태박물관":"한국 공예품과 현대미술을 함께 전시하고, 안도 다다오가 설계한 건축으로도 알려진 곳이에요.",
+  "제주현대미술관":"현대미술 작품을 전시하는 미술관으로, 저지예술인마을에 자리해 있어요.",
+  "항공우주박물관":"항공기와 우주 관련 전시, 체험을 한곳에서 볼 수 있는 박물관이에요.",
+  "오설록 티뮤지엄":"제주 녹차와 차 문화를 소개하는 공간이에요. 차와 디저트를 즐기며 쉬어가기 좋아요.",
+  "아쿠아플라넷 제주":"다양한 해양생물을 가까이서 볼 수 있는 대형 수족관이에요.",
+  "이중섭미술관":"화가 이중섭이 서귀포에 머문 시간을 기리는 아담한 미술관이에요.",
+  "테디베어뮤지엄":"다양한 테디베어 작품과 전시 공간을 둘러보는 체험형 전시관이에요.",
+  "서귀포매일올레시장":"먹거리와 특산물을 구경하기 좋은 서귀포의 대표 전통시장이에요."
+};
+const why = p => DESC[p.name] || '';
+
+// ---------- 결과 화면 ----------
+function render(){
+  const {course,relaxed} = build();
+  lastCourse = schedule(course);
+  const sum = document.getElementById('summary');
+  sum.innerHTML='';
+  [state.who,...state.weather,state.time,state.move].forEach(t=>{ sum.insertAdjacentHTML('beforeend',`<span class="tag">${t}</span>`); });
+  if(mods.kids) sum.insertAdjacentHTML('beforeend','<span class="tag mod">아이 동반</span>');
+  if(mods.quiet) sum.insertAdjacentHTML('beforeend','<span class="tag mod">한적하게</span>');
+
+  const tl = document.getElementById('timeline');
+  const lead = document.getElementById('lead');
+  tl.innerHTML='';
+  if(!course.length){
+    lead.textContent='';
+    tl.innerHTML='<div class="empty"><b>조건에 맞는 곳을 찾지 못했어요.</b><br>날씨나 동행을 바꿔 다시 골라 보세요.</div>';
+    return;
+  }
+  const shown = lastCourse.map(x=>x.p);
+  const area = [...new Set(shown.map(p=>p.region))].join(" · ");
+  lead.textContent = `${area} 중심으로 ${shown.length}곳을 이어봤어요.` + (relaxed ? " 동행 조건에 딱 맞는 곳이 적어 범위를 조금 넓혔어요." : "");
+  lastCourse.forEach(({p,start,end,gap},i)=>{
+    if(i>0) tl.insertAdjacentHTML('beforeend',`<div class="move">↓ ${state.move==="렌터카"?"차로":"이동"} 약 ${gap}분</div>`);
+    const url = 'https://map.kakao.com/link/search/'+encodeURIComponent(p.name+' 제주');
+    tl.insertAdjacentHTML('beforeend',`
+      <article class="card">
+        <div class="cardhead"><span class="time">${fmt(start)} – ${fmt(end)}</span><span class="rtag" data-r="${p.region}">${p.region}</span></div>
+        <h4>${p.name}</h4>
+        <div class="meta">${p.type} · ${p.indoor} · 약 ${p.dur}시간</div>
+        <p class="why">${why(p)}</p>
+        <div class="tip"><b>로컬 팁</b> ${p.tip}</div>
+        <a class="map" href="${url}" target="_blank" rel="noopener">지도에서 보기 →</a>
+      </article>`);
+  });
+}
+
+function generate(){
+  show('s-loading');
+  document.getElementById('loadmsg').textContent = LOAD_MSGS[Math.floor(Math.random()*LOAD_MSGS.length)];
+  setTimeout(()=>{ render(); show('s-result'); }, 1100);
+}
+
+document.getElementById('go').onclick=()=>{ mods={quiet:false,kids:false,seed:1}; generate(); };
+document.querySelectorAll('[data-mod]').forEach(b=>{
+  b.onclick=()=>{
+    const m=b.dataset.mod;
+    if(m==='quiet') mods.quiet=true;
+    if(m==='kids') mods.kids=true;
+    mods.seed++;
+    generate();
+  };
+});
+document.getElementById('reset').onclick=()=>show('s-input');
+
+function toast(msg){
+  const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),1800);
+}
+document.getElementById('copy').onclick=async()=>{
+  const head = `[비가 오는 제주엔] ${state.who} · ${state.weather.join('·')} · ${state.time} · ${state.move}`;
+  const lines = lastCourse.map(({p,start,end})=>`${fmt(start)}–${fmt(end)} ${p.name} (${p.region}, 약 ${p.dur}시간)`);
+  const text = [head,...lines].join('\n');
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('코스를 복사했어요');
+  }catch(e){
+    try{
+      const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand('copy'); ta.remove();
+      toast(ok?'코스를 복사했어요':'복사하지 못했어요');
+    }catch(_){ toast('복사하지 못했어요'); }
+  }
+};
+</script>
+</body>
+</html>
