@@ -266,8 +266,8 @@ if(ANALYTICS_ID){
 const track=(name,params)=>{ if(window.gtag) gtag('event',name,params||{}); };
 
 // ---------- 언어 (ko / en / ja / zh) ----------
-const LANGS = [["ko","한국어"],["en","English"],["ja","日本語"],["zh","中文"]];
-const IDX = {ko:0,en:1,ja:2,zh:3};
+const LANGS = [["ko","한국어"],["en","English"],["ja","日本語"],["zh","中文"],["es","Español"]];
+const IDX = {ko:0,en:1,ja:2,zh:3,es:4};
 const I18N = {
  sub:["제주 날씨 맞춤 플랜B 가이드","Jeju rainy-day Plan B guide","済州の天気に合わせたプランBガイド","济州天气应变 Plan B 指南"],
  bub_def:["혼저 옵서예! 오늘 날씨부터 골라 주세요.","Welcome! Start by picking today's weather.","ようこそ！まず今日の天気を選んでください。","欢迎！先选择今天的天气吧。"],
@@ -333,7 +333,7 @@ const TYPE = {"박물관":["박물관","Museum","博物館","博物馆"],"미술
 const INDOOR = {"실내":["실내","Indoor","屋内","室内"],"반실내":["반실내","Partly indoor","半屋内","半室内"]};
 
 const state = {lang:'ko',who:null,weather:['비'],time:null,move:null,walk:null};
-(function(){ const n=(navigator.language||'ko').toLowerCase(); state.lang = n.startsWith('ko')?'ko': n.startsWith('ja')?'ja': n.startsWith('zh')?'zh':'en'; })();
+(function(){ const n=(navigator.language||'ko').toLowerCase(); state.lang = n.startsWith('ko')?'ko': n.startsWith('ja')?'ja': n.startsWith('zh')?'zh': n.startsWith('es')?'es':'en'; })();
 const L = a => a[IDX[state.lang]];
 const T = k => L(I18N[k]);
 
@@ -406,6 +406,64 @@ const LOAD_MSGS = [
 ];
 const WHO_KEY = k => k; // 내부 키가 곧 장소 데이터의 적합 동행 값
 
+
+// ---------- 스페인어(es) 추가: 각 배열의 다섯 번째 값 ----------
+(function(){
+const ES_I18N={
+ sub:"Guía Plan B para los días de lluvia en Jeju",
+ bub_def:"¡Bienvenido! Empieza eligiendo el clima de hoy.",
+ bub_rain:"Si llueve, no pasa nada. Te armo un plan en lugares techados.",
+ bub_fog:"En días de niebla, con calma y cerca.",
+ bub_sun:"Incluso con sol, un descanso bajo techo viene bien.",
+ hero:"Elige tus condiciones y recibe un plan de medio día.",
+ q_who:"¿Con quién vas?",q_wx:"¿Cómo está el clima hoy?",
+ q_wx_h:"(Puedes elegir varios: planifico según el más difícil)",
+ q_time:"¿Cuánto tiempo tienes?",q_move:"¿Cómo te mueves?",
+ walk_t:"Caminar poco",walk_d:"Activado: agrupo las paradas cercanas.",
+ go:"Crear mi plan",slow:"Un momento más…",err_t:"No se pudo crear el plan.",retry:"Reintentar",change:"Cambiar condiciones",
+ relaxed:" Hay pocos lugares ideales para tu grupo, así que amplié un poco el rango.",
+ empty:"No hay lugares que coincidan. Prueba a cambiar el clima o el grupo.",
+ b_quiet:"Más tranquilo",b_kids:"Con niños",b_again:"Otro plan",b_share:"Compartir",b_taxi:"Mostrar al taxista",
+ tip:"Consejo local",map:"Abrir en KakaoMap",
+ site_o:"Ver horarios (web oficial)",site_t:"Ver horarios (info turística)",
+ kakao:"Consejo de KakaoMap: en la app, ve a Ajustes → Idioma → English para verla en inglés.",
+ car:"↓ Unos {n} min en coche",taxi:"↓ Unos {n} min en taxi",walkm:"↓ Unos {n} min",
+ dur:"~{n} h",
+ sh_t:"Compartir tu plan",sh_l:"Revisa lo que enviarás: incluye lugares, horarios y enlaces al mapa en texto.",
+ sh_sys:"Enviar con el menú de tu móvil (KakaoTalk, WhatsApp, Mensajes)",sh_copy:"Copiar texto",sh_back:"Volver al plan",
+ copied:"Plan copiado",copyfail:"No se pudo copiar",
+ tx_note:"Muestra esta pantalla al conductor",tx_prev:"Anterior",tx_next:"Siguiente",tx_copy:"Copiar dirección",
+ tx_warn:"La dirección es de ejemplo: confírmala en una app de mapas antes de salir.",
+ wx_here:"Tu ubicación",wx_def:"Ciudad de Jeju",wx_now:"Ahora",wx_use:"Usar",
+ foot:"Prototipo · los datos de los lugares (duración, consejos, direcciones) son de ejemplo. Comprueba los días de apertura antes de ir. Las recomendaciones se basan en reglas; la IA llegará en una fase posterior. Las traducciones son borradores y requieren revisión."
+};
+Object.entries(ES_I18N).forEach(([k,v])=>{ if(I18N[k]) I18N[k][4]=v; else console.warn('missing',k); });
+const ES_OPT={who:{"혼자":"Solo/a","커플":"Pareja","가족":"Familia con niños","친구":"Amigos"},weather:{"비":"Lluvia","강풍":"Viento fuerte","안개":"Niebla","맑음":"Despejado"},time:{"반나절":"Medio día","하루":"Día completo"},move:{"렌터카":"Coche de alquiler","버스·도보":"Bus · a pie","택시":"Taxi"}};
+Object.entries(ES_OPT).forEach(([k,m])=>OPT[k].forEach(o=>o[1][4]=m[o[0]]));
+const ES_REG={"제주시":"Ciudad de Jeju","서쪽":"Oeste","동쪽":"Este","서귀포":"Seogwipo"};
+Object.entries(ES_REG).forEach(([k,v])=>REGION[k][4]=v);
+const ES_TYPE={"박물관":"Museo","미술관":"Museo de arte","체험":"Experiencia","시장":"Mercado","수족관":"Acuario"};
+Object.entries(ES_TYPE).forEach(([k,v])=>TYPE[k][4]=v);
+INDOOR["실내"][4]="Interior";INDOOR["반실내"][4]="Semiinterior";
+I18N.wx_names.rain[4]="Lluvia";I18N.wx_names.snow[4]="Nieve";I18N.wx_names.fog[4]="Niebla";I18N.wx_names.clear[4]="Despejado";I18N.wx_names.cloud[4]="Nublado";I18N.wx_names.wind[4]="Viento";
+LOAD_MSGS[4]=["Buscando los mejores lugares para un día de lluvia…","Siguiendo los muros de piedra…","Siguiendo el aroma de las mandarinas…"];
+const ES_P={
+"국립제주박물관":["Museo Nacional de Jeju","Un museo sobre la historia y la cultura de Jeju, desde la prehistoria hasta la era moderna.","Buena primera parada para conocer la historia de Jeju."],
+"제주도립미술관":["Museo de Arte de Jeju","Museo público con obras de artistas de Jeju y exposiciones temporales.","Las exposiciones cambian: revisa la muestra actual antes de ir."],
+"제주4·3평화기념관":["Sala Conmemorativa de la Paz del 3 de abril de Jeju","Un lugar tranquilo para conocer la historia del 3 de abril de Jeju mediante exposiciones y vídeos.","Deja tiempo extra en tu plan para recorrerlo con calma."],
+"넥슨컴퓨터박물관":["Museo de Computadoras Nexon","Museo interactivo sobre la historia de los ordenadores y los videojuegos, donde también se puede jugar.","Muchas exposiciones interactivas, ideal para niños y amigos."],
+"동문시장":["Mercado Dongmun","El mercado tradicional más conocido de la ciudad de Jeju, con comida y productos locales.","Buen sitio para un recorrido de tentempiés cuando te dé hambre."],
+"본태박물관":["Museo Bonte","Exhibe artesanía coreana y arte contemporáneo en un edificio diseñado por Tadao Ando.","El edificio es una atracción en sí: deja tiempo para fotos."],
+"제주현대미술관":["Museo de Arte Contemporáneo de Jeju","Museo de arte contemporáneo en la Aldea de Artistas de Jeoji.","Decide si paseas por los alrededores según el tiempo."],
+"항공우주박물관":["Museo Aeroespacial de Jeju","Aviones y exposiciones espaciales con actividades interactivas en un solo museo.","Las exposiciones interactivas encajan bien con niños."],
+"오설록 티뮤지엄":["Museo del Té O'sulloc","Presenta el té verde y la cultura del té de Jeju; ideal para descansar con té y postre.","Una gran parada intermedia para una pausa con té."],
+"아쿠아플라넷 제주":["Aqua Planet Jeju","Gran acuario donde ver de cerca muchos animales marinos.","El clásico plan de interior en días de lluvia: ve temprano."],
+"이중섭미술관":["Museo Lee Jung-seob","Pequeño museo que recuerda el tiempo que el pintor Lee Jung-seob vivió en Seogwipo.","Compacto: perfecto para una visita corta."],
+"테디베어뮤지엄":["Museo del Osito de Peluche","Sala de exposiciones con muchas obras de ositos de peluche.","Muchos rincones ideales para fotos."],
+"서귀포매일올레시장":["Mercado Maeil Olle de Seogwipo","El mercado tradicional más representativo de Seogwipo para comida y productos locales.","Fácil de encajar como parada para comer o picar algo."]
+};
+PLACES.forEach(p=>{const e=ES_P[p.name]; p.names[4]=e[0]; p.intro[4]=e[1]; p.tip[4]=e[2];});
+})();
 const hasWx = (...l)=>l.some(x=>state.weather.includes(x));
 const walkOn = ()=> state.walk===null ? state.who==='커플' : state.walk;
 let mods = {quiet:false,kids:false,seed:1};
@@ -566,7 +624,7 @@ function render(){
   const shown = lastCourse.map(x=>x.p);
   const area = [...new Set(shown.map(p=>L(REGION[p.region])))].join(" · ");
   const n=shown.length;
-  const leadF = [`${area} 중심으로 ${n}곳을 이어봤어요.`,`${n} stops around ${area}.`,`${area}中心に${n}か所をつなぎました。`,`以${area}为中心，安排了${n}个地点。`];
+  const leadF = [`${area} 중심으로 ${n}곳을 이어봤어요.`,`${n} stops around ${area}.`,`${area}中心に${n}か所をつなぎました。`,`以${area}为中心，安排了${n}个地点。`,`${n} paradas por ${area}.`];
   lead.textContent = L(leadF) + (relaxed ? T('relaxed') : "");
   const moveKey = state.move==="렌터카" ? 'car' : state.move==="택시" ? 'taxi' : 'walkm';
   lastCourse.forEach(({p,start,end,gap},i)=>{
@@ -608,7 +666,7 @@ function generate(){
 // ---------- 공유 화면 ----------
 function shareText(){
   const lab = (key,val)=>L(OPT[key].find(o=>o[0]===val)[1]);
-  const head = `[${L(["비가 오는 제주엔","Rainy Day in Jeju","雨の日の済州","下雨天的济州"])}] ${lab('who',state.who)} · ${state.weather.map(w=>lab('weather',w)).join('·')} · ${lab('time',state.time)} · ${lab('move',state.move)}`;
+  const head = `[${L(["비가 오는 제주엔","Rainy Day in Jeju","雨の日の済州","下雨天的济州","Jeju en día de lluvia"])}] ${lab('who',state.who)} · ${state.weather.map(w=>lab('weather',w)).join('·')} · ${lab('time',state.time)} · ${lab('move',state.move)}`;
   const lines = lastCourse.map(({p,start,end})=>{
     const n = state.lang==='ko' ? p.name : `${nameLoc(p)} (${p.name})`;
     return `${fmt(start)}–${fmt(end)} ${n}\n${mapUrl(p)}`;
