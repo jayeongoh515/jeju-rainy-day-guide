@@ -155,6 +155,15 @@ header p{color:var(--stone)}
 .taxi .go{color:var(--canola)}
 .preview{border-radius:10px}
 .toast{background:var(--basalt)}
+.gohint{display:none;font-size:13px;color:#7a5c00;text-align:center;margin:0 0 8px}
+.gohint.on{display:table;margin:0 auto 8px;background:var(--bg);padding:3px 12px;border-radius:999px;box-shadow:0 0 0 6px var(--bg)}
+.btn.primary.off{background:#e6eae8;color:#9aa4a6;cursor:pointer}
+.group.flash{animation:flash 1.2s ease-out;border-radius:10px}
+@keyframes flash{0%,50%{background:var(--canola-soft);box-shadow:0 0 0 8px var(--canola-soft)}100%{background:transparent;box-shadow:0 0 0 8px transparent}}
+.sumrow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.sumrow .summary{flex:1}
+.btn.small{width:auto;min-height:34px;padding:7px 12px;font-size:13px;flex:none;margin-top:4px}
+.renote{font-size:12.5px;color:var(--stone);text-align:center;margin:2px 0 6px}
 .cmap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:#fff}
 .cmap .cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--stone);padding:8px 12px}
 .cmap .cap b{color:var(--basalt);white-space:nowrap;margin-right:10px}.cmap .cap span{text-align:right}
@@ -196,7 +205,7 @@ header p{color:var(--stone)}
     <div class="group"><h3 id="q-move"></h3><div class="chips" data-key="move"></div></div>
     <button type="button" class="switch" id="walk" role="switch" aria-checked="false"><span><b id="walk-t"></b><span class="d" id="walk-d"></span></span><span class="tg" aria-hidden="true"></span></button>
 
-    <div class="cta"><button class="btn primary" id="go" disabled></button></div>
+    <div class="cta"><p class="gohint" id="gohint" role="status"></p><button class="btn primary off" id="go" aria-disabled="true"></button></div>
   </section>
 
   <!-- 2. 로딩 -->
@@ -213,7 +222,7 @@ header p{color:var(--stone)}
 
   <!-- 3. 결과 -->
   <section id="s-result" class="screen" aria-label="course">
-    <div class="summary" id="summary"></div>
+    <div class="sumrow"><div class="summary" id="summary"></div><button class="btn ghost small" id="reset-top"></button></div>
     <p class="lead" id="lead"></p>
     <div class="cmap" id="cmap" style="display:none"></div>
     <div class="notice" id="kakaohint" style="display:none"></div>
@@ -226,6 +235,7 @@ header p{color:var(--stone)}
       <button class="btn primary wide" id="b-share"></button>
       <button class="btn ghost wide" id="reset"></button>
     </div>
+    <p class="renote" id="renote"></p>
   </section>
 
   <!-- 4. 공유 -->
@@ -283,7 +293,7 @@ const I18N = {
  hero:["조건을 선택하면 반나절 코스를 구성합니다.", "Select your conditions to get a half-day course.", "条件を選択すると半日コースを作成します。", "选择条件即可生成半天路线。"],
  q_who:["누구랑 가요?","Who's coming?","誰と行きますか？","和谁一起去？"],
  q_wx:["오늘 날씨는요?","Today's weather?","今日の天気は？","今天天气如何？"],
- q_wx_h:["(여러 개 선택 가능 · 여러 개를 고르면 가장 까다로운 조건에 맞춰요)","(Choose several — I'll plan for the toughest one)","(複数選択可・最も厳しい条件に合わせます)","(可多选，按最苛刻的条件安排)"],
+ q_wx_h:["(여러 개 선택 가능 · 여러 개를 고르면 가장 까다로운 조건에 맞춥니다)","(Choose several — I'll plan for the toughest one)","(複数選択可・最も厳しい条件に合わせます)","(可多选，按最苛刻的条件安排)"],
  q_time:["얼마나 돌아다닐까요?","How long will you be out?","どのくらい回りますか？","打算玩多久？"],
  q_move:["이동수단은요?","How will you get around?","移動手段は？","出行方式？"],
  walk_t:["걷기 적게","Less walking","歩く距離を少なく","少走路"],
@@ -409,6 +419,13 @@ const LOAD_MSGS = [["코스를 구성하는 중입니다…", "조건에 맞는 
 const WHO_KEY = k => k; // 내부 키가 곧 장소 데이터의 적합 동행 값
 
 
+// ---------- 추가 문구: 선택 안내, 기본 켜짐 안내, 재추천 안내 ----------
+Object.assign(I18N,{
+ go_need:["선택이 필요한 항목: ","Still needed: ","選択が必要な項目：","还需要选择：","Falta elegir: "],
+ g_who:["동행","Who","同行者","同行人","Con quién"],g_weather:["날씨","Weather","天気","天气","Clima"],g_time:["시간","Time","時間","时长","Duración"],g_move:["이동수단","Transport","移動手段","出行方式","Transporte"],
+ walk_auto:["커플은 기본으로 켜져 있습니다.","On by default for couples.","カップルは初期設定でオンです。","情侣默认开启。","Activado por defecto para parejas."],
+ re_note:["다시 만들면 같은 조건에서 장소 구성이 바뀝니다. (지금까지 {n}회)","Rebuilding keeps your conditions and changes the stops. ({n} so far)","作り直すと条件はそのままで場所の構成が変わります。（これまで{n}回）","重新生成会保持条件不变，更换地点。（目前{n}次）","Al rehacer se mantienen tus condiciones y cambian las paradas. ({n} hasta ahora)"]
+});
 // ---------- 스페인어(es) 추가: 각 배열의 다섯 번째 값 ----------
 (function(){
 const ES_I18N={
@@ -480,7 +497,12 @@ function setTheme(){
   if(k!=="def") document.documentElement.dataset.wx = k; else delete document.documentElement.dataset.wx;
   $('bubble').textContent = T('bub_'+k);
 }
-function updateGo(){ $('go').disabled = !(state.who && state.weather.length && state.time && state.move); }
+function missingGroups(){ const m=[]; if(!state.who)m.push('who'); if(!state.weather.length)m.push('weather'); if(!state.time)m.push('time'); if(!state.move)m.push('move'); return m; }
+function updateGo(){
+  const m=missingGroups(), off=m.length>0;
+  $('go').classList.toggle('off',off); $('go').setAttribute('aria-disabled',off?'true':'false');
+  const h=$('gohint'); h.classList.toggle('on',off); h.textContent=off? T('go_need')+m.map(k=>T('g_'+k)).join(', ') : '';
+}
 function renderChips(){
   document.querySelectorAll('.chips').forEach(box=>{
     const key=box.dataset.key; box.innerHTML='';
@@ -505,7 +527,7 @@ function renderChips(){
     });
   });
 }
-function syncWalk(){ $('walk').setAttribute('aria-checked', walkOn()?'true':'false'); }
+function syncWalk(){ $('walk').setAttribute('aria-checked', walkOn()?'true':'false'); $('walk-d').textContent = T('walk_d') + (state.walk===null && state.who==='커플' ? ' '+T('walk_auto') : ''); }
 function renderLangbar(){
   const bar=$('langbar'); bar.innerHTML='';
   LANGS.forEach(([code,label])=>{
@@ -523,17 +545,26 @@ function applyLang(){
   $('walk-t').textContent=T('walk_t'); $('walk-d').textContent=T('walk_d');
   $('go').textContent=T('go'); $('retry').textContent=T('retry'); $('err-t').textContent=T('err_t'); $('err-change').textContent=T('change');
   $('b-quiet').textContent=T('b_quiet'); $('b-kids').textContent=T('b_kids'); $('b-again').textContent=T('b_again');
-  $('b-taxi').textContent=T('b_taxi'); $('b-share').textContent=T('b_share'); $('reset').textContent=T('change');
+  $('b-taxi').textContent=T('b_taxi'); $('b-share').textContent=T('b_share'); $('reset').textContent=T('change'); $('reset-top').textContent=T('change');
   $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
   renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
 }
 
-function show(id){
+function show(id,fromPop){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
   window.scrollTo(0,0);
+  if(fromPop||id==='s-loading') return; // 로딩은 기록에 남기지 않음
+  const cur=history.state&&history.state.s;
+  if(cur===id) history.replaceState({s:id},''); else history.pushState({s:id},'');
 }
+history.replaceState({s:'s-input'},'');
+window.addEventListener('popstate',e=>{
+  let id=(e.state&&e.state.s)||'s-input';
+  if(id==='s-loading'||(id!=='s-input'&&!lastCourse.length)) id='s-input';
+  show(id,true);
+});
 
 // ---------- 추천 로직 (규칙 기반) ----------
 function rng(seed){ // mulberry32
@@ -642,6 +673,7 @@ function render(){
     tl.innerHTML=`<div class="empty"><b>${T('empty')}</b></div>`;
     return;
   }
+  $('renote').textContent=fill(T('re_note'),Math.max(0,mods.seed-1));
   const shown = lastCourse.map(x=>x.p);
   const cm=$('cmap'); cm.style.display='block'; cm.innerHTML=mapSvg(shown)+`<div class="cap"><b>${T('map_t')}</b><span>${shown.map((p,i)=>(i+1)+' '+nameLoc(p)).join(' → ')}</span></div>`;
   const area = [...new Set(shown.map(p=>L(REGION[p.region])))].join(" · ");
@@ -723,7 +755,7 @@ function renderTaxi(){
 
 // ---------- 이벤트 ----------
 $('walk').onclick=()=>{ state.walk = !walkOn(); syncWalk(); };
-$('go').onclick=()=>{ mods={quiet:false,kids:false,seed:1}; generate(); };
+$('go').onclick=()=>{ const m=missingGroups(); if(m.length){ const g=document.querySelector('.chips[data-key="'+m[0]+'"]').parentElement; g.scrollIntoView({behavior:'smooth',block:'center'}); g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); return; } mods={quiet:false,kids:false,seed:1}; generate(); };
 $('retry').onclick=generate;
 $('err-change').onclick=()=>show('s-input');
 document.querySelectorAll('[data-mod]').forEach(b=>{
@@ -735,9 +767,9 @@ document.querySelectorAll('[data-mod]').forEach(b=>{
     generate();
   };
 });
-$('reset').onclick=()=>show('s-input'); // 선택은 그대로 남아 있음
+$('reset').onclick=()=>show('s-input'); $('reset-top').onclick=()=>show('s-input'); // 선택은 그대로 남아 있음
 $('b-share').onclick=()=>{ $('sh-pre').textContent=shareText(); show('s-share'); track('share_open'); };
-$('sh-back').onclick=()=>show('s-result');
+$('sh-back').onclick=()=>history.back();
 $('sh-copy').onclick=()=>{ copyText(shareText(),T('copied')); track('share_copy'); };
 $('sh-sys').onclick=async()=>{
   const text=shareText();
@@ -749,7 +781,7 @@ $('b-taxi').onclick=()=>{ taxiIdx=0; renderTaxi(); show('s-taxi'); track('taxi_o
 $('tx-prev').onclick=()=>{ taxiIdx--; renderTaxi(); };
 $('tx-next').onclick=()=>{ taxiIdx++; renderTaxi(); };
 $('tx-copy').onclick=()=>{ const p=lastCourse[taxiIdx]?.p; if(p) copyText(p.addr,T('copied')); };
-$('tx-back').onclick=()=>show('s-result');
+$('tx-back').onclick=()=>history.back();
 
 document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-track]');
