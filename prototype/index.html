@@ -524,7 +524,7 @@ function applyLang(){
   $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
-  renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof setWhere==='function') setWhere();
+  renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
 }
 
 function show(id){
@@ -735,19 +735,20 @@ document.addEventListener('click',e=>{
 });
 
 // ---------- 오늘의 날씨 (내 위치 → Open-Meteo, 키 없음) ----------
-let nowWx=null; // {kind,temp,label,apply:[...]}
+let nowWx=null, nowWxFail=false; // {kind,temp,label,apply:[...]}
 function classify(code,wind){
   const k = [45,48].includes(code)?'fog' : (code>=51&&code<=67)||(code>=80&&code<=82)||code>=95 ? 'rain' : (code>=71&&code<=77)||code===85||code===86 ? 'snow' : code<=1 ? 'clear' : 'cloud';
   const windy = wind>=36; // km/h, 약 10m/s
-  const apply = k==='rain'||k==='snow' ? ['비'] : k==='fog' ? ['안개'] : k==='clear' ? ['맑음'] : [];
+  const apply = k==='rain'||k==='snow' ? ['비'] : k==='fog' ? ['안개'] : k==='clear' ? ['맑음'] : ['맑음']; // 흐림은 비가 아니므로 맑음으로 적용
   if(windy && !apply.includes('강풍')) apply.push('강풍');
   return {kind:windy&&k!=='rain'&&k!=='snow'&&k!=='fog'?'wind':k, apply};
 }
 function renderNowWx(){
-  const el=$('nowx'); if(!nowWx){el.classList.remove('on');return}
+  const el=$('nowx'); if(nowWxFail){el.classList.add('on');el.classList.remove('act');el.innerHTML='<span class="dot" style="background:#b8c2c0"></span><span>'+L(['날씨를 불러오지 못했어요','Couldn\'t load the weather','天気を読み込めませんでした','无法加载天气','No se pudo cargar el clima'])+'</span>';return}
+  if(!nowWx){el.classList.remove('on');return}
   const nm=L(I18N.wx_names[nowWx.kind]);
   el.classList.add('on'); el.classList.toggle('act',nowWx.apply.length>0);
-  el.innerHTML=`<span class="dot"></span><span>${nowWx.where} · ${T('wx_now')} <b>${nm} ${nowWx.temp}°</b></span>`+(nowWx.apply.length?` <u>${T('wx_use')}</u>`:'');
+  el.innerHTML=`<span class="dot"></span><span>${T(nowWx.whereKey)} · ${T('wx_now')} <b>${nm} ${nowWx.temp}°</b></span>`+(nowWx.apply.length?` <u>${T('wx_use')}</u>`:'');
 }
 $('nowx').onclick=()=>{
   if(!nowWx||!nowWx.apply.length) return;
@@ -758,15 +759,15 @@ async function loadWx(lat,lon,whereKey){
     const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`;
     const j=await (await fetch(u)).json(); const c=j.current;
     const cl=classify(c.weather_code,c.wind_speed_10m);
+    if(whereKey==='wx_def'&&nowWx&&nowWx.whereKey==='wx_here') return;
     nowWx={kind:cl.kind,apply:cl.apply,temp:Math.round(c.temperature_2m),whereKey};
-    setWhere(); 
-  }catch(e){ nowWx=null; renderNowWx(); }
+    nowWxFail=false; setWhere();
+  }catch(e){ if(!nowWx){ nowWxFail=true; renderNowWx(); } }
 }
 function setWhere(){ if(nowWx){ nowWx.where=T(nowWx.whereKey); renderNowWx(); } }
 (function(){
-  const fallback=()=>loadWx(33.50,126.53,'wx_def'); // 제주시
-  if(!navigator.geolocation) return fallback();
-  navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude,p.coords.longitude,'wx_here'),fallback,{timeout:6000,maximumAge:600000});
+  loadWx(33.50,126.53,'wx_def'); // 먼저 제주시 날씨를 바로 보여주고
+  if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude,p.coords.longitude,'wx_here'),()=>{},{timeout:8000,maximumAge:600000}); // 위치를 허용하면 내 위치로 바꿈
 })();
 
 applyLang();
