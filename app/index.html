@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>비가 오는 제주엔</title>
+<meta name="claude:search" content="제주 여행 중 비·강풍이 올 때 갈 만한 실내 장소 13곳으로 반나절·하루 코스를 짜주는 모바일 웹 프로토타입. 동행, 날씨, 시간, 이동수단, 걷기 적게 옵션을 고르면 시간대별 코스가 나오고, 카카오톡 등으로 공유하거나 택시 기사님께 주소를 보여줄 수 있다. 한국어·영어·일본어·중국어 지원. 여행 플랜B 추천기.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sea:#1f7a8c; --sea-dark:#14525e; --sea-soft:#e3f1f3;
+  --tang:#f28a2e; --tang-soft:#fff1e3;
+  --stone:#5b6670; --ink:#1d2a30; --bg:#f4f7f6; --card:#ffffff; --line:#dbe5e5;
+  --hero1:#1f7a8c; --hero2:#14525e;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',system-ui,sans-serif;line-height:1.5;-webkit-text-size-adjust:100%}
+.app{max-width:480px;margin:0 auto;min-height:100vh;padding:0 18px 24px}
+header{padding:28px 0 14px;display:flex;align-items:center;gap:12px}
+header .mark{width:44px;height:44px;flex:none}
+header h1{font-size:21px;font-weight:900;letter-spacing:-.02em;color:var(--sea-dark);line-height:1.2}
+header p{font-size:13px;color:var(--stone)}
+.hero{background:linear-gradient(160deg,var(--hero1) 0%,var(--hero2) 100%);color:#fff;border-radius:20px;padding:20px 20px 22px;margin:6px 0 22px;position:relative;overflow:hidden}
+.hero p{font-size:13px;opacity:.92;margin-top:12px;position:relative}
+.deco{position:absolute;right:-6px;top:-6px;width:120px;opacity:.28;display:none}
+.d-rain{display:block}
+:root[data-wx="sun"] .d-rain,:root[data-wx="fog"] .d-rain{display:none}
+:root[data-wx="sun"] .d-sun{display:block;opacity:.95}
+:root[data-wx="fog"] .d-fog{display:block}
+.guide{display:flex;gap:12px;align-items:center;position:relative}
+.char{width:56px;height:56px;flex:none}
+.bubble{background:#fff;color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.4}
+.cta{position:sticky;bottom:0;padding:18px 0 20px;background:linear-gradient(to bottom,transparent,var(--bg) 35%)}
+.cardhead{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rtag{font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;background:var(--sea-soft);color:var(--sea-dark)}
+.rtag[data-r="제주시"]{background:#DCEFF2;color:#0F4C59}
+.rtag[data-r="서쪽"]{background:#E5F0DD;color:#2F5A1E}
+.rtag[data-r="동쪽"]{background:#FBE7D3;color:#8A4306}
+.rtag[data-r="서귀포"]{background:#EADFF5;color:#4F2B7A}
+.group{margin-bottom:20px}
+.group h3{font-size:14px;font-weight:700;margin-bottom:8px;color:var(--sea-dark)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:11px 16px;font:inherit;font-size:15px;font-weight:500;cursor:pointer;min-height:44px}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff;font-weight:700}
+.chip:focus-visible,.btn:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:16px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;min-height:52px}
+.btn.primary{background:var(--tang);color:#fff;margin-top:0}
+.btn.primary:disabled{background:#cfd8d8;cursor:not-allowed}
+.btn.ghost{background:var(--card);color:var(--sea-dark);border:1.5px solid var(--line);font-size:15px;padding:12px}
+.screen{display:none}
+.screen.on{display:block}
+.loading{text-align:center;padding:90px 0}
+.loading svg{width:72px;height:72px;animation:bob 1.1s ease-in-out infinite}
+.loading p{margin-top:18px;font-weight:700;color:var(--sea-dark)}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+@media (prefers-reduced-motion:reduce){.loading svg{animation:none}}
+.summary{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.tag{background:var(--sea-soft);color:var(--sea-dark);font-size:12.5px;font-weight:700;border-radius:999px;padding:4px 10px}
+.tag.mod{background:var(--tang-soft);color:#a8540a}
+.lead{font-size:14px;color:var(--stone);margin-bottom:14px}
+.timeline{position:relative;padding-left:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card .time{font-size:12.5px;font-weight:700;color:#b4570f}
+.card h4{font-size:18px;font-weight:900;margin:2px 0 4px;letter-spacing:-.01em}
+.card .meta{font-size:12.5px;color:var(--stone);margin-bottom:8px}
+.card .why{font-size:14.5px}
+.card .tip{margin-top:10px;background:var(--tang-soft);border-radius:10px;padding:9px 12px;font-size:13.5px}
+.card .tip b{color:#a8540a}
+.card a.map{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--sea);text-decoration:none;border-bottom:2px solid var(--sea-soft)}
+.card .links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.card a.site{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--tang,#E8812A);text-decoration:none;border-bottom:2px solid #F6DFC7}
+.move{font-size:12.5px;color:var(--stone);text-align:center;margin:-2px 0 10px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 8px}
+.actions .wide{grid-column:1/-1}
+.empty{background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:26px 18px;text-align:center}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.toast.on{opacity:1}
+footer{margin-top:26px;font-size:12px;color:var(--stone);border-top:1px solid var(--line);padding-top:12px}
+
+.langbar{display:flex;gap:6px;margin:2px 0 14px;flex-wrap:wrap}
+.langbar .chip{padding:7px 13px;min-height:36px;font-size:13.5px}
+.hint{font-size:12.5px;color:var(--stone);margin:-4px 0 8px}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:20px;width:100%;font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.switch b{display:block;font-size:15px}
+.switch span.d{display:block;font-size:12.5px;color:var(--stone);font-weight:400}
+.switch .tg{flex:none;width:46px;height:28px;border-radius:999px;background:#cfd8d8;position:relative;transition:background .15s}
+.switch .tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch[aria-checked="true"]{border-color:var(--sea)}
+.switch[aria-checked="true"] .tg{background:var(--sea)}
+.switch[aria-checked="true"] .tg::after{transform:translateX(18px)}
+.switch:focus-visible{outline:3px solid var(--tang);outline-offset:2px}
+.card .ko{font-size:13px;color:var(--stone);margin:-2px 0 4px;font-weight:500}
+.card a.hours{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:#a8540a;text-decoration:none;border-bottom:2px solid #F6DFC7}
+.notice{background:var(--sea-soft);color:var(--sea-dark);border-radius:12px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+.err{display:none;text-align:center;padding:70px 10px}
+.err.on{display:block}
+.err p{font-weight:700;margin-bottom:16px}
+.err .btn{margin-bottom:10px}
+.loading.hide{display:none}
+.preview{white-space:pre-wrap;word-break:break-word;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px;line-height:1.6;margin:8px 0 16px}
+.taxi{background:#111;color:#fff;border-radius:20px;padding:28px 18px;text-align:center;margin:8px 0 14px}
+.taxi .sm{font-size:14px;opacity:.8}
+.taxi .big{font-size:40px;font-weight:900;line-height:1.25;margin:14px 0;word-break:keep-all}
+.taxi .addr{font-size:22px;font-weight:700;line-height:1.4;word-break:keep-all}
+.taxi .loc{font-size:13px;opacity:.7;margin-top:14px}
+.taxi .go{font-size:22px;font-weight:900;margin-top:16px;color:#ffd166}
+.pager{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.btn.row2{margin-bottom:8px}
+
+/* ---- 심플 리디자인: 일러스트 없이 제주 색만 ---- */
+:root{--basalt:#262a2d;--sea:#1b8a8f;--sea-dark:#0e5560;--sea-soft:#e4f1f0;--canola:#f3c332;--canola-soft:#fdf5d6;--stone:#667073;--ink:#262a2d;--bg:#f6f8f6;--card:#fff;--line:#e0e7e5;--tang:#f3c332;--tang-soft:#fdf5d6;--top:#0e5560}
+:root[data-wx="rain"]{--top:#274a57}
+:root[data-wx="fog"]{--top:#66787a}
+:root[data-wx="sun"]{--top:#1b8a8f}
+html,body{background:var(--bg)}
+header{padding:22px 0 12px}
+header .mark{width:14px;height:14px;border-radius:50%;background:var(--canola);box-shadow:0 0 0 5px var(--sea-soft)}
+header h1{font-size:19px;color:var(--basalt)}
+header p{color:var(--stone)}
+.hero{background:var(--top);border-radius:14px;padding:18px 18px 16px;margin:4px 0 22px;transition:background .3s}
+.guide{display:block}
+.bubble{background:none;color:#fff;border-radius:0;padding:0;font-size:19px;font-weight:700;line-height:1.4}
+.hero p{margin-top:8px;color:#fff;opacity:.78;font-size:13px}
+.group h3{color:var(--basalt)}
+.chip{border:1.5px solid var(--line);border-radius:10px;font-weight:500}
+.chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.langbar .chip{border-radius:999px}
+.langbar .chip[aria-pressed="true"]{background:var(--basalt);border-color:var(--basalt)}
+.btn{border-radius:10px}
+.btn.primary{background:var(--canola);color:var(--basalt)}
+.btn.primary:disabled{background:#e6eae8;color:#9aa4a6}
+.btn.ghost{border:1.5px solid var(--line);color:var(--basalt)}
+.chip:focus-visible,.btn:focus-visible,.switch:focus-visible{outline:3px solid var(--sea);outline-offset:2px}
+.switch{border-radius:10px}
+.switch[aria-checked="true"]{border-color:var(--sea)}
+.loading svg{display:none}
+.loading::before{content:"";display:block;width:16px;height:16px;border-radius:50%;background:var(--sea);margin:0 auto;animation:pulse 1.1s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.9);opacity:.35}}
+@media (prefers-reduced-motion:reduce){.loading::before{animation:none}}
+.loading p{color:var(--basalt)}
+.tag{background:var(--sea-soft);color:var(--sea-dark);border-radius:6px}
+.tag.mod{background:var(--canola-soft);color:#7a5c00}
+.card{border-radius:12px;border:1px solid var(--line);border-left:4px solid var(--sea)}
+.card .time{color:var(--sea-dark)}
+.card h4{color:var(--basalt)}
+.card .tip{background:var(--canola-soft);border-radius:8px}
+.card .tip b{color:#7a5c00}
+.card a.map{color:var(--sea-dark);border-bottom:2px solid var(--sea-soft)}
+.card a.hours{color:var(--basalt);border-bottom:2px solid var(--canola)}
+.rtag,.rtag[data-r]{border-radius:6px;background:var(--sea-soft);color:var(--sea-dark)}
+.notice{background:var(--sea-soft);color:var(--sea-dark);border-radius:8px}
+.taxi{background:var(--basalt);border-radius:14px}
+.taxi .go{color:var(--canola)}
+.preview{border-radius:10px}
+.toast{background:var(--basalt)}
+/* 휴대폰 화면 크기: 넓은 화면에서는 가운데 400px 폭으로 보여 줌 */
+.app{max-width:400px;padding-left:max(18px,env(safe-area-inset-left));padding-right:max(18px,env(safe-area-inset-right))}
+@media (min-width:520px){html,body{background:#cfd8d6}.app{background:var(--bg);box-shadow:0 0 0 1px #b9c4c2,0 20px 50px rgba(38,42,45,.18);min-height:100vh}}
+.cmap{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0 0 14px;background:#fff}
+.cmap .cap{display:flex;justify-content:space-between;font-size:12.5px;color:var(--stone);padding:8px 12px}
+.cmap .cap b{color:var(--basalt);white-space:nowrap;margin-right:10px}.cmap .cap span{text-align:right}
+.card .time .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:var(--sea);color:#fff;font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-right:6px}
+.card .time .n.first{background:var(--canola);color:var(--basalt)}
+.nowx{display:none;align-items:center;gap:8px;margin:-4px 0 12px;font:inherit;font-size:13px;color:var(--stone);background:none;border:0;padding:4px 0;text-align:left}
+.nowx.on{display:flex}
+.nowx .dot{width:8px;height:8px;border-radius:50%;background:var(--sea);flex:none}
+.nowx b{color:var(--basalt)}
+.nowx.act{cursor:pointer}
+.nowx.act u{color:var(--sea-dark);font-weight:700;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <span class="mark" aria-hidden="true"></span>
+    <div>
+      <h1 id="h1">비가 오는 제주엔</h1>
+      <p id="sub"></p>
+    </div>
+  </header>
+
+  <!-- 1. 메인 · 조건 선택 -->
+  <section id="s-input" class="screen on" aria-label="조건 선택">
+    <div class="langbar" id="langbar" role="group" aria-label="Language"></div>
+    <button type="button" class="nowx" id="nowx"></button>
+    <div class="hero">
+      <div class="guide">
+        
+        <div class="bubble" id="bubble" aria-live="polite"></div>
+      </div>
+      <p id="herosub"></p>
+    </div>
+
+    <div class="group"><h3 id="q-who"></h3><div class="chips" data-key="who"></div></div>
+    <div class="group"><h3><span id="q-wx"></span> <span id="q-wx-h" style="font-weight:400;color:var(--stone);font-size:12.5px"></span></h3><div class="chips" data-key="weather"></div></div>
+    <div class="group"><h3 id="q-time"></h3><div class="chips" data-key="time"></div></div>
+    <div class="group"><h3 id="q-move"></h3><div class="chips" data-key="move"></div></div>
+    <button type="button" class="switch" id="walk" role="switch" aria-checked="false"><span><b id="walk-t"></b><span class="d" id="walk-d"></span></span><span class="tg" aria-hidden="true"></span></button>
+
+    <div class="cta"><button class="btn primary" id="go" disabled></button></div>
+  </section>
+
+  <!-- 2. 로딩 -->
+  <section id="s-loading" class="screen" aria-live="polite" aria-label="loading">
+    <div class="loading" id="loadbox">
+      <p id="loadmsg"></p>
+    </div>
+    <div class="err" id="errbox">
+      <p id="err-t"></p>
+      <button class="btn primary" id="retry"></button>
+      <button class="btn ghost" id="err-change"></button>
+    </div>
+  </section>
+
+  <!-- 3. 결과 -->
+  <section id="s-result" class="screen" aria-label="course">
+    <div class="summary" id="summary"></div>
+    <p class="lead" id="lead"></p>
+    <div class="cmap" id="cmap" style="display:none"></div>
+    <div class="notice" id="kakaohint" style="display:none"></div>
+    <div class="timeline" id="timeline"></div>
+    <div class="actions">
+      <button class="btn ghost" data-mod="quiet" id="b-quiet"></button>
+      <button class="btn ghost" data-mod="kids" id="b-kids"></button>
+      <button class="btn ghost" data-mod="again" id="b-again"></button>
+      <button class="btn ghost" id="b-taxi"></button>
+      <button class="btn primary wide" id="b-share"></button>
+      <button class="btn ghost wide" id="reset"></button>
+    </div>
+  </section>
+
+  <!-- 4. 공유 -->
+  <section id="s-share" class="screen" aria-label="share">
+    <h2 id="sh-t" style="font-size:20px;font-weight:900;color:var(--sea-dark);margin:6px 0 2px"></h2>
+    <p class="lead" id="sh-l"></p>
+    <div class="preview" id="sh-pre"></div>
+    <button class="btn primary row2" id="sh-sys"></button>
+    <button class="btn ghost row2" id="sh-copy"></button>
+    <button class="btn ghost row2" id="sh-back"></button>
+  </section>
+
+  <!-- 5. 택시 기사님께 보여주기 -->
+  <section id="s-taxi" class="screen" aria-label="taxi">
+    <div class="taxi">
+      <div class="sm" id="tx-note"></div>
+      <div class="big" id="tx-name"></div>
+      <div class="addr" id="tx-addr"></div>
+      <div class="go">여기로 가 주세요.</div>
+      <div class="loc" id="tx-loc"></div>
+    </div>
+    <div class="pager">
+      <button class="btn ghost" id="tx-prev"></button>
+      <button class="btn ghost" id="tx-next"></button>
+    </div>
+    <button class="btn primary row2" id="tx-copy"></button>
+    <button class="btn ghost row2" id="tx-back"></button>
+    <p class="hint" id="tx-warn"></p>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+// ---------- 방문 집계 (Google Analytics 4) ----------
+// 측정 ID를 받으면 아래 ANALYTICS_ID에 "G-XXXXXXXXXX" 형태로 넣으세요. 비어 있으면 아무것도 전송하지 않습니다.
+const ANALYTICS_ID = "";
+if(ANALYTICS_ID){
+  const g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+ANALYTICS_ID;
+  document.head.appendChild(g);
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date()); gtag('config',ANALYTICS_ID);
+}
+const track=(name,params)=>{ if(window.gtag) gtag('event',name,params||{}); };
+
+// ---------- 언어 (ko / en / ja / zh) ----------
+const LANGS = [["ko","한국어"],["en","English"],["ja","日本語"],["zh","中文"],["es","Español"]];
+const IDX = {ko:0,en:1,ja:2,zh:3,es:4};
+const I18N = {
+ sub:["비 와도 제주는 여전히 좋아", "Rain or shine, Jeju is still wonderful", "雨でも、済州はやっぱりいい", "下雨了，济州依然美好"],
+ bub_def:["오늘 날씨부터 선택해 주세요.", "Start by selecting today's weather.", "まず今日の天気を選択してください。", "请先选择今天的天气。"],
+ bub_rain:["비 오는 날에 맞춰 실내 장소로 코스를 구성합니다.", "Planning indoor stops for a rainy day.", "雨の日に合わせて屋内の場所でコースを作成します。", "根据雨天，以室内地点安排路线。"],
+ bub_fog:["안개가 낀 날에는 가까운 장소 위주로 구성합니다.", "On foggy days, stops are kept close together.", "霧の日は近い場所を中心に構成します。", "雾天以较近的地点为主安排。"],
+ bub_sun:["맑은 날에도 실내 휴식 장소를 포함할 수 있습니다.", "Even on clear days, indoor breaks can be included.", "晴れの日も屋内で休める場所を含められます。", "晴天也可以包含室内休息地点。"],
+ hero:["조건을 선택하면 반나절 코스를 구성합니다.", "Select your conditions to get a half-day course.", "条件を選択すると半日コースを作成します。", "选择条件即可生成半天路线。"],
+ q_who:["누구랑 가요?","Who's coming?","誰と行きますか？","和谁一起去？"],
+ q_wx:["오늘 날씨는요?","Today's weather?","今日の天気は？","今天天气如何？"],
+ q_wx_h:["(여러 개 선택 가능 · 여러 개를 고르면 가장 까다로운 조건에 맞춰요)","(Choose several — I'll plan for the toughest one)","(複数選択可・最も厳しい条件に合わせます)","(可多选，按最苛刻的条件安排)"],
+ q_time:["얼마나 돌아다닐까요?","How long will you be out?","どのくらい回りますか？","打算玩多久？"],
+ q_move:["이동수단은요?","How will you get around?","移動手段は？","出行方式？"],
+ walk_t:["걷기 적게","Less walking","歩く距離を少なく","少走路"],
+ walk_d:["켜면 가까운 장소끼리 묶어 구성합니다.","On: stops are grouped close together.","オンにすると近い場所をまとめて組みます。","开启后会把相近的地点排在一起。"],
+ go:["코스 짜기","Build my course","コースを作る","生成路线"],
+ slow:["조금만 더 기다려 주세요…","Just a little longer…","もう少しお待ちください…","请再稍等一下…"],
+ err_t:["코스를 만들지 못했습니다. 다시 시도해 주세요.","Couldn't build the course.","コースを作れませんでした。","无法生成路线。"],
+ retry:["다시 시도","Try again","もう一度","重试"],
+ change:["조건 바꾸기","Change conditions","条件を変える","修改条件"],
+ relaxed:[" 동행 조건에 맞는 장소가 적어 범위를 조금 넓혔습니다."," Few places fit your group exactly, so I widened the range a bit."," 同行条件に合う場所が少ないため、範囲を少し広げました。"," 符合同行条件的地方较少，所以稍微放宽了范围。"],
+ empty:["조건에 맞는 장소를 찾지 못했습니다. 날씨나 동행을 바꿔 다시 선택해 주세요.","No matching places. Try changing the weather or your group.","条件に合う場所が見つかりませんでした。天気や同行者を変えてみてください。","没有找到符合条件的地点，请调整天气或同行人。"],
+ b_quiet:["더 한적하게","Quieter","もっと静かに","更安静"],
+ b_kids:["아이 동반","With kids","子連れ","带孩子"],
+ b_again:["다른 코스","Another course","別のコース","换一条路线"],
+ b_share:["공유하기","Share","共有する","分享"],
+ b_taxi:["택시 기사님께 보여주기","Show to taxi driver","タクシーの運転手に見せる","给出租车司机看"],
+ tip:["로컬 팁","Local tip","ローカルのヒント","本地小贴士"],
+ map:["지도로 보기 (카카오맵)","Open in KakaoMap","KakaoMapで見る","在KakaoMap查看"],
+ site_o:["영업시간 확인 (공식 사이트)","Check hours (official site)","営業時間を確認（公式サイト）","确认营业时间（官网）"],
+ site_t:["영업시간 확인 (관광 정보)","Check hours (tourism info)","営業時間を確認（観光情報）","确认营业时间（旅游信息）"],
+ kakao:["","KakaoMap tip: in the app, go to Settings → Language → English to see it in English.","KakaoMapのヒント：アプリの設定→言語→Englishで英語表示にできます。","KakaoMap提示：在应用中选择 设置→语言→English，可切换为英文。"],
+ car:["↓ 차로 약 {n}분","↓ About {n} min by car","↓ 車で約{n}分","↓ 开车约{n}分钟"],
+ taxi:["↓ 택시로 약 {n}분","↓ About {n} min by taxi","↓ タクシーで約{n}分","↓ 打车约{n}分钟"],
+ walkm:["↓ 이동 약 {n}분","↓ About {n} min","↓ 移動約{n}分","↓ 移动约{n}分钟"],
+ dur:["약 {n}시간","~{n} h","約{n}時間","约{n}小时"],
+ sh_t:["코스 공유","Share your course","コースを共有","分享路线"],
+ sh_l:["보낼 내용을 확인해 주세요. 장소와 시간, 지도 링크가 글로 들어 있습니다.","Check what you'll send. It includes places, times and map links as text.","送る内容を確認してください。場所・時間・地図リンクが文章で入っています。","请确认发送内容。包含地点、时间和地图链接。"],
+ sh_sys:["휴대폰 공유창으로 보내기 (카카오톡·왓츠앱·메시지)","Send via your phone's share sheet (KakaoTalk, WhatsApp, Messages)","スマホの共有画面で送る（カカオトーク・WhatsApp・メッセージ）","通过手机分享窗口发送（KakaoTalk、WhatsApp、信息）"],
+ sh_copy:["텍스트 복사","Copy text","テキストをコピー","复制文字"],
+ sh_back:["결과로 돌아가기","Back to course","コースに戻る","返回路线"],
+ copied:["코스를 복사했습니다","Course copied","コピーしました","已复制"],
+ copyfail:["복사하지 못했습니다","Couldn't copy","コピーできませんでした","复制失败"],
+ tx_note:["이 화면을 기사님께 보여 주세요","Show this screen to the driver","この画面を運転手に見せてください","请把此画面给司机看"],
+ tx_prev:["이전 장소","Previous","前へ","上一个"],
+ tx_next:["다음 장소","Next","次へ","下一个"],
+ tx_copy:["주소 복사","Copy address","住所をコピー","复制地址"],
+ tx_warn:["주소는 샘플입니다. 출발 전 지도 앱에서 확인해 주세요.","The address is a sample — confirm it in a map app before you go.","住所はサンプルです。出発前に地図アプリで確認してください。","地址仅为示例，出发前请在地图应用中确认。"],
+ map_t:["코스 지도","Course map","コース地図","路线地图"],
+ wx_here:["내 위치","Your location","現在地","当前位置"],
+ wx_def:["제주시 기준","Jeju City","済州市","济州市"],
+ wx_now:["지금","Now","今","现在"],
+ wx_use:["선택하기","Use this","選ぶ","选择"],
+ wx_names:{rain:["비","Rain","雨","雨"],snow:["눈","Snow","雪","雪"],fog:["안개","Fog","霧","雾"],clear:["맑음","Clear","晴れ","晴"],cloud:["흐림","Cloudy","曇り","阴"],wind:["강풍","Windy","強風","大风"]},
+ foot:["프로토타입 · 장소 정보(소요시간·팁·주소 포함)는 샘플입니다. 실제 이용 전에 운영 여부와 휴관일을 확인해 주세요. 추천은 규칙 기반이며 AI 연동은 다음 단계에서 붙입니다. 외국어 번역은 초안이며 검수가 필요합니다.","Prototype · place info (durations, tips, addresses) is sample content. Check opening days before you go. Recommendations are rule-based; AI comes in a later step. Translations are drafts and need review.","プロトタイプ · 場所の情報（所要時間・ヒント・住所）はサンプルです。利用前に営業状況と休館日を確認してください。推薦はルールベースで、AI連携は次の段階です。翻訳は草案で、確認が必要です。","原型 · 地点信息（时长、小贴士、地址）为示例内容。出发前请确认营业情况和休馆日。推荐基于规则，AI 将在下一阶段接入。翻译为草稿，需要校对。"]
+};
+const OPT = {
+ who:[["혼자",["혼자","Solo","一人","一个人"]],["커플",["커플","Couple","カップル","情侣"]],["가족",["가족(아이 동반)","Family with kids","家族（子連れ）","家庭（带孩子）"]],["친구",["친구","Friends","友達","朋友"]]],
+ weather:[["비",["비","Rain","雨","雨"]],["강풍",["강풍","Strong wind","強風","强风"]],["안개",["안개","Fog","霧","雾"]],["맑음",["맑음","Clear","晴れ","晴"]]],
+ time:[["반나절",["반나절","Half day","半日","半天"]],["하루",["하루","Full day","1日","一整天"]]],
+ move:[["렌터카",["렌터카","Rental car","レンタカー","租车"]],["버스·도보",["버스·도보","Bus · walk","バス・徒歩","公交·步行"]],["택시",["택시","Taxi","タクシー","出租车"]]]
+};
+const REGION = {"제주시":["제주시","Jeju City","済州市","济州市"],"서쪽":["서쪽","West","西部","西部"],"동쪽":["동쪽","East","東部","东部"],"서귀포":["서귀포","Seogwipo","西帰浦","西归浦"]};
+const TYPE = {"박물관":["박물관","Museum","博物館","博物馆"],"미술관":["미술관","Art museum","美術館","美术馆"],"체험":["체험","Experience","体験","体验"],"시장":["시장","Market","市場","市场"],"수족관":["수족관","Aquarium","水族館","水族馆"]};
+const INDOOR = {"실내":["실내","Indoor","屋内","室内"],"반실내":["반실내","Partly indoor","半屋内","半室内"]};
+
+const state = {lang:'ko',who:null,weather:['비'],time:null,move:null,walk:null};
+(function(){ const n=(navigator.language||'ko').toLowerCase(); state.lang = n.startsWith('ko')?'ko': n.startsWith('ja')?'ja': n.startsWith('zh')?'zh': n.startsWith('es')?'es':'en'; })();
+const L = a => a[IDX[state.lang]];
+const T = k => L(I18N[k]);
+
+// ---------- 예약·공식 사이트 링크 (접속 확인한 주소, 시장은 관광 포털) ----------
+const SITES = {
+  "국립제주박물관":["https://jeju.museum.go.kr/html/kr/","o"],
+  "제주도립미술관":["https://www.jeju.go.kr/jmoa/","o"],
+  "제주4·3평화기념관":["https://jeju43peace.or.kr/","o"],
+  "넥슨컴퓨터박물관":["https://www.nexonmuseum.org/","o"],
+  "동문시장":["https://www.visitjeju.net/kr/search/result?q="+encodeURIComponent("동문시장"),"t"],
+  "본태박물관":["https://bontemuseum.com/","o"],
+  "제주현대미술관":["https://www.jeju.go.kr/jejumuseum/index.htm","o"],
+  "항공우주박물관":["https://www.jdc-jam.com/main.do","o"],
+  "오설록 티뮤지엄":["https://www.osulloc.com/kr/ko/museum","o"],
+  "아쿠아플라넷 제주":["https://www.aquaplanet.co.kr/ko/jeju","o"],
+  "이중섭미술관":["https://culture.seogwipo.go.kr/jslee/index.htm","o"],
+  "테디베어뮤지엄":["http://www.teddybearmuseum.com/site/","o"],
+  "서귀포매일올레시장":["https://www.visitjeju.net/kr/search/result?q="+encodeURIComponent("서귀포매일올레시장"),"t"]
+};
+
+// ---------- 장소 데이터 (기획서 5.3 후보 13곳 확정. 소요시간·팁·주소는 샘플, 번역은 초안) ----------
+// names/intro/tip 순서: [ko, en, ja, zh]
+const PLACES = [
+ {name:"국립제주박물관",names:["국립제주박물관","National Museum of Jeju","国立済州博物館","国立济州博物馆"],addr:"제주특별자치도 제주시 일주동로 8",type:"박물관",indoor:"실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"제주시",quiet:true,
+  intro:["선사시대부터 근현대까지 제주의 역사와 문화를 한곳에서 볼 수 있는 박물관입니다.","A museum covering Jeju's history and culture from prehistoric times to the modern era.","先史時代から近現代まで、済州の歴史と文化を一か所で見られる博物館です。","可以一次了解济州从史前到近现代历史与文化的博物馆。"],
+  tip:["제주 역사 입문용으로 좋습니다. 첫 곳으로 넣기 편합니다.","Good as a first stop for an introduction to Jeju history.","済州の歴史の入門に最適。最初の立ち寄り先にぴったりです。","很适合作为了解济州历史的第一站。"]},
+ {name:"제주도립미술관",names:["제주도립미술관","Jeju Museum of Art","済州道立美術館","济州道立美术馆"],addr:"제주특별자치도 제주시 1100로 2894-78",type:"미술관",indoor:"실내",who:["커플","혼자","친구"],dur:1.5,region:"제주시",quiet:true,
+  intro:["제주 지역 작가의 작품과 기획전을 만날 수 있는 공립 미술관입니다.","A public art museum showing works by Jeju artists and special exhibitions.","済州の作家の作品や企画展を楽しめる公立美術館です。","展出济州艺术家作品和企划展的公立美术馆。"],
+  tip:["전시가 바뀌니 가기 전에 현재 전시를 확인해 보세요.","Exhibitions change, so check the current show before you go.","展示が変わるので、行く前に開催中の展示を確認しましょう。","展览会更换，出发前请确认当前展览。"]},
+ {name:"제주4·3평화기념관",names:["제주4·3평화기념관","Jeju April 3 Peace Memorial Hall","済州4・3平和記念館","济州4·3和平纪念馆"],addr:"제주특별자치도 제주시 명림로 430",type:"박물관",indoor:"실내",who:["혼자","가족","친구"],dur:1.5,region:"제주시",quiet:true,
+  intro:["제주4·3의 역사를 전시와 영상으로 차분히 돌아보는 곳입니다.","A quiet place to learn about the history of the Jeju April 3 events through exhibits and film.","済州4・3の歴史を展示と映像で静かに振り返る場所です。","通过展览和影像静静回顾济州4·3历史的地方。"],
+  tip:["차분히 둘러볼 시간이 필요한 곳이라 일정에 여유를 두세요.","Leave extra time in your schedule to look around calmly.","ゆっくり見学できるよう、予定に余裕を持たせてください。","需要安静参观的时间，请在行程中留出余裕。"]},
+ {name:"넥슨컴퓨터박물관",names:["넥슨컴퓨터박물관","Nexon Computer Museum","ネクソンコンピュータ博物館","NEXON电脑博物馆"],addr:"제주특별자치도 제주시 첨단로 242",type:"체험",indoor:"실내",who:["가족","친구"],dur:1.5,region:"제주시",quiet:false,
+  intro:["컴퓨터와 게임의 역사를 보고 직접 해볼 수 있는 체험형 박물관입니다.","A hands-on museum about the history of computers and games, where you can play too.","コンピューターとゲームの歴史を見て、実際に遊べる体験型博物館です。","可以了解电脑和游戏历史并亲自体验的体验型博物馆。"],
+  tip:["직접 해보는 전시가 많아 아이와 친구끼리 가기 좋습니다.","Lots of hands-on exhibits, great for kids and friends.","体験できる展示が多く、子どもや友達と行くのにおすすめです。","体验展示很多，适合带孩子或和朋友一起去。"]},
+ {name:"동문시장",names:["동문시장","Dongmun Market","東門市場","东门市场"],addr:"제주특별자치도 제주시 관덕로14길 20",type:"시장",indoor:"반실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"제주시",quiet:false,
+  intro:["제주 먹거리와 특산물을 한자리에서 구경할 수 있는 제주시의 대표 전통시장입니다.","Jeju's best-known traditional market, with local food and specialties in one place.","済州の食べ物や特産品が一か所で楽しめる、済州市の代表的な伝統市場です。","济州市的代表性传统市场，可以一次逛遍济州美食和特产。"],
+  tip:["출출할 때 간식 투어를 넣기 좋은 곳입니다.","A good spot to add a snack tour when you get hungry.","小腹がすいたときの食べ歩きにぴったりです。","肚子饿时加入小吃之旅很合适。"]},
+ {name:"본태박물관",names:["본태박물관","Bonte Museum","ボンテ博物館","本态博物馆"],addr:"제주특별자치도 서귀포시 안덕면 일주서로 2100",type:"박물관",indoor:"실내",who:["커플","혼자","친구"],dur:2,region:"서쪽",quiet:true,
+  intro:["한국 공예품과 현대미술을 함께 전시하고, 안도 다다오가 설계한 건축으로도 알려진 곳입니다.","Shows Korean crafts and contemporary art in a building designed by Tadao Ando.","韓国の工芸品と現代美術を展示し、安藤忠雄設計の建築でも知られています。","展出韩国工艺品和现代艺术，也以安藤忠雄设计的建筑闻名。"],
+  tip:["건물 자체가 볼거리라 사진 찍는 시간을 넉넉히 잡으세요.","The building itself is a highlight, so allow time for photos.","建物自体が見どころなので、写真を撮る時間を多めに取りましょう。","建筑本身就是看点，请多留些拍照时间。"]},
+ {name:"제주현대미술관",names:["제주현대미술관","Jeju Museum of Contemporary Art","済州現代美術館","济州现代美术馆"],addr:"제주특별자치도 제주시 한경면 저지14길 35",type:"미술관",indoor:"실내",who:["커플","혼자","친구"],dur:1.5,region:"서쪽",quiet:true,
+  intro:["현대미술 작품을 전시하는 미술관으로, 저지예술인마을에 자리해 있습니다.","A contemporary art museum in Jeoji Artists' Village.","現代美術を展示する美術館で、楮旨芸術人村にあります。","位于楮旨艺术人村的现代美术馆。"],
+  tip:["전시 관람 뒤 주변 산책은 날씨를 보고 정하세요.","Decide on a walk around the area after the exhibits based on the weather.","展示のあとの周辺散策は、天気を見て決めましょう。","参观后是否在周边散步，请根据天气决定。"]},
+ {name:"항공우주박물관",names:["항공우주박물관","Jeju Aerospace Museum","済州航空宇宙博物館","济州航空宇宙博物馆"],addr:"제주특별자치도 서귀포시 안덕면 신화역사로 218",type:"박물관",indoor:"실내",who:["가족","친구"],dur:2,region:"서쪽",quiet:false,
+  intro:["항공기와 우주 관련 전시, 체험을 한곳에서 볼 수 있는 박물관입니다.","Aircraft and space exhibits with hands-on experiences in one museum.","航空機や宇宙に関する展示と体験を楽しめる博物館です。","可以参观航空器和宇宙展览并参与体验的博物馆。"],
+  tip:["체험형 전시가 있어 아이 동반 일정에 잘 맞습니다.","Hands-on exhibits make it a good fit for trips with kids.","体験展示があり、子ども連れの日程に合います。","有体验展示，适合带孩子的行程。"]},
+ {name:"오설록 티뮤지엄",names:["오설록 티뮤지엄","O'sulloc Tea Museum","オソルロック ティーミュージアム","O'sulloc 茶博物馆"],addr:"제주특별자치도 서귀포시 안덕면 신화역사로 15",type:"체험",indoor:"실내",who:["커플","가족","친구"],dur:1,region:"서쪽",quiet:false,
+  intro:["제주 녹차와 차 문화를 소개하는 공간입니다. 차와 디저트를 즐기며 쉬어가기 좋습니다.","Introduces Jeju green tea and tea culture; a nice place to rest with tea and dessert.","済州の緑茶とお茶文化を紹介する施設。お茶とデザートで一息つけます。","介绍济州绿茶和茶文化的空间，适合喝茶、吃甜点休息。"],
+  tip:["차 한 잔 하며 쉬어가는 코스의 중간 지점으로 좋습니다.","A great midpoint for a course with a tea break.","お茶で休憩するコースの中間地点にぴったりです。","很适合作为喝茶休息的路线中间站。"]},
+ {name:"아쿠아플라넷 제주",names:["아쿠아플라넷 제주","Aqua Planet Jeju","アクアプラネット済州","Aqua Planet 济州"],addr:"제주특별자치도 서귀포시 성산읍 섭지코지로 95",type:"수족관",indoor:"실내",who:["가족","커플"],dur:2.5,region:"동쪽",quiet:false,
+  intro:["다양한 해양생물을 가까이서 볼 수 있는 대형 수족관입니다.","A large aquarium where you can see many marine animals up close.","多彩な海の生き物を間近で見られる大型水族館です。","可以近距离观赏各种海洋生物的大型水族馆。"],
+  tip:["비 오는 날 가장 먼저 떠오르는 실내 코스라 일찍 가는 게 좋습니다.","The classic indoor choice on a rainy day, so go early.","雨の日の定番屋内スポットなので、早めに行くのがおすすめです。","雨天的经典室内选择，建议早点去。"]},
+ {name:"이중섭미술관",names:["이중섭미술관","Lee Jung-seob Museum","イ・ジュンソプ美術館","李仲燮美术馆"],addr:"제주특별자치도 서귀포시 이중섭로 27-3",type:"미술관",indoor:"실내",who:["커플","혼자"],dur:1,region:"서귀포",quiet:true,
+  intro:["화가 이중섭이 서귀포에 머문 시간을 기리는 아담한 미술관입니다.","A small museum honoring the time painter Lee Jung-seob spent in Seogwipo.","画家イ・ジュンソプが西帰浦で過ごした時間をたたえる小さな美術館です。","纪念画家李仲燮在西归浦生活时光的小型美术馆。"],
+  tip:["규모가 아담해서 짧게 들르기 좋습니다.","Compact, so it works well for a short visit.","小規模で、短時間の立ち寄りに向いています。","规模小巧，适合短暂参观。"]},
+ {name:"테디베어뮤지엄",names:["테디베어뮤지엄","Teddy Bear Museum","テディベアミュージアム","泰迪熊博物馆"],addr:"제주특별자치도 서귀포시 중문관광로110번길 31",type:"체험",indoor:"실내",who:["가족","커플"],dur:1.5,region:"서귀포",quiet:false,
+  intro:["다양한 테디베어 작품과 전시 공간을 둘러보는 체험형 전시관입니다.","An experience-style exhibition hall with many teddy bear works.","さまざまなテディベア作品を見て回る体験型の展示館です。","展示各种泰迪熊作品的体验型展馆。"],
+  tip:["사진 찍기 좋은 공간이 많습니다.","Plenty of photo-friendly spaces.","写真映えするスポットがたくさんあります。","有很多适合拍照的空间。"]},
+ {name:"서귀포매일올레시장",names:["서귀포매일올레시장","Seogwipo Maeil Olle Market","西帰浦毎日オルレ市場","西归浦每日偶来市场"],addr:"제주특별자치도 서귀포시 중앙로62번길 18",type:"시장",indoor:"반실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"서귀포",quiet:false,
+  intro:["먹거리와 특산물을 구경하기 좋은 서귀포의 대표 전통시장입니다.","Seogwipo's representative traditional market for food and local specialties.","食べ物や特産品を見て回るのに良い、西帰浦の代表的な伝統市場です。","适合逛美食和特产的西归浦代表性传统市场。"],
+  tip:["식사나 간식 시간으로 끼워 넣기 좋습니다.","Easy to slot in as a meal or snack stop.","食事や軽食の時間に組み込みやすい場所です。","很容易安排成用餐或小吃时间。"]}
+];
+const NEXT = {"제주시":["동쪽","서쪽"],"서쪽":["제주시","서귀포"],"서귀포":["서쪽","동쪽"],"동쪽":["제주시","서귀포"]};
+const LOAD_MSGS = [["코스를 구성하는 중입니다…", "조건에 맞는 장소를 고르는 중입니다…", "이동 순서를 정리하는 중입니다…"], ["Building your course…", "Selecting places that fit…", "Arranging the route…"], ["コースを作成しています…", "条件に合う場所を選んでいます…", "移動の順番を整理しています…"], ["正在生成路线…", "正在挑选合适的地点…", "正在整理移动顺序…"]];
+const WHO_KEY = k => k; // 내부 키가 곧 장소 데이터의 적합 동행 값
+
+
+// ---------- 스페인어(es) 추가: 각 배열의 다섯 번째 값 ----------
+(function(){
+const ES_I18N={
+ sub:"Aunque llueva, Jeju sigue siendo genial",
+ bub_def:"Empieza seleccionando el clima de hoy.",
+ bub_rain:"Plan en lugares techados para un día de lluvia.",
+ bub_fog:"En días de niebla, se priorizan lugares cercanos.",
+ bub_sun:"Con buen tiempo también se incluyen pausas bajo techo.",
+ hero:"Selecciona tus condiciones y recibe un plan de medio día.",
+ q_who:"¿Con quién vas?",q_wx:"¿Cómo está el clima hoy?",
+ q_wx_h:"(Puedes elegir varios: planifico según el más difícil)",
+ q_time:"¿Cuánto tiempo tienes?",q_move:"¿Cómo te mueves?",
+ walk_t:"Caminar poco",walk_d:"Activado: agrupo las paradas cercanas.",
+ go:"Crear mi plan",slow:"Un momento más…",err_t:"No se pudo crear el plan.",retry:"Reintentar",change:"Cambiar condiciones",
+ relaxed:" Hay pocos lugares ideales para tu grupo, así que amplié un poco el rango.",
+ empty:"No hay lugares que coincidan. Prueba a cambiar el clima o el grupo.",
+ b_quiet:"Más tranquilo",b_kids:"Con niños",b_again:"Otro plan",b_share:"Compartir",b_taxi:"Mostrar al taxista",
+ tip:"Consejo local",map:"Abrir en KakaoMap",
+ site_o:"Ver horarios (web oficial)",site_t:"Ver horarios (info turística)",
+ kakao:"Consejo de KakaoMap: en la app, ve a Ajustes → Idioma → English para verla en inglés.",
+ car:"↓ Unos {n} min en coche",taxi:"↓ Unos {n} min en taxi",walkm:"↓ Unos {n} min",
+ dur:"~{n} h",
+ sh_t:"Compartir tu plan",sh_l:"Revisa lo que enviarás: incluye lugares, horarios y enlaces al mapa en texto.",
+ sh_sys:"Enviar con el menú de tu móvil (KakaoTalk, WhatsApp, Mensajes)",sh_copy:"Copiar texto",sh_back:"Volver al plan",
+ copied:"Plan copiado",copyfail:"No se pudo copiar",
+ tx_note:"Muestra esta pantalla al conductor",tx_prev:"Anterior",tx_next:"Siguiente",tx_copy:"Copiar dirección",
+ tx_warn:"La dirección es de ejemplo: confírmala en una app de mapas antes de salir.",
+ wx_here:"Tu ubicación",wx_def:"Ciudad de Jeju",wx_now:"Ahora",wx_use:"Usar",
+ foot:"Prototipo · los datos de los lugares (duración, consejos, direcciones) son de ejemplo. Comprueba los días de apertura antes de ir. Las recomendaciones se basan en reglas; la IA llegará en una fase posterior. Las traducciones son borradores y requieren revisión."
+};
+Object.entries(ES_I18N).forEach(([k,v])=>{ if(I18N[k]) I18N[k][4]=v; else console.warn('missing',k); });
+const ES_OPT={who:{"혼자":"Solo/a","커플":"Pareja","가족":"Familia con niños","친구":"Amigos"},weather:{"비":"Lluvia","강풍":"Viento fuerte","안개":"Niebla","맑음":"Despejado"},time:{"반나절":"Medio día","하루":"Día completo"},move:{"렌터카":"Coche de alquiler","버스·도보":"Bus · a pie","택시":"Taxi"}};
+Object.entries(ES_OPT).forEach(([k,m])=>OPT[k].forEach(o=>o[1][4]=m[o[0]]));
+const ES_REG={"제주시":"Ciudad de Jeju","서쪽":"Oeste","동쪽":"Este","서귀포":"Seogwipo"};
+Object.entries(ES_REG).forEach(([k,v])=>REGION[k][4]=v);
+const ES_TYPE={"박물관":"Museo","미술관":"Museo de arte","체험":"Experiencia","시장":"Mercado","수족관":"Acuario"};
+Object.entries(ES_TYPE).forEach(([k,v])=>TYPE[k][4]=v);
+INDOOR["실내"][4]="Interior";INDOOR["반실내"][4]="Semiinterior";
+I18N.wx_names.rain[4]="Lluvia";I18N.wx_names.snow[4]="Nieve";I18N.wx_names.fog[4]="Niebla";I18N.wx_names.clear[4]="Despejado";I18N.wx_names.cloud[4]="Nublado";I18N.wx_names.wind[4]="Viento";
+I18N.map_t[4]="Mapa del plan";
+LOAD_MSGS[4]=["Creando tu plan…","Seleccionando lugares adecuados…","Ordenando el recorrido…"];
+const ES_P={
+"국립제주박물관":["Museo Nacional de Jeju","Un museo sobre la historia y la cultura de Jeju, desde la prehistoria hasta la era moderna.","Buena primera parada para conocer la historia de Jeju."],
+"제주도립미술관":["Museo de Arte de Jeju","Museo público con obras de artistas de Jeju y exposiciones temporales.","Las exposiciones cambian: revisa la muestra actual antes de ir."],
+"제주4·3평화기념관":["Sala Conmemorativa de la Paz del 3 de abril de Jeju","Un lugar tranquilo para conocer la historia del 3 de abril de Jeju mediante exposiciones y vídeos.","Deja tiempo extra en tu plan para recorrerlo con calma."],
+"넥슨컴퓨터박물관":["Museo de Computadoras Nexon","Museo interactivo sobre la historia de los ordenadores y los videojuegos, donde también se puede jugar.","Muchas exposiciones interactivas, ideal para niños y amigos."],
+"동문시장":["Mercado Dongmun","El mercado tradicional más conocido de la ciudad de Jeju, con comida y productos locales.","Buen sitio para un recorrido de tentempiés cuando te dé hambre."],
+"본태박물관":["Museo Bonte","Exhibe artesanía coreana y arte contemporáneo en un edificio diseñado por Tadao Ando.","El edificio es una atracción en sí: deja tiempo para fotos."],
+"제주현대미술관":["Museo de Arte Contemporáneo de Jeju","Museo de arte contemporáneo en la Aldea de Artistas de Jeoji.","Decide si paseas por los alrededores según el tiempo."],
+"항공우주박물관":["Museo Aeroespacial de Jeju","Aviones y exposiciones espaciales con actividades interactivas en un solo museo.","Las exposiciones interactivas encajan bien con niños."],
+"오설록 티뮤지엄":["Museo del Té O'sulloc","Presenta el té verde y la cultura del té de Jeju; ideal para descansar con té y postre.","Una gran parada intermedia para una pausa con té."],
+"아쿠아플라넷 제주":["Aqua Planet Jeju","Gran acuario donde ver de cerca muchos animales marinos.","El clásico plan de interior en días de lluvia: ve temprano."],
+"이중섭미술관":["Museo Lee Jung-seob","Pequeño museo que recuerda el tiempo que el pintor Lee Jung-seob vivió en Seogwipo.","Compacto: perfecto para una visita corta."],
+"테디베어뮤지엄":["Museo del Osito de Peluche","Sala de exposiciones con muchas obras de ositos de peluche.","Muchos rincones ideales para fotos."],
+"서귀포매일올레시장":["Mercado Maeil Olle de Seogwipo","El mercado tradicional más representativo de Seogwipo para comida y productos locales.","Fácil de encajar como parada para comer o picar algo."]
+};
+PLACES.forEach(p=>{const e=ES_P[p.name]; p.names[4]=e[0]; p.intro[4]=e[1]; p.tip[4]=e[2];});
+})();
+const hasWx = (...l)=>l.some(x=>state.weather.includes(x));
+const walkOn = ()=> state.walk===null ? state.who==='커플' : state.walk;
+let mods = {quiet:false,kids:false,seed:1};
+let lastCourse = [];
+let taxiIdx = 0;
+const $ = id => document.getElementById(id);
+
+// ---------- 화면 문구·칩 그리기 ----------
+function setTheme(){
+  const k = hasWx("비","강풍") ? "rain" : hasWx("안개") ? "fog" : hasWx("맑음") ? "sun" : "def";
+  if(k!=="def") document.documentElement.dataset.wx = k; else delete document.documentElement.dataset.wx;
+  $('bubble').textContent = T('bub_'+k);
+}
+function updateGo(){ $('go').disabled = !(state.who && state.weather.length && state.time && state.move); }
+function renderChips(){
+  document.querySelectorAll('.chips').forEach(box=>{
+    const key=box.dataset.key; box.innerHTML='';
+    OPT[key].forEach(([val,labels])=>{
+      const b=document.createElement('button');
+      b.className='chip'; b.type='button'; b.textContent=L(labels); b.dataset.v=val;
+      const on = key==='weather' ? state.weather.includes(val) : state[key]===val;
+      b.setAttribute('aria-pressed', on?'true':'false');
+      b.onclick=()=>{
+        if(key==='weather'){
+          const i=state.weather.indexOf(val); if(i>=0) state.weather.splice(i,1); else state.weather.push(val);
+          box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', state.weather.includes(c.dataset.v)?'true':'false'));
+          setTheme();
+        } else {
+          state[key]=val;
+          box.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed', c===b?'true':'false'));
+          if(key==='who') syncWalk();
+        }
+        updateGo();
+      };
+      box.appendChild(b);
+    });
+  });
+}
+function syncWalk(){ $('walk').setAttribute('aria-checked', walkOn()?'true':'false'); }
+function renderLangbar(){
+  const bar=$('langbar'); bar.innerHTML='';
+  LANGS.forEach(([code,label])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='chip'; b.textContent=label;
+    b.setAttribute('aria-pressed', state.lang===code?'true':'false'); b.lang=code;
+    b.onclick=()=>{ state.lang=code; track('language_change',{lang:code}); applyLang(); };
+    bar.appendChild(b);
+  });
+}
+function applyLang(){
+  document.documentElement.lang = state.lang;
+  $('sub').textContent=T('sub'); $('herosub').textContent=T('hero');
+  $('q-who').textContent=T('q_who'); $('q-wx').textContent=T('q_wx'); $('q-wx-h').textContent=T('q_wx_h');
+  $('q-time').textContent=T('q_time'); $('q-move').textContent=T('q_move');
+  $('walk-t').textContent=T('walk_t'); $('walk-d').textContent=T('walk_d');
+  $('go').textContent=T('go'); $('retry').textContent=T('retry'); $('err-t').textContent=T('err_t'); $('err-change').textContent=T('change');
+  $('b-quiet').textContent=T('b_quiet'); $('b-kids').textContent=T('b_kids'); $('b-again').textContent=T('b_again');
+  $('b-taxi').textContent=T('b_taxi'); $('b-share').textContent=T('b_share'); $('reset').textContent=T('change');
+  $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
+  $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
+  $('foot').textContent=T('foot');
+  renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('on', s.id===id));
+  window.scrollTo(0,0);
+}
+
+// ---------- 추천 로직 (규칙 기반) ----------
+function rng(seed){ // mulberry32
+  let a = seed>>>0;
+  return ()=>{ a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+}
+function shuffle(arr,r){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
+
+function build(){
+  const r = rng(mods.seed*7919);
+  const who = mods.kids ? "가족" : WHO_KEY(state.who);
+  const need = state.time==="반나절" ? 3 : 5;
+
+  let pool = PLACES.filter(p=>{
+    // 여러 날씨를 고르면 가장 까다로운 조건에 맞춤
+    if(hasWx("비","강풍")) return p.indoor==="실내";
+    if(hasWx("안개")) return p.indoor!=="야외";
+    return true;
+  });
+  let matched = pool.filter(p=>p.who.includes(who));
+  if(matched.length < need) matched = pool; // 조건이 너무 좁으면 동행 조건을 완화
+  const relaxed = matched===pool && !pool.every(p=>p.who.includes(who));
+
+  const count = {};
+  matched.forEach(p=>count[p.region]=(count[p.region]||0)+1);
+  const regions = Object.keys(count).sort((a,b)=>count[b]-count[a] || (r()-.5));
+  if(!regions.length) return {course:[],relaxed:false};
+  const home = regions[0];
+  let allowed = [home];
+  // 걷기 적게: 한 지역 안에서 먼저 채우고, 모자랄 때만 인접 지역을 더함
+  // 그 외: 렌터카·택시는 인접 지역 1곳까지, 버스·도보는 한 지역 안에서
+  const canCross = walkOn() ? (matched.filter(p=>p.region===home).length < need) : (state.move==="렌터카" || state.move==="택시");
+  if(canCross){
+    const nb = NEXT[home].filter(x=>count[x]).sort((a,b)=>count[b]-count[a]);
+    if(nb.length) allowed.push(nb[0]);
+  }
+
+  let cand = shuffle(matched.filter(p=>allowed.includes(p.region)),r);
+  if(mods.quiet) cand.sort((a,b)=>(b.quiet?1:0)-(a.quiet?1:0));
+  const picked=[]; const usedTypes=new Set();
+  for(const p of cand){ if(picked.length>=need) break; if(!usedTypes.has(p.type)){picked.push(p);usedTypes.add(p.type);} }
+  for(const p of cand){ if(picked.length>=need) break; if(!picked.includes(p)) picked.push(p); }
+
+  picked.sort((a,b)=>allowed.indexOf(a.region)-allowed.indexOf(b.region));
+  if(state.time==="하루"){
+    const mi = picked.findIndex(p=>p.type==="시장");
+    if(mi>1){ const [m]=picked.splice(mi,1); picked.splice(1,0,m); }
+  }
+  return {course:picked,relaxed,home};
+}
+
+function fmt(mins){ const h=Math.floor(mins/60)%24, m=Math.round(mins%60); return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'); }
+function schedule(course){
+  let t = (state.time==="반나절" ? 13 : 10)*60;
+  const out=[];
+  course.forEach((p,i)=>{
+    const prev = course[i-1];
+    const gap = i===0 ? 0 : (prev.region===p.region ? 20 : 40);
+    const start=t+gap, end=start+Math.round(p.dur*60);
+    if(end>19*60 && out.length>=2) return; // 19시 넘어가는 일정은 제외
+    t = end;
+    out.push({p,start,end,gap});
+  });
+  return out;
+}
+const nameLoc = p => L(p.names);
+const mapUrl = p => 'https://map.kakao.com/link/search/'+encodeURIComponent(p.name+' 제주');
+const fill = (s,n)=>s.replace('{n}',n);
+
+
+// ---------- 코스 지도 (간단한 약도: 제주 윤곽 + 번호 핀, 외부 지도 없음) ----------
+const COORDS={"국립제주박물관": [33.5121, 126.5898], "제주도립미술관": [33.4537, 126.4768], "제주4·3평화기념관": [33.4583, 126.6128], "넥슨컴퓨터박물관": [33.4589, 126.5605], "동문시장": [33.5129, 126.5286], "본태박물관": [33.293, 126.368], "제주현대미술관": [33.3482, 126.2631], "항공우주박물관": [33.306, 126.3646], "오설록 티뮤지엄": [33.3059, 126.2893], "아쿠아플라넷 제주": [33.4326, 126.9275], "이중섭미술관": [33.2459, 126.5642], "테디베어뮤지엄": [33.249, 126.4108], "서귀포매일올레시장": [33.2477, 126.5633]};
+const ISLAND=[[126.17,33.35],[126.25,33.44],[126.32,33.51],[126.43,33.555],[126.55,33.52],[126.65,33.54],[126.78,33.555],[126.90,33.52],[126.965,33.46],[126.935,33.40],[126.90,33.33],[126.80,33.28],[126.70,33.24],[126.55,33.225],[126.40,33.215],[126.30,33.21],[126.22,33.22],[126.16,33.26],[126.145,33.31]];
+function mapSvg(stops){
+  const W=600,H=320,px=([lo,la])=>[(lo-126.10)/0.90*W,(33.59-la)/0.40*H];
+  const land=ISLAND.map(px).map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ');
+  const pts=stops.map(p=>({p,xy:px([COORDS[p.name][1],COORDS[p.name][0]])}));
+  // 코스가 모여 있으면 그 부분을 확대해서 보여줌 (종횡비 유지)
+  const xs=pts.map(o=>o.xy[0]),ys=pts.map(o=>o.xy[1]);
+  let w=Math.max(Math.max(...xs)-Math.min(...xs)+170,330),h=Math.max(Math.max(...ys)-Math.min(...ys)+110,W<0?0:107);
+  const k=Math.min(1,Math.max(w/W,h/H)); w=W*k;h=H*k;
+  let x0=(Math.min(...xs)+Math.max(...xs))/2-w/2,y0=(Math.min(...ys)+Math.max(...ys))/2-h/2;
+  x0=Math.max(-20,Math.min(W+20-w,x0)); y0=Math.max(-20,Math.min(H+20-h,y0));
+  const line=pts.length>1?`<polyline points="${pts.map(o=>o.xy.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#1b8a8f" stroke-width="${3*k}" stroke-dasharray="${7*k} ${6*k}" stroke-linecap="round" stroke-linejoin="round"/>`:'';
+  const pins=pts.map((o,i)=>`<g><circle cx="${o.xy[0].toFixed(1)}" cy="${o.xy[1].toFixed(1)}" r="${15*k}" fill="${i===0?'#f3c332':'#1b8a8f'}" stroke="#fff" stroke-width="${3*k}"/><text x="${o.xy[0].toFixed(1)}" y="${(o.xy[1]+5.5*k).toFixed(1)}" text-anchor="middle" font-size="${16*k}" font-weight="800" fill="${i===0?'#262a2d':'#fff'}" font-family="inherit">${i+1}</text></g>`).join('');
+  return `<svg viewBox="${x0.toFixed(1)} ${y0.toFixed(1)} ${w.toFixed(1)} ${h.toFixed(1)}" role="img" aria-label="${T('map_t')}" style="width:100%;aspect-ratio:600/320;display:block"><rect x="-50" y="-50" width="${W+100}" height="${H+100}" fill="#e4f1f0"/><polygon points="${land}" fill="#d3d9d6" stroke="#aab4b0" stroke-width="${1.5*k}" stroke-linejoin="round"/>${line}${pins}</svg>`;
+}
+// ---------- 결과 화면 ----------
+let lastRelaxed=false;
+function render(){
+  const {course,relaxed} = build();
+  lastRelaxed = relaxed;
+  lastCourse = schedule(course);
+  const sum = $('summary'); sum.innerHTML='';
+  const lab = (key,val)=>L(OPT[key].find(o=>o[0]===val)[1]);
+  [lab('who',state.who),...state.weather.map(w=>lab('weather',w)),lab('time',state.time),lab('move',state.move)].forEach(t=>{ sum.insertAdjacentHTML('beforeend',`<span class="tag">${t}</span>`); });
+  if(walkOn()) sum.insertAdjacentHTML('beforeend',`<span class="tag mod">${T('walk_t')}</span>`);
+  if(mods.kids) sum.insertAdjacentHTML('beforeend',`<span class="tag mod">${T('b_kids')}</span>`);
+  if(mods.quiet) sum.insertAdjacentHTML('beforeend',`<span class="tag mod">${T('b_quiet')}</span>`);
+
+  const tl=$('timeline'), lead=$('lead'), hint=$('kakaohint');
+  tl.innerHTML='';
+  const kh=T('kakao'); hint.style.display = kh ? 'block':'none'; hint.textContent=kh;
+  if(!lastCourse.length){
+    lead.textContent=''; $('cmap').style.display='none';
+    tl.innerHTML=`<div class="empty"><b>${T('empty')}</b></div>`;
+    return;
+  }
+  const shown = lastCourse.map(x=>x.p);
+  const cm=$('cmap'); cm.style.display='block'; cm.innerHTML=mapSvg(shown)+`<div class="cap"><b>${T('map_t')}</b><span>${shown.map((p,i)=>(i+1)+' '+nameLoc(p)).join(' → ')}</span></div>`;
+  const area = [...new Set(shown.map(p=>L(REGION[p.region])))].join(" · ");
+  const n=shown.length;
+  const leadF = [`${area} 중심으로 ${n}곳을 구성했습니다.`,`${n} stops around ${area}.`,`${area}中心に${n}か所をつなぎました。`,`以${area}为中心，安排了${n}个地点。`,`${n} paradas por ${area}.`];
+  lead.textContent = L(leadF) + (relaxed ? T('relaxed') : "");
+  const moveKey = state.move==="렌터카" ? 'car' : state.move==="택시" ? 'taxi' : 'walkm';
+  lastCourse.forEach(({p,start,end,gap},i)=>{
+    if(i>0) tl.insertAdjacentHTML('beforeend',`<div class="move">${fill(T(moveKey),gap)}</div>`);
+    const s = SITES[p.name];
+    const sub = state.lang==='ko' ? '' : `<div class="ko">${p.name}</div>`;
+    tl.insertAdjacentHTML('beforeend',`
+      <article class="card">
+        <div class="cardhead"><span class="time"><span class="n${i===0?' first':''}">${i+1}</span>${fmt(start)} – ${fmt(end)}</span><span class="rtag" data-r="${p.region}">${L(REGION[p.region])}</span></div>
+        <h4>${nameLoc(p)}</h4>${sub}
+        <div class="meta">${L(TYPE[p.type])} · ${L(INDOOR[p.indoor])} · ${fill(T('dur'),p.dur)}</div>
+        <p class="why">${L(p.intro)}</p>
+        <div class="tip"><b>${T('tip')}</b> ${L(p.tip)}</div>
+        <div class="links">
+          <a class="map" href="${mapUrl(p)}" target="_blank" rel="noopener" data-track="map" data-place="${p.name}">${T('map')} →</a>
+          ${s?`<a class="hours" href="${s[0]}" target="_blank" rel="noopener" data-track="site" data-place="${p.name}">${T('site_'+s[1])} →</a>`:''}
+        </div>
+      </article>`);
+  });
+}
+
+let slowTimer=null;
+function generate(){
+  show('s-loading');
+  $('errbox').classList.remove('on'); $('loadbox').classList.remove('hide');
+  $('loadmsg').textContent = L(LOAD_MSGS)[Math.floor(Math.random()*3)];
+  clearTimeout(slowTimer); slowTimer=setTimeout(()=>{ $('loadmsg').textContent=T('slow'); },15000);
+  setTimeout(()=>{
+    try{
+      render(); clearTimeout(slowTimer); show('s-result');
+      track('course_generated',{who:state.who,weather:state.weather.join(','),time:state.time,move:state.move,walk:walkOn(),lang:state.lang});
+    }catch(e){
+      clearTimeout(slowTimer);
+      $('loadbox').classList.add('hide'); $('errbox').classList.add('on');
+    }
+  }, 1100);
+}
+
+// ---------- 공유 화면 ----------
+function shareText(){
+  const lab = (key,val)=>L(OPT[key].find(o=>o[0]===val)[1]);
+  const head = `[${L(["비가 오는 제주엔","Rainy Day in Jeju","雨の日の済州","下雨天的济州","Jeju en día de lluvia"])}] ${lab('who',state.who)} · ${state.weather.map(w=>lab('weather',w)).join('·')} · ${lab('time',state.time)} · ${lab('move',state.move)}`;
+  const lines = lastCourse.map(({p,start,end})=>{
+    const n = state.lang==='ko' ? p.name : `${nameLoc(p)} (${p.name})`;
+    return `${fmt(start)}–${fmt(end)} ${n}\n${mapUrl(p)}`;
+  });
+  return [head,'',...lines].join('\n');
+}
+function toast(msg){
+  const t=$('toast'); t.textContent=msg; t.classList.add('on');
+  setTimeout(()=>t.classList.remove('on'),1800);
+}
+async function copyText(text, okMsg){
+  try{ await navigator.clipboard.writeText(text); toast(okMsg); }
+  catch(e){
+    try{
+      const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select();
+      const ok=document.execCommand('copy'); ta.remove();
+      toast(ok?okMsg:T('copyfail'));
+    }catch(_){ toast(T('copyfail')); }
+  }
+}
+
+// ---------- 택시 기사님께 보여주기 ----------
+function renderTaxi(){
+  const items = lastCourse.map(x=>x.p);
+  if(!items.length) return;
+  taxiIdx = (taxiIdx+items.length)%items.length;
+  const p = items[taxiIdx];
+  $('tx-name').textContent = p.name;
+  $('tx-addr').textContent = p.addr;
+  $('tx-loc').textContent = (state.lang==='ko' ? '' : nameLoc(p)+' · ') + `${taxiIdx+1} / ${items.length}`;
+}
+
+// ---------- 이벤트 ----------
+$('walk').onclick=()=>{ state.walk = !walkOn(); syncWalk(); };
+$('go').onclick=()=>{ mods={quiet:false,kids:false,seed:1}; generate(); };
+$('retry').onclick=generate;
+$('err-change').onclick=()=>show('s-input');
+document.querySelectorAll('[data-mod]').forEach(b=>{
+  b.onclick=()=>{
+    const m=b.dataset.mod;
+    if(m==='quiet') mods.quiet=true;
+    if(m==='kids') mods.kids=true;
+    mods.seed++;
+    generate();
+  };
+});
+$('reset').onclick=()=>show('s-input'); // 선택은 그대로 남아 있음
+$('b-share').onclick=()=>{ $('sh-pre').textContent=shareText(); show('s-share'); track('share_open'); };
+$('sh-back').onclick=()=>show('s-result');
+$('sh-copy').onclick=()=>{ copyText(shareText(),T('copied')); track('share_copy'); };
+$('sh-sys').onclick=async()=>{
+  const text=shareText();
+  if(navigator.share){
+    try{ await navigator.share({text}); track('share_system'); }catch(e){ /* 사용자가 닫음 */ }
+  } else { copyText(text,T('copied')); }
+};
+$('b-taxi').onclick=()=>{ taxiIdx=0; renderTaxi(); show('s-taxi'); track('taxi_open'); };
+$('tx-prev').onclick=()=>{ taxiIdx--; renderTaxi(); };
+$('tx-next').onclick=()=>{ taxiIdx++; renderTaxi(); };
+$('tx-copy').onclick=()=>{ const p=lastCourse[taxiIdx]?.p; if(p) copyText(p.addr,T('copied')); };
+$('tx-back').onclick=()=>show('s-result');
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-track]');
+  if(a) track(a.dataset.track==='site'?'site_click':'map_click',{place:a.dataset.place});
+});
+
+// ---------- 오늘의 날씨 (내 위치 → Open-Meteo, 키 없음) ----------
+let nowWx=null, nowWxFail=false; // {kind,temp,label,apply:[...]}
+function classify(code,wind){
+  const k = [45,48].includes(code)?'fog' : (code>=51&&code<=67)||(code>=80&&code<=82)||code>=95 ? 'rain' : (code>=71&&code<=77)||code===85||code===86 ? 'snow' : code<=1 ? 'clear' : 'cloud';
+  const windy = wind>=36; // km/h, 약 10m/s
+  const apply = k==='rain'||k==='snow' ? ['비'] : k==='fog' ? ['안개'] : k==='clear' ? ['맑음'] : ['맑음']; // 흐림은 비가 아니므로 맑음으로 적용
+  if(windy && !apply.includes('강풍')) apply.push('강풍');
+  return {kind:windy&&k!=='rain'&&k!=='snow'&&k!=='fog'?'wind':k, apply};
+}
+function renderNowWx(){
+  const el=$('nowx'); if(nowWxFail){el.classList.add('on');el.classList.remove('act');el.innerHTML='<span class="dot" style="background:#b8c2c0"></span><span>'+L(['날씨를 불러오지 못했습니다','Couldn\'t load the weather','天気を読み込めませんでした','无法加载天气','No se pudo cargar el clima'])+'</span>';return}
+  if(!nowWx){el.classList.remove('on');return}
+  const nm=L(I18N.wx_names[nowWx.kind]);
+  el.classList.add('on'); el.classList.toggle('act',nowWx.apply.length>0);
+  el.innerHTML=`<span class="dot"></span><span>${T(nowWx.whereKey)} · ${T('wx_now')} <b>${nm} ${nowWx.temp}°</b></span>`+(nowWx.apply.length?` <u>${T('wx_use')}</u>`:'');
+}
+$('nowx').onclick=()=>{
+  if(!nowWx||!nowWx.apply.length) return;
+  state.weather=nowWx.apply.slice(); renderChips(); setTheme(); updateGo(); track('weather_apply',{kind:nowWx.kind});
+};
+async function loadWx(lat,lon,whereKey){
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`;
+    const j=await (await fetch(u)).json(); const c=j.current;
+    const cl=classify(c.weather_code,c.wind_speed_10m);
+    if(whereKey==='wx_def'&&nowWx&&nowWx.whereKey==='wx_here') return;
+    nowWx={kind:cl.kind,apply:cl.apply,temp:Math.round(c.temperature_2m),whereKey};
+    nowWxFail=false; setWhere();
+  }catch(e){ if(!nowWx){ nowWxFail=true; renderNowWx(); } }
+}
+function setWhere(){ if(nowWx){ nowWx.where=T(nowWx.whereKey); renderNowWx(); } }
+(function(){
+  loadWx(33.50,126.53,'wx_def'); // 먼저 제주시 날씨를 바로 보여주고
+  if(navigator.geolocation) navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude,p.coords.longitude,'wx_here'),()=>{},{timeout:8000,maximumAge:600000}); // 위치를 허용하면 내 위치로 바꿈
+})();
+
+applyLang();
+</script>
+</body>
+</html>
