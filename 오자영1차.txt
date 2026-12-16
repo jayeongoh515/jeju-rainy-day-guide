@@ -1,4 +1,5 @@
 이름: 오자영
 주제: 비가 오는 제주엔 - 비 오는 날 제주에서 갈 곳을, 동행·날씨·시간·이동수단만 고르면 실내 중심의 반나절 코스로 짜주는 제주 날씨 맞춤 플랜B 가이드 (외국인 여행자를 위한 4개 언어 지원 포함)
 프로젝트 발표자료 링크: https://jayeongoh515.github.io/jeju-rainy-day-guide/presentation.html
-프로젝트 실행물 링크: https://jayeongoh515.github.io/jeju-rainy-day-guide/prototype/
+프로젝트 실행물 링크: https://github.com/jayeongoh515/jeju-rainy-day-guide
+
