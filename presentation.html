@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>비가 오는 제주엔 · 발표자료</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sea:#1f7a8c;--sea-dark:#14525e;--sea-soft:#e3f1f3;--tang:#f28a2e;--tang-soft:#fff1e3;--stone:#5b6670;--ink:#1d2a30;--bg:#f4f7f6;--line:#dbe5e5;--red:#d64545}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0e2f37;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);overflow:hidden}
+#stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center}
+.slide{position:absolute;inset:0;background:var(--bg);padding:56px 72px 48px;display:none;flex-direction:column;overflow:hidden}
+.slide.on{display:flex}
+.slide.dark{background:linear-gradient(150deg,#1f7a8c,#14525e);color:#fff}
+.kicker{font-size:16px;font-weight:700;color:var(--tang);letter-spacing:.06em;margin-bottom:10px}
+.dark .kicker{color:#ffd9b0}
+h1{font-size:68px;font-weight:900;letter-spacing:-.03em;line-height:1.15}
+h2{font-size:40px;font-weight:900;letter-spacing:-.02em;line-height:1.25;color:var(--sea-dark);margin-bottom:22px;word-break:keep-all}
+.dark h2{color:#fff}
+h3{font-size:22px;font-weight:700;margin-bottom:8px;color:var(--sea-dark)}
+p,li{font-size:22px;line-height:1.55;word-break:keep-all}
+.sub{font-size:26px;opacity:.9;margin-top:18px}
+.muted{color:var(--stone)}
+ul{padding-left:1.1em}
+li{margin-bottom:8px}
+b.hl{color:var(--tang)}
+.grid{display:grid;gap:18px}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 20px}
+.card.sea{background:var(--sea-soft);border-color:#c6e0e4}
+.card.tang{background:var(--tang-soft);border-color:#f6dfc7}
+.card.red{background:#fdeeee;border-color:#f3c4c4}
+.card.dash{border-style:dashed}
+.card h4{font-size:20px;font-weight:900;margin-bottom:6px}
+.card p,.card li{font-size:17px;line-height:1.5}
+.big{font-size:54px;font-weight:900;color:var(--sea);line-height:1}
+.big small{font-size:22px;font-weight:700}
+.tag{display:inline-block;font-size:14px;font-weight:700;border-radius:999px;padding:3px 11px;background:var(--sea-soft);color:var(--sea-dark);margin-right:6px}
+.tag.o{background:var(--tang-soft);color:#a8540a}.tag.r{background:#fdeeee;color:#a82a2a}
+table{border-collapse:collapse;width:100%;font-size:17px;background:#fff;border-radius:12px;overflow:hidden}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;line-height:1.45}
+th{background:var(--sea-soft);color:var(--sea-dark)}
+.foot{position:absolute;left:72px;right:72px;bottom:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--stone)}
+.dark .foot{color:#b9dde3}
+.row{display:flex;gap:28px;align-items:flex-start}
+.phone{width:240px;height:480px;border:10px solid #1d2a30;border-radius:34px;overflow:hidden;background:#fff;flex:none}
+.phone iframe{width:100%;height:100%;border:0}
+.flow{display:flex;align-items:stretch;gap:8px}
+.flow .st{flex:1;background:#fff;border:1.5px solid var(--sea);border-radius:14px;padding:12px;text-align:center;font-size:17px;font-weight:700;color:var(--sea-dark)}
+.flow .ar{align-self:center;font-size:24px;color:var(--stone)}
+.num{display:inline-flex;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:900;font-size:16px;align-items:center;justify-content:center;margin-right:8px;flex:none}
+.pt{display:flex;align-items:center;font-size:18px;font-weight:500;margin-bottom:10px;line-height:1.35}
+#nav{position:fixed;bottom:10px;right:14px;display:flex;gap:8px;z-index:9}
+#nav button{background:rgba(255,255,255,.9);border:0;border-radius:999px;width:42px;height:42px;font-size:18px;cursor:pointer;font-weight:700}
+#bar{position:fixed;left:0;top:0;height:4px;background:var(--tang);z-index:9;transition:width .2s}
+#count{position:fixed;bottom:18px;left:14px;color:#b9dde3;font-size:13px;z-index:9}
+a{color:var(--sea)}
+.links a{display:block;font-size:22px;font-weight:700;margin-bottom:6px}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<div id="stage">
+
+<section class="slide dark" style="justify-content:center">
+  <div class="kicker">제주 AI 부트캠프 3기 · 미니프로젝트</div>
+  <h1>비가 오는 제주엔</h1>
+  <p class="sub">비 오는 날 갈 곳을, 조건만 고르면 반나절 코스로 짜주는 제주 플랜B 가이드</p>
+  <p class="sub" style="font-size:20px;opacity:.75;margin-top:40px">기획 → 설문 → 기능·화면 정리 → 프로토타입까지 정리한 발표자료</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">목차</div><h2>오늘 이야기할 순서</h2>
+  <div class="grid g3" style="margin-top:6px">
+    <div class="card sea"><h4>1. 왜 만들었나</h4><p>문제와 기존 방법의 한계</p></div>
+    <div class="card sea"><h4>2. 누구를 위해</h4><p>설문 50건과 페르소나, 외국인 보조 타깃</p></div>
+    <div class="card sea"><h4>3. 무엇을 만드나</h4><p>기능 우선순위와 '꼭 필요' 3개</p></div>
+    <div class="card sea"><h4>4. 어떻게 보이나</h4><p>메뉴 구조, 이용 흐름, 화면 5개</p></div>
+    <div class="card sea"><h4>5. 어떻게 만드나</h4><p>AI 설계, 장소 13곳, 일정과 리스크</p></div>
+    <div class="card tang"><h4>6. 만든 것</h4><p>프로토타입 시연과 링크</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">1. 왜 만들었나</div>
+  <h2>비가 오면 제주 여행 일정이 한꺼번에 흔들립니다</h2>
+  <div class="grid g2">
+    <div>
+      <p>제주는 야외 일정 비중이 커서 비·강풍·안개가 오면 계획을 처음부터 다시 짜야 합니다.</p>
+      <p style="margin-top:14px">여행자는 그 자리에서 블로그와 지도 앱을 오가며 대안을 찾습니다.</p>
+      <p style="margin-top:22px"><b class="hl">조건 선택 한 번</b>으로 이 과정을 줄이는 것이 출발점입니다.</p>
+    </div>
+    <div class="grid" style="gap:12px">
+      <div class="card"><h4>블로그·검색</h4><p>글이 길고 날씨·동행 조건이 맞는지 직접 걸러야 함</p></div>
+      <div class="card"><h4>지도 앱</h4><p>장소는 많지만 "오늘 뭘 할지" 코스로 엮어주지 않음</p></div>
+      <div class="card"><h4>범용 AI 챗봇</h4><p>문 닫은 곳이나 없는 장소를 추천할 수 있음</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">1. 왜 만들었나</div>
+  <h2>해법: 조건 선택형 · 코스 단위 · 큐레이션 기반</h2>
+  <div class="flow" style="margin:6px 0 26px">
+    <div class="st">동행</div><div class="ar">+</div><div class="st">날씨</div><div class="ar">+</div><div class="st">시간</div><div class="ar">+</div><div class="st">이동수단</div><div class="ar">→</div><div class="st" style="background:var(--tang);border-color:var(--tang);color:#fff">시간대별 코스</div>
+  </div>
+  <div class="grid g3">
+    <div class="card sea"><h4>조건 선택형</h4><p>글을 쓰지 않아도 버튼 선택만으로 결과가 나옵니다.</p></div>
+    <div class="card sea"><h4>코스 단위 결과</h4><p>장소 나열이 아니라 시간대별 순서로 보여 줍니다. 설문에서 가장 마음에 든 점 1위(32%)였습니다.</p></div>
+    <div class="card sea"><h4>큐레이션 기반</h4><p>직접 정리한 실내 장소 13곳 안에서만 추천해 오답을 막습니다.</p></div>
+  </div>
+  <p class="muted" style="margin-top:22px;font-size:18px">콘셉트: 제주 토박이 친구가 "오늘은 이쪽으로 가보게" 하고 알려주는 말투와 톤</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">2. 누구를 위해 · 설문</div>
+  <h2>설문 50건으로 문제와 사용자를 확인했습니다</h2>
+  <div class="grid g4">
+    <div class="card"><div class="big">74<small>%</small></div><p>날씨 때문에 계획을 바꾼 적 있음</p></div>
+    <div class="card"><div class="big">76<small>%</small></div><p>그때의 날씨는 비</p></div>
+    <div class="card"><div class="big">82<small>%</small></div><p>서비스 사용 의향 4점 이상 (평균 4.16)</p></div>
+    <div class="card"><div class="big">3.66</div><p>추천 코스 만족도 평균 (개선 여지)</p></div>
+  </div>
+  <h3 style="margin-top:24px">가장 불편한 점은 한 곳에 쏠리지 않습니다</h3>
+  <div class="grid g5">
+    <div class="card"><b>36%</b><p>갈 곳 찾기</p></div><div class="card"><b>32%</b><p>이동 중 비 맞음</p></div><div class="card"><b>28%</b><p>영업시간·휴무 확인</p></div><div class="card"><b>28%</b><p>대기·혼잡</p></div><div class="card"><b>26%</b><p>이동 동선 짜기</p></div>
+  </div>
+  <p class="muted" style="margin-top:14px;font-size:16px">※ AI를 사용해 만든 가상의 응답 50건이라 실제 통계가 아니며, 방향을 잡기 위한 참고 자료입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">2. 누구를 위해 · 페르소나</div>
+  <h2>동행에 따라 필요한 것이 달라 4개 그룹으로 나눴습니다</h2>
+  <table>
+    <tr><th></th><th>A. 서연 (핵심)</th><th>B. 도현</th><th>C. 지호</th><th>D. 은지</th></tr>
+    <tr><th>유형</th><td>데이트 커플 30%</td><td>혼자 여행자 22%</td><td>친구 여행자 22%</td><td>가족 여행자 26%</td></tr>
+    <tr><th>가장 큰 불편</th><td>영업시간 확인, 이동 동선 짜기</td><td>갈 곳 찾기, 이동 중 비 맞음</td><td>대기·혼잡, 갈 곳 찾기</td><td>이동 중 비 맞음</td></tr>
+    <tr><th>원하는 것</th><td>걷는 거리 줄이기, 카카오톡 공유</td><td>조용한 카페·1인 식사 정보</td><td>단톡방 공유, 이미지 저장</td><td>아이 동반 배려</td></tr>
+  </table>
+  <p style="margin-top:22px;font-size:20px"><b class="hl">서연(커플)</b>을 핵심 페르소나로 정했습니다. 가장 큰 그룹이고, 주 타깃인 20~30대(70%)와 가장 가깝습니다.</p>
+  <p class="muted" style="font-size:16px;margin-top:8px">이름은 이해를 돕기 위한 가상 이름입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">2. 누구를 위해 · 보조 타깃</div>
+  <h2>한국어를 읽지 못하는 외국인 여행자도 타깃에 넣었습니다</h2>
+  <div class="row">
+    <div style="flex:1">
+      <div class="card tang"><h4>릴리 (가상) · 영어를 쓰는 개인 여행자</h4><p>카카오톡·네이버 지도 없이 구글 지도와 왓츠앱을 쓰고, 렌터카 없이 택시·버스로 다닙니다.</p></div>
+      <h3 style="margin-top:18px">흐름도를 따라가 보니 5곳에서 막혔습니다</h3>
+      <ul style="font-size:19px">
+        <li><b>A</b> 화면이 한국어뿐, 이동수단에 택시 없음</li>
+        <li><b>B</b> 제주 말투 로딩 문구를 이해 못 함</li>
+        <li><b>C</b> 한글 장소명·소개만 있고 지도 찾기 어려움</li>
+        <li><b>D</b> 카카오톡이 없어 공유 불가</li>
+        <li><b>E</b> 택시 기사님께 보여 줄 주소가 없음</li>
+      </ul>
+    </div>
+    <div style="flex:1">
+      <div class="card sea"><h4>추가한 기능 6개</h4>
+        <p><span class="tag o">1순위</span>언어 선택 (English·日本語·中文·한국어)</p>
+        <p><span class="tag o">1순위</span>장소명 한글·영문 병기와 번역</p>
+        <p><span class="tag o">1순위</span>카카오맵(영문 앱) 연결</p>
+        <p><span class="tag">2순위</span>텍스트 복사·기본 공유</p>
+        <p><span class="tag">2순위</span>택시 기사님께 보여주기</p>
+        <p><span class="tag">2순위</span>이동수단에 택시 추가</p>
+      </div>
+      <p style="font-size:17px;margin-top:14px">구글 지도는 한국에서 길 찾기가 불편해 <b>카카오맵으로 연결</b>합니다. 설문에 외국인 응답이 없어 근거는 흐름 점검입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">3. 무엇을 만드나</div>
+  <h2>기능 후보 10개를 세 단계로 나눠, '꼭 필요'는 3개로 줄였습니다</h2>
+  <div class="grid g3">
+    <div class="card sea"><h4>꼭 필요 (3)</h4>
+      <p><b>1 걷기 적게 코스</b> — 서연이 가장 원하는 것</p>
+      <p><b>2 카카오톡 공유</b> — 정해서 바로 보내기</p>
+      <p><b>4 영업시간·휴무 확인</b> — 서연의 가장 큰 불편</p></div>
+    <div class="card dash"><h4>있으면 좋음 (3, 점선)</h4>
+      <p>9 비 중심 첫 화면</p><p>6 아이 동반 모드</p><p>7 혼자 여행자 모드</p></div>
+    <div class="card dash"><h4>나중에 (3)</h4>
+      <p>3 코스 이미지 저장</p><p>5 혼잡 시간대 안내</p><p>10 비 안 맞는 이동 안내</p></div>
+  </div>
+  <div class="card red" style="margin-top:18px"><h4>하지 않기로 한 것</h4><p>8 카페·맛집·온천 후보 확대 — 장소를 더 추가하지 않기로 해 개발 범위에서 뺐습니다. 장소는 후보 13곳으로 확정합니다.</p></div>
+  <p class="muted" style="margin-top:14px;font-size:17px">핵심 페르소나를 도현이나 은지로 바꾸면 6번이나 7번이 '꼭 필요'로 올라갑니다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">4. 어떻게 보이나 · 메뉴 구조</div>
+  <h2>구성 A(흐름형, 화면 3개)로 확정했습니다</h2>
+  <div class="grid g2">
+    <div class="card sea"><h4>구성 A · 흐름형 (채택)</h4>
+      <div class="flow" style="margin:10px 0"><div class="st">메인<br><small>조건 선택</small></div><div class="ar">→</div><div class="st">결과<br><small>시간대별 코스</small></div><div class="ar">→</div><div class="st">공유</div></div>
+      <ul><li>서연의 핵심 순간은 비 오는 아침에 <b>빨리 정해서 보내는 것</b></li><li>6~7일차 일정에 화면 3개가 가장 안전</li><li>꼭 필요 3개를 메인·결과·공유에 하나씩 배치</li></ul></div>
+    <div class="card dash"><h4>구성 B · 탭형 (채택 안 함)</h4>
+      <p>홈 / 장소 둘러보기 / 코스 탭으로 나누는 방식</p>
+      <ul style="margin-top:8px"><li>장점: 후보 13곳을 한눈에 볼 수 있음</li><li>단점: 화면이 늘고, 장소를 더 추가하지 않아 둘러볼 목록이 작음</li></ul></div>
+  </div>
+  <p style="margin-top:20px;font-size:19px">외국인 메뉴(언어 선택, 병기, 카카오맵, 복사·기본 공유, 택시 보여주기)는 <b>기존 화면 안에 더하고</b> 화면 수는 늘리지 않았습니다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">4. 어떻게 보이나 · 이용 흐름</div>
+  <h2>둘째 날 아침 비: 헤맬 지점 8곳을 미리 찾았습니다</h2>
+  <div class="grid g2" style="gap:6px 36px;margin-top:4px">
+    <div>
+      <div class="pt"><span class="num">1</span>날씨 복수 선택 시 무엇을 따를지 모름</div>
+      <div class="pt"><span class="num">2</span>이동수단 선택(택시 없음)</div>
+      <div class="pt"><span class="num">3</span>걷기 적게를 어디서 켜는지</div>
+      <div class="pt"><span class="num">4</span>로딩이 길거나 실패할 때</div>
+    </div>
+    <div>
+      <div class="pt"><span class="num">5</span>마음에 안 들 때 재추천</div>
+      <div class="pt"><span class="num">6</span>공식 사이트로 나갔다 돌아오기</div>
+      <div class="pt"><span class="num">7</span>카카오톡으로 공유</div>
+      <div class="pt"><span class="num">8</span>둘이 합의가 안 될 때 처음부터</div>
+    </div>
+  </div>
+  <div class="flow" style="margin-top:20px">
+    <div class="st">앱 열기</div><div class="ar">→</div><div class="st">조건 선택</div><div class="ar">→</div><div class="st">로딩</div><div class="ar">→</div><div class="st">코스 확인</div><div class="ar">→</div><div class="st">공유 · 오늘 일정 확정</div>
+  </div>
+  <p class="muted" style="margin-top:16px;font-size:17px">전체 그림은 flow.html에서 볼 수 있습니다 (빨간 번호가 헤맬 지점).</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">4. 어떻게 보이나 · 화면 목록</div>
+  <h2>처음 만들 화면은 5개입니다</h2>
+  <div class="grid g5">
+    <div class="card sea"><h4>1 메인</h4><p>언어, 동행·날씨·시간·이동수단, 걷기 적게, 코스 짜기</p></div>
+    <div class="card"><h4>2 로딩</h4><p>캐릭터 문구, 15초 넘으면 안내, 실패 시 다시 시도</p></div>
+    <div class="card sea"><h4>3 결과</h4><p>시간대별 카드, 영업시간 확인, 지도, 재추천</p></div>
+    <div class="card"><h4>4 공유</h4><p>미리보기, 휴대폰 공유창, 텍스트 복사</p></div>
+    <div class="card tang"><h4>5 택시 기사님께</h4><p>한글 장소명·주소 큰 글씨, 다음 장소</p></div>
+  </div>
+  <p style="margin-top:22px;font-size:19px">만드는 순서는 <b>1 → 3 → 2 → 4 → 5</b>. 1·3이 있으면 핵심 흐름(조건 → 코스)이 돌아갑니다.</p>
+  <p class="muted" style="margin-top:12px;font-size:17px">미정: 5번을 독립 화면으로 둘지, 결과 안의 팝업으로 둘지.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">5. 어떻게 만드나 · AI 설계</div>
+  <h2>AI는 직접 정리한 장소 목록 안에서만 코스를 고릅니다</h2>
+  <div class="flow" style="margin:4px 0 22px">
+    <div class="st">조건 문장 생성</div><div class="ar">→</div><div class="st">장소 데이터(JSON) + 조건 전달</div><div class="ar">→</div><div class="st">목록 안에서만 선택·시간 배치</div><div class="ar">→</div><div class="st">카드 형식으로 출력</div>
+  </div>
+  <div class="grid g2">
+    <div class="card"><h4>날씨를 여러 개 고르면</h4><p>가장 까다로운 조건에 맞춥니다. 비·강풍 &gt; 안개 &gt; 맑음.</p></div>
+    <div class="card"><h4>이동 범위</h4><p>같은 지역 우선(인접 지역까지 42%, 같은 지역 36%). 걷기 적게를 켜면 한 지역 안에서 먼저 채웁니다.</p></div>
+  </div>
+  <p style="margin-top:18px;font-size:19px">없는 장소를 지어내는 오류를 막는 것이 설계의 핵심입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">5. 어떻게 만드나 · 장소 데이터</div>
+  <h2>장소는 실내 후보 13곳으로 확정했고, 더 추가하지 않습니다</h2>
+  <div class="grid g4" style="gap:12px">
+    <div class="card"><span class="tag">제주시</span><p>국립제주박물관<br>제주도립미술관<br>제주4·3평화기념관<br>넥슨컴퓨터박물관<br>동문시장</p></div>
+    <div class="card"><span class="tag">서쪽</span><p>본태박물관<br>제주현대미술관<br>항공우주박물관<br>오설록 티뮤지엄</p></div>
+    <div class="card"><span class="tag">동쪽</span><p>아쿠아플라넷 제주</p></div>
+    <div class="card"><span class="tag">서귀포</span><p>이중섭미술관<br>테디베어뮤지엄<br>서귀포매일올레시장</p></div>
+  </div>
+  <p style="margin-top:20px;font-size:19px">필드: 장소명, 유형, 실내 여부, 적합 동행, 소요시간, 지역, 로컬 팁, 영문 장소명, 한글 주소</p>
+  <p class="muted" style="font-size:17px;margin-top:8px">영업 여부·가격처럼 변하는 정보는 넣지 않고, 영업시간은 공식 사이트 링크로 연결합니다. 소요시간·팁·주소는 샘플이며 영문 소개는 AI 번역 초안입니다.</p>
+</section>
+
+<section class="slide">
+  <div class="kicker">5. 어떻게 만드나 · 일정과 리스크</div>
+  <h2>6일차에 핵심을, 7일차에는 다듬기만 합니다</h2>
+  <table>
+    <tr><th style="width:120px">시기</th><th>할 일</th><th style="width:150px">우선순위</th></tr>
+    <tr><td>6일차 오전</td><td>장소 데이터 13곳(영문명·한글 주소·영문 소개) 정리, 입력 화면</td><td>필수</td></tr>
+    <tr><td>6일차 오후</td><td>AI 코스 추천 연결, 결과 카드(영업시간 링크, 걷기 적게 순서)</td><td>필수</td></tr>
+    <tr><td>7일차 오전</td><td>카카오톡 공유, 언어 선택·병기·카카오맵, 이동수단 택시</td><td>필수</td></tr>
+    <tr><td></td><td>복사·기본 공유, 택시 보여주기, 재추천, 로딩</td><td>선택 (밀리면 제외)</td></tr>
+    <tr><td>7일차 오후</td><td>오류 점검, 모바일 확인, 발표 시연 연습</td><td>필수</td></tr>
+  </table>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card red"><h4>밀릴 때 빼는 순서</h4><p>로딩 → 재추천 → 택시 보여주기 → 장소 13곳을 10곳으로</p></div>
+    <div class="card sea"><h4>마지막까지 지킬 것</h4><p>꼭 필요 3개 + 외국인 1순위 3개</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">6. 만든 것 · 프로토타입</div>
+  <h2>직접 눌러 볼 수 있는 모바일 웹 프로토타입</h2>
+  <div class="row">
+    <div class="phone"><iframe src="prototype/index.html" title="prototype" loading="lazy"></iframe></div>
+    <div style="flex:1">
+      <ul style="font-size:20px">
+        <li>동행·날씨(복수)·시간·이동수단(렌터카/버스·도보/택시) 선택</li>
+        <li><b>걷기 적게</b> 스위치 (커플이면 자동 켜짐)</li>
+        <li>시간대별 코스 카드: 소개, 로컬 팁, 카카오맵, <b>영업시간 확인</b> 링크</li>
+        <li><b>4개 언어</b> 전환 (한·영·일·중), 장소명 병기</li>
+        <li><b>공유</b> 화면: 휴대폰 공유창, 텍스트 복사</li>
+        <li><b>택시 기사님께 보여주기</b>: 한글 주소 큰 글씨</li>
+        <li>더 한적하게 · 아이 동반 · 다른 코스 재추천</li>
+        <li>로딩 15초 안내, 실패 시 다시 시도</li>
+      </ul>
+      <p class="muted" style="font-size:16px;margin-top:10px">지금은 규칙 기반 추천이며, AI 연동은 다음 단계입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="kicker">마무리</div>
+  <h2>정한 것과 남은 것</h2>
+  <div class="grid g2">
+    <div class="card sea"><h4>정한 것</h4>
+      <ul><li>핵심 페르소나는 서연, '꼭 필요'는 3개</li><li>화면 3개 흐름형(구성 A) + 외국인 기능은 화면 안에 추가</li><li>외국인 기능을 개발 범위에 포함, 지도는 카카오맵</li><li>장소는 13곳으로 확정, 더 추가하지 않음</li></ul></div>
+    <div class="card tang"><h4>남은 것</h4>
+      <ul><li>AI 코스 추천 연결 (지금은 규칙 기반)</li><li>실제 지인 5~10명에게 프로토타입 확인</li><li>카카오맵 웹 링크의 영어 지원 확인</li><li>장소 주소·영업정보와 영문 번역 검수</li><li>5번 화면을 화면/팝업으로 결정</li></ul></div>
+  </div>
+  <p class="muted" style="margin-top:18px;font-size:17px">설문은 AI가 만든 가상 응답 50건이라, 실제 사용자 검증이 필요합니다.</p>
+</section>
+
+<section class="slide dark" style="justify-content:center">
+  <div class="kicker">링크</div><h2>직접 확인하기</h2>
+  <div class="links">
+    <a href="prototype/index.html" style="color:#fff">▶ 프로토타입 (prototype/)</a>
+    <a href="flow.html" style="color:#fff">▶ 메뉴 구조도 · 이용 흐름도 · 외국인 점검 (flow.html)</a>
+    <a href="report.html" style="color:#fff">▶ 설문 리포트 (report.html)</a>
+    <a href="https://github.com/jayeongoh515/jeju-rainy-day-guide" style="color:#fff">▶ GitHub 저장소</a>
+  </div>
+  <p class="sub" style="font-size:24px;margin-top:36px">감사합니다</p>
+</section>
+
+</div>
+<div id="count"></div>
+<div id="nav"><button id="prev" aria-label="이전">←</button><button id="next" aria-label="다음">→</button></div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];let i=0;
+slides.forEach((s,n)=>{const f=document.createElement('div');f.className='foot';f.innerHTML='<span>비가 오는 제주엔</span><span>'+(n+1)+' / '+slides.length+'</span>';if(n>0&&n<slides.length-1)s.appendChild(f)});
+function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+ document.getElementById('bar').style.width=((i+1)/slides.length*100)+'%';document.getElementById('count').textContent=(i+1)+' / '+slides.length;history.replaceState(null,'','#'+(i+1));}
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);document.getElementById('stage').style.transform='translate(-50%,-50%) scale('+k+')'}
+addEventListener('resize',fit);fit();
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' ','Enter'].includes(e.key)){e.preventDefault();go(i+1)}if(['ArrowLeft','PageUp','Backspace'].includes(e.key)){e.preventDefault();go(i-1)}if(e.key==='Home')go(0);if(e.key==='End')go(slides.length-1)});
+document.getElementById('next').onclick=()=>go(i+1);document.getElementById('prev').onclick=()=>go(i-1);
+let sx=null;addEventListener('touchstart',e=>sx=e.touches[0].clientX);addEventListener('touchend',e=>{if(sx==null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)go(i+(d<0?1:-1));sx=null});
+go((parseInt(location.hash.slice(1))||1)-1);
+</script>
+</body>
+</html>
