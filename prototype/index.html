@@ -69,6 +69,8 @@ header p{font-size:13px;color:var(--stone)}
 .card .tip{margin-top:10px;background:var(--tang-soft);border-radius:10px;padding:9px 12px;font-size:13.5px}
 .card .tip b{color:#a8540a}
 .card a.map{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--sea);text-decoration:none;border-bottom:2px solid var(--sea-soft)}
+.card .links{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.card a.site{display:inline-block;margin-top:10px;font-size:14px;font-weight:700;color:var(--tang,#E8812A);text-decoration:none;border-bottom:2px solid #F6DFC7}
 .move{font-size:12.5px;color:var(--stone);text-align:center;margin:-2px 0 10px}
 .actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0 8px}
 .actions .wide{grid-column:1/-1}
@@ -153,6 +155,34 @@ footer{margin-top:26px;font-size:12px;color:var(--stone);border-top:1px solid va
 <div class="toast" id="toast" role="status"></div>
 
 <script>
+// ---------- 방문 집계 (Google Analytics 4) ----------
+// 측정 ID를 받으면 아래 ANALYTICS_ID에 "G-XXXXXXXXXX" 형태로 넣으세요. 비어 있으면 아무것도 전송하지 않습니다.
+const ANALYTICS_ID = "";
+if(ANALYTICS_ID){
+  const g=document.createElement('script'); g.async=true; g.src='https://www.googletagmanager.com/gtag/js?id='+ANALYTICS_ID;
+  document.head.appendChild(g);
+  window.dataLayer=window.dataLayer||[]; window.gtag=function(){dataLayer.push(arguments)};
+  gtag('js',new Date()); gtag('config',ANALYTICS_ID);
+}
+const track=(name,params)=>{ if(window.gtag) gtag('event',name,params||{}); };
+
+// ---------- 예약·공식 사이트 링크 (접속 확인한 주소, 시장은 관광 포털) ----------
+const SITES = {
+  "국립제주박물관":["https://jeju.museum.go.kr/html/kr/","공식 홈페이지"],
+  "제주도립미술관":["https://www.jeju.go.kr/jmoa/","공식 홈페이지"],
+  "제주4·3평화기념관":["https://jeju43peace.or.kr/","공식 홈페이지"],
+  "넥슨컴퓨터박물관":["https://www.nexonmuseum.org/","공식 홈페이지"],
+  "동문시장":["https://www.visitjeju.net/kr/search/result?q="+encodeURIComponent("동문시장"),"관광 정보"],
+  "본태박물관":["https://bontemuseum.com/","공식 홈페이지"],
+  "제주현대미술관":["https://www.jeju.go.kr/jejumuseum/index.htm","공식 홈페이지"],
+  "항공우주박물관":["https://www.jdc-jam.com/main.do","공식 홈페이지"],
+  "오설록 티뮤지엄":["https://www.osulloc.com/kr/ko/museum","공식 홈페이지"],
+  "아쿠아플라넷 제주":["https://www.aquaplanet.co.kr/ko/jeju","공식 홈페이지"],
+  "이중섭미술관":["https://culture.seogwipo.go.kr/jslee/index.htm","공식 홈페이지"],
+  "테디베어뮤지엄":["http://www.teddybearmuseum.com/site/","공식 홈페이지"],
+  "서귀포매일올레시장":["https://www.visitjeju.net/kr/search/result?q="+encodeURIComponent("서귀포매일올레시장"),"관광 정보"]
+};
+
 // ---------- 장소 데이터 (기획서 5.3 후보, 소요시간·팁은 샘플) ----------
 const PLACES = [
   {name:"국립제주박물관",type:"박물관",indoor:"실내",who:["가족","커플","혼자","친구"],dur:1.5,region:"제주시",quiet:true,tip:"제주 역사 입문용으로 좋아요. 첫 곳으로 넣기 편합니다."},
@@ -332,7 +362,10 @@ function render(){
         <div class="meta">${p.type} · ${p.indoor} · 약 ${p.dur}시간</div>
         <p class="why">${why(p)}</p>
         <div class="tip"><b>로컬 팁</b> ${p.tip}</div>
-        <a class="map" href="${url}" target="_blank" rel="noopener">지도에서 보기 →</a>
+        <div class="links">
+          <a class="map" href="${url}" target="_blank" rel="noopener" data-track="map" data-place="${p.name}">지도에서 보기 →</a>
+          ${SITES[p.name]?`<a class="site" href="${SITES[p.name][0]}" target="_blank" rel="noopener" data-track="site" data-place="${p.name}">${SITES[p.name][1]} →</a>`:''}
+        </div>
       </article>`);
   });
 }
@@ -340,7 +373,7 @@ function render(){
 function generate(){
   show('s-loading');
   document.getElementById('loadmsg').textContent = LOAD_MSGS[Math.floor(Math.random()*LOAD_MSGS.length)];
-  setTimeout(()=>{ render(); show('s-result'); }, 1100);
+  setTimeout(()=>{ render(); show('s-result'); track('course_generated',{who:state.who,weather:state.weather.join(','),time:state.time,move:state.move}); }, 1100);
 }
 
 document.getElementById('go').onclick=()=>{ mods={quiet:false,kids:false,seed:1}; generate(); };
@@ -374,6 +407,11 @@ document.getElementById('copy').onclick=async()=>{
     }catch(_){ toast('복사하지 못했어요'); }
   }
 };
+
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[data-track]');
+  if(a) track(a.dataset.track==='site'?'site_click':'map_click',{place:a.dataset.place});
+});
 </script>
 </body>
 </html>
