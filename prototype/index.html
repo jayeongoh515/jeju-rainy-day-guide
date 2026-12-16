@@ -155,6 +155,12 @@ header p{color:var(--stone)}
 .taxi .go{color:var(--canola)}
 .preview{border-radius:10px}
 .toast{background:var(--basalt)}
+.nowx{display:none;align-items:center;gap:8px;margin:-4px 0 12px;font:inherit;font-size:13px;color:var(--stone);background:none;border:0;padding:4px 0;text-align:left}
+.nowx.on{display:flex}
+.nowx .dot{width:8px;height:8px;border-radius:50%;background:var(--sea);flex:none}
+.nowx b{color:var(--basalt)}
+.nowx.act{cursor:pointer}
+.nowx.act u{color:var(--sea-dark);font-weight:700;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -170,6 +176,7 @@ header p{color:var(--stone)}
   <!-- 1. 메인 · 조건 선택 -->
   <section id="s-input" class="screen on" aria-label="조건 선택">
     <div class="langbar" id="langbar" role="group" aria-label="Language"></div>
+    <button type="button" class="nowx" id="nowx"></button>
     <div class="hero">
       <div class="guide">
         
@@ -308,6 +315,11 @@ const I18N = {
  tx_next:["다음 장소","Next","次へ","下一个"],
  tx_copy:["주소 복사","Copy address","住所をコピー","复制地址"],
  tx_warn:["주소는 샘플입니다. 출발 전 지도 앱에서 확인하세요.","The address is a sample — confirm it in a map app before you go.","住所はサンプルです。出発前に地図アプリで確認してください。","地址仅为示例，出发前请在地图应用中确认。"],
+ wx_here:["내 위치","Your location","現在地","当前位置"],
+ wx_def:["제주시 기준","Jeju City","済州市","济州市"],
+ wx_now:["지금","Now","今","现在"],
+ wx_use:["선택하기","Use this","選ぶ","选择"],
+ wx_names:{rain:["비","Rain","雨","雨"],snow:["눈","Snow","雪","雪"],fog:["안개","Fog","霧","雾"],clear:["맑음","Clear","晴れ","晴"],cloud:["흐림","Cloudy","曇り","阴"],wind:["강풍","Windy","強風","大风"]},
  foot:["프로토타입 · 장소 정보(소요시간·팁·주소 포함)는 샘플입니다. 실제 이용 전에 운영 여부와 휴관일을 확인하세요. 추천은 규칙 기반이며 AI 연동은 다음 단계에서 붙입니다. 외국어 번역은 초안이며 검수가 필요합니다.","Prototype · place info (durations, tips, addresses) is sample content. Check opening days before you go. Recommendations are rule-based; AI comes in a later step. Translations are drafts and need review.","プロトタイプ · 場所の情報（所要時間・ヒント・住所）はサンプルです。利用前に営業状況と休館日を確認してください。推薦はルールベースで、AI連携は次の段階です。翻訳は草案で、確認が必要です。","原型 · 地点信息（时长、小贴士、地址）为示例内容。出发前请确认营业情况和休馆日。推荐基于规则，AI 将在下一阶段接入。翻译为草稿，需要校对。"]
 };
 const OPT = {
@@ -454,7 +466,7 @@ function applyLang(){
   $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
-  renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo();
+  renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof setWhere==='function') setWhere();
 }
 
 function show(id){
@@ -663,6 +675,41 @@ document.addEventListener('click',e=>{
   const a=e.target.closest('a[data-track]');
   if(a) track(a.dataset.track==='site'?'site_click':'map_click',{place:a.dataset.place});
 });
+
+// ---------- 오늘의 날씨 (내 위치 → Open-Meteo, 키 없음) ----------
+let nowWx=null; // {kind,temp,label,apply:[...]}
+function classify(code,wind){
+  const k = [45,48].includes(code)?'fog' : (code>=51&&code<=67)||(code>=80&&code<=82)||code>=95 ? 'rain' : (code>=71&&code<=77)||code===85||code===86 ? 'snow' : code<=1 ? 'clear' : 'cloud';
+  const windy = wind>=36; // km/h, 약 10m/s
+  const apply = k==='rain'||k==='snow' ? ['비'] : k==='fog' ? ['안개'] : k==='clear' ? ['맑음'] : [];
+  if(windy && !apply.includes('강풍')) apply.push('강풍');
+  return {kind:windy&&k!=='rain'&&k!=='snow'&&k!=='fog'?'wind':k, apply};
+}
+function renderNowWx(){
+  const el=$('nowx'); if(!nowWx){el.classList.remove('on');return}
+  const nm=L(I18N.wx_names[nowWx.kind]);
+  el.classList.add('on'); el.classList.toggle('act',nowWx.apply.length>0);
+  el.innerHTML=`<span class="dot"></span><span>${nowWx.where} · ${T('wx_now')} <b>${nm} ${nowWx.temp}°</b></span>`+(nowWx.apply.length?` <u>${T('wx_use')}</u>`:'');
+}
+$('nowx').onclick=()=>{
+  if(!nowWx||!nowWx.apply.length) return;
+  state.weather=nowWx.apply.slice(); renderChips(); setTheme(); updateGo(); track('weather_apply',{kind:nowWx.kind});
+};
+async function loadWx(lat,lon,whereKey){
+  try{
+    const u=`https://api.open-meteo.com/v1/forecast?latitude=${lat.toFixed(2)}&longitude=${lon.toFixed(2)}&current=temperature_2m,weather_code,wind_speed_10m&timezone=auto`;
+    const j=await (await fetch(u)).json(); const c=j.current;
+    const cl=classify(c.weather_code,c.wind_speed_10m);
+    nowWx={kind:cl.kind,apply:cl.apply,temp:Math.round(c.temperature_2m),whereKey};
+    setWhere(); 
+  }catch(e){ nowWx=null; renderNowWx(); }
+}
+function setWhere(){ if(nowWx){ nowWx.where=T(nowWx.whereKey); renderNowWx(); } }
+(function(){
+  const fallback=()=>loadWx(33.50,126.53,'wx_def'); // 제주시
+  if(!navigator.geolocation) return fallback();
+  navigator.geolocation.getCurrentPosition(p=>loadWx(p.coords.latitude,p.coords.longitude,'wx_here'),fallback,{timeout:6000,maximumAge:600000});
+})();
 
 applyLang();
 </script>
