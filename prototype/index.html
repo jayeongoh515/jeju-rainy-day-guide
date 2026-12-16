@@ -193,6 +193,7 @@ header p{color:var(--stone)}
 .gohint{font-size:14px}
 footer{font-size:13px}
 .nowx.err{display:none!important}
+.nowx{margin:0 0 4px;padding:0;min-height:44px}
 #sub{display:block;font-size:14px;color:var(--stone)}
 .hero .slogan{display:none}
 .hero .slogan{font-size:22px;line-height:1.35;font-weight:800;color:#fff;opacity:1;margin:0 0 8px;letter-spacing:-.01em}
@@ -214,7 +215,6 @@ footer{font-size:13px}
   <!-- 1. 메인 · 조건 선택 -->
   <section id="s-input" class="screen on" aria-label="조건 선택">
     <div class="langbar" id="langbar" role="group" aria-label="Language"></div>
-    <button type="button" class="nowx" id="nowx"></button>
     <div class="hero">
       <p class="slogan" id="slogan"></p>
       <div class="guide">
@@ -225,7 +225,7 @@ footer{font-size:13px}
     </div>
 
     <div class="group"><h3 id="q-who"></h3><div class="chips" data-key="who"></div></div>
-    <div class="group"><h3><span id="q-wx"></span> <span id="q-wx-h" style="font-weight:400;color:var(--stone);font-size:12.5px"></span></h3><div class="chips" data-key="weather"></div></div>
+    <div class="group"><h3><span id="q-wx"></span> <span id="q-wx-h" style="font-weight:400;color:var(--stone);font-size:12.5px"></span></h3><button type="button" class="nowx" id="nowx"></button><div class="chips" data-key="weather"></div></div>
     <div class="group"><h3 id="q-time"></h3><div class="chips" data-key="time"></div></div>
     <div class="group"><h3 id="q-move"></h3><div class="chips" data-key="move"></div></div>
     <button type="button" class="switch" id="walk" role="switch" aria-checked="false"><span><b id="walk-t"></b><span class="d" id="walk-d"></span></span><span class="tg" aria-hidden="true"></span></button>
