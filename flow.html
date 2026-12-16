@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>비가 오는 제주엔 · 메뉴 구조도</title>
+<style>
+:root{--ink:#14313a;--sea:#176273;--sea-l:#e6f1f3;--or:#e8812a;--or-l:#fdf0e3;--mut:#6b7a7f;--line:#bfc9cc;--bg:#f7f5ef}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;line-height:1.6}
+header{background:var(--ink);color:#fff;padding:28px 20px}
+header small{color:#f3b27a;font-weight:700}
+header h1{margin:4px 0 6px;font-size:26px}
+header p{margin:0;color:#cfdde0;font-size:15px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.legend{display:flex;flex-wrap:wrap;gap:18px;margin:20px 0 6px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.sw{width:34px;height:16px;border-radius:5px;display:inline-block}
+.sw.s{border:2px solid var(--sea);background:#fff}
+.sw.d{border:2px dashed var(--or);background:#fff}
+.flow{display:grid;grid-template-columns:1fr 34px 1.25fr 34px 1fr;align-items:stretch;margin:14px 0 8px}
+.arrow{display:flex;align-items:center;justify-content:center;color:var(--sea);font-size:26px;font-weight:700}
+.screen{background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.screen .tag{font-size:12px;font-weight:800;color:var(--or);letter-spacing:.04em}
+.screen h2{margin:0;font-size:19px}
+.screen .sub{margin:0 0 4px;color:var(--mut);font-size:13.5px}
+.f{border-radius:12px;padding:9px 12px;font-size:14px;background:#fff}
+.f.must{border:2px solid var(--sea);background:var(--sea-l)}
+.f.nice{border:2px dashed var(--or);background:var(--or-l);color:#7a4413}
+.f.base{border:1px solid var(--line);background:#fafafa;color:#3a4a4f}
+.f b{display:block;font-size:14.5px}
+.f i{font-style:normal;font-size:12.5px;color:var(--mut);display:block}
+.f.nice i{color:#9a6a3a}
+.n{display:inline-block;min-width:22px;text-align:center;border-radius:11px;background:var(--sea);color:#fff;font-size:12px;font-weight:800;padding:0 6px;margin-right:6px}
+.f.nice .n{background:var(--or)}
+.data{margin-top:6px;border:2px solid var(--sea);border-radius:16px;background:linear-gradient(0deg,#fff,#f1f7f8);padding:14px 16px;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.data h3{margin:0;font-size:15.5px;flex:0 0 100%}
+.data .f{flex:1 1 280px}
+.up{color:var(--sea);font-weight:700;text-align:center;margin:2px 0}
+.why{background:#fff;border-radius:16px;padding:18px 20px;margin:22px 0 40px;border-left:6px solid var(--or)}
+.why h2{margin:0 0 8px;font-size:17px}
+.why p{margin:0 0 6px;font-size:15px}
+.why .note{color:var(--mut);font-size:13.5px;margin-top:10px}
+@media(max-width:820px){
+ .flow{grid-template-columns:1fr}
+ .arrow{transform:rotate(90deg);height:34px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<small>비가 오는 제주엔 · 메뉴 구조도</small>
+<h1>화면 3개로 끝나는 한 방향 흐름</h1>
+<p>핵심 페르소나 서연(데이트 커플)이 비 오는 아침에 둘이 보면서 정하는 순서대로 그렸습니다.</p>
+</div></header>
+
+<main class="wrap">
+<div class="legend">
+ <span><i class="sw s"></i>실선 · 꼭 필요 (번호는 기능목록의 번호)</span>
+ <span><i class="sw d"></i>점선 · 있으면 좋음</span>
+ <span><i class="f base" style="padding:1px 14px;border-radius:5px"></i>회색 · 기본 구성(기획서 MVP)</span>
+</div>
+
+<div class="flow">
+ <section class="screen">
+  <div class="tag">화면 1</div>
+  <h2>메인 · 조건 선택</h2>
+  <p class="sub">버튼만 눌러 조건을 고릅니다</p>
+  <div class="f base"><b>동행 · 시간 · 이동수단</b><i>혼자 / 커플 / 가족 / 친구 · 반나절 / 하루</i></div>
+  <div class="f base"><b>날씨</b><i>비·강풍·안개·맑음 (복수 선택)</i></div>
+  <div class="f must"><b><span class="n">1</span>걷기 적게</b><i>선택하면 가까운 곳끼리 묶어 짜 줍니다</i></div>
+  <div class="f nice"><b><span class="n">9</span>비 중심 첫 화면</b><i>날씨 기본값을 "비"로</i></div>
+  <div class="f nice"><b><span class="n">6</span>아이 동반 모드</b><i>동행에서 가족 선택 시 켜짐</i></div>
+  <div class="f nice"><b><span class="n">7</span>혼자 여행자 모드</b><i>동행에서 혼자 선택 시 켜짐</i></div>
+  <div class="f base" style="text-align:center;font-weight:700">"코스 짜기" 버튼</div>
+ </section>
+
+ <div class="arrow">➜</div>
+
+ <section class="screen">
+  <div class="tag">화면 2</div>
+  <h2>결과 · 시간대별 코스</h2>
+  <p class="sub">서연이 가장 오래 머무는 화면입니다</p>
+  <div class="f base"><b>선택 조건 요약</b><i>고른 조건을 맨 위에 보여 줌</i></div>
+  <div class="f base"><b>시간대별 장소 카드 3~4개</b><i>장소 소개 · 소요시간 · 로컬 팁 · 지도 링크</i></div>
+  <div class="f must"><b><span class="n">4</span>영업시간·휴무 확인</b><i>카드마다 공식 사이트 링크와 확인 안내</i></div>
+  <div class="f must"><b><span class="n">1</span>이동이 짧은 순서</b><i>걷기 적게를 고른 코스는 같은 지역 순서로 배치</i></div>
+  <div class="f base"><b>재추천 버튼</b><i>"더 한적하게" 등으로 코스 수정</i></div>
+  <div class="f base" style="text-align:center;font-weight:700">"공유하기" 버튼 ↓</div>
+ </section>
+
+ <div class="arrow">➜</div>
+
+ <section class="screen">
+  <div class="tag">화면 3</div>
+  <h2>공유</h2>
+  <p class="sub">정한 코스를 둘이 바로 보냅니다</p>
+  <div class="f must"><b><span class="n">2</span>카카오톡 공유</b><i>코스 전체를 카톡으로 전송</i></div>
+  <div class="f base"><b>텍스트 복사</b><i>보조 방법 (선호도 12%)</i></div>
+ </section>
+</div>
+
+<div class="up">▲ 화면 2의 후보 장소는 아래 데이터에서 나옵니다</div>
+<section class="data">
+ <h3>장소 데이터 (화면 뒤에서 작동)</h3>
+ <div class="f must"><b><span class="n">8</span>카페·맛집·온천 후보 확대</b><i>서연이 찾는 카페·체험 47%를 채우도록 실내 카페, 맛집, 온천·스파 추가</i></div>
+ <div class="f base"><b>실내 장소 20~30곳</b><i>유형 · 실내 여부 · 적합 동행 · 소요시간 · 지역 · 로컬 팁</i></div>
+</section>
+
+<section class="why">
+ <h2>왜 이렇게 구성했나요</h2>
+ <p>이 앱은 "조건 선택 → 코스 확인 → 공유"를 한 번에 끝내는 서비스라, 탭이나 서랍 메뉴 없이 <b>화면 3개를 한 줄로 잇는 흐름도</b>로 그렸습니다. 메뉴가 많을수록 비 오는 아침의 빠른 결정이 느려지기 때문입니다.</p>
+ <p>'꼭 필요' 4개는 서연의 순서에 하나씩 놓았습니다. 고를 때 <b>걷기 적게(1)</b>, 볼 때 <b>영업시간 확인(4)</b>과 <b>카페 중심 후보(8)</b>, 정한 뒤 <b>카카오톡 공유(2)</b>입니다.</p>
+ <p>'있으면 좋음'은 모두 화면 1의 동행 선택에 붙는 선택 기능이라, 없어도 흐름이 끊기지 않습니다. 점선으로 표시했고, 나중에 붙이거나 빼기 쉽습니다.</p>
+ <div class="note">'나중에' 기능(이미지 저장, 혼잡 시간대, 비 안 맞는 이동 안내)은 그리지 않았습니다. 근거: <a href="docs/기능목록.md">docs/기능목록.md</a> · <a href="report.html">설문 리포트</a></div>
+</section>
+</main>
+</body>
+</html>
