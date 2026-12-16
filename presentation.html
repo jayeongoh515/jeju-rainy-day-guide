@@ -77,7 +77,7 @@ a{color:var(--sea)}
     <div class="card sea"><h4>2. 누구를 위해</h4><p>설문 50건과 페르소나, 외국인 보조 타깃</p></div>
     <div class="card sea"><h4>3. 무엇을 만드나</h4><p>기능 우선순위와 '꼭 필요' 3개</p></div>
     <div class="card sea"><h4>4. 어떻게 보이나</h4><p>메뉴 구조, 이용 흐름, 화면 5개</p></div>
-    <div class="card sea"><h4>5. 어떻게 만드나</h4><p>AI 설계, 장소 13곳, 일정과 리스크</p></div>
+    <div class="card sea"><h4>5. 어떻게 만드나</h4><p>AI 설계, 장소 13곳</p></div>
     <div class="card tang"><h4>6. 만든 것</h4><p>프로토타입 시연과 링크</p></div>
   </div>
 </section>
@@ -108,7 +108,7 @@ a{color:var(--sea)}
   <div class="grid g3">
     <div class="card sea"><h4>조건 선택형</h4><p>글을 쓰지 않아도 버튼 선택만으로 결과가 나옵니다.</p></div>
     <div class="card sea"><h4>코스 단위 결과</h4><p>장소 나열이 아니라 시간대별 순서로 보여 줍니다. 설문에서 가장 마음에 든 점 1위(32%)였습니다.</p></div>
-    <div class="card sea"><h4>큐레이션 기반</h4><p>직접 정리한 실내 장소 13곳 안에서만 추천해 오답을 막습니다.</p></div>
+    <div class="card sea"><h4>큐레이션 기반</h4><p>먼저 정리해 둔 실내 장소 13곳 안에서만 추천해 오답을 막습니다.</p></div>
   </div>
   <p class="muted" style="margin-top:22px;font-size:18px">콘셉트: 제주 토박이 친구가 "오늘은 이쪽으로 가보게" 하고 알려주는 말투와 톤</p>
 </section>
@@ -184,7 +184,7 @@ a{color:var(--sea)}
     <div class="card dash"><h4>나중에 (3)</h4>
       <p>3 코스 이미지 저장</p><p>5 혼잡 시간대 안내</p><p>10 비 안 맞는 이동 안내</p></div>
   </div>
-  <div class="card red" style="margin-top:18px"><h4>하지 않기로 한 것</h4><p>8 카페·맛집·온천 후보 확대 — 장소를 더 추가하지 않기로 해 개발 범위에서 뺐습니다. 장소는 후보 13곳으로 확정합니다.</p></div>
+  <div class="card red" style="margin-top:18px"><h4>하지 않기로 한 것</h4><p>8 카페·맛집·온천 후보 확대 — 우선 먼저 정리한 13곳으로 시작하고, 이번 개발 범위에서는 뺐습니다.</p></div>
   <p class="muted" style="margin-top:14px;font-size:17px">핵심 페르소나를 도현이나 은지로 바꾸면 6번이나 7번이 '꼭 필요'로 올라갑니다.</p>
 </section>
 
@@ -194,10 +194,10 @@ a{color:var(--sea)}
   <div class="grid g2">
     <div class="card sea"><h4>구성 A · 흐름형 (채택)</h4>
       <div class="flow" style="margin:10px 0"><div class="st">메인<br><small>조건 선택</small></div><div class="ar">→</div><div class="st">결과<br><small>시간대별 코스</small></div><div class="ar">→</div><div class="st">공유</div></div>
-      <ul><li>서연의 핵심 순간은 비 오는 아침에 <b>빨리 정해서 보내는 것</b></li><li>6~7일차 일정에 화면 3개가 가장 안전</li><li>꼭 필요 3개를 메인·결과·공유에 하나씩 배치</li></ul></div>
+      <ul><li>서연의 핵심 순간은 비 오는 아침에 <b>빨리 정해서 보내는 것</b></li><li>화면 3개로 가볍게 만들 수 있음</li><li>꼭 필요 3개를 메인·결과·공유에 하나씩 배치</li></ul></div>
     <div class="card dash"><h4>구성 B · 탭형 (채택 안 함)</h4>
       <p>홈 / 장소 둘러보기 / 코스 탭으로 나누는 방식</p>
-      <ul style="margin-top:8px"><li>장점: 후보 13곳을 한눈에 볼 수 있음</li><li>단점: 화면이 늘고, 장소를 더 추가하지 않아 둘러볼 목록이 작음</li></ul></div>
+      <ul style="margin-top:8px"><li>장점: 후보 13곳을 한눈에 볼 수 있음</li><li>단점: 화면이 늘고, 정리된 장소가 13곳뿐이라 둘러볼 목록이 작음</li></ul></div>
   </div>
   <p style="margin-top:20px;font-size:19px">외국인 메뉴(언어 선택, 병기, 카카오맵, 복사·기본 공유, 택시 보여주기)는 <b>기존 화면 안에 더하고</b> 화면 수는 늘리지 않았습니다.</p>
 </section>
@@ -254,7 +254,7 @@ a{color:var(--sea)}
 
 <section class="slide">
   <div class="kicker">5. 어떻게 만드나 · 장소 데이터</div>
-  <h2>장소는 실내 후보 13곳으로 확정했고, 더 추가하지 않습니다</h2>
+  <h2>장소는 먼저 실내 후보 13곳만 정리해 두었습니다</h2>
   <div class="grid g4" style="gap:12px">
     <div class="card"><span class="tag">제주시</span><p>국립제주박물관<br>제주도립미술관<br>제주4·3평화기념관<br>넥슨컴퓨터박물관<br>동문시장</p></div>
     <div class="card"><span class="tag">서쪽</span><p>본태박물관<br>제주현대미술관<br>항공우주박물관<br>오설록 티뮤지엄</p></div>
@@ -262,24 +262,8 @@ a{color:var(--sea)}
     <div class="card"><span class="tag">서귀포</span><p>이중섭미술관<br>테디베어뮤지엄<br>서귀포매일올레시장</p></div>
   </div>
   <p style="margin-top:20px;font-size:19px">필드: 장소명, 유형, 실내 여부, 적합 동행, 소요시간, 지역, 로컬 팁, 영문 장소명, 한글 주소</p>
+  <div class="card tang" style="margin-top:14px"><h4>맑음을 선택한 경우</h4><p>비 오는 날 중심의 13곳으로 시작하고, 맑음을 고른 경우에는 선택지(옵션)를 조금씩 더 추가해 나갈 수 있습니다.</p></div>
   <p class="muted" style="font-size:17px;margin-top:8px">영업 여부·가격처럼 변하는 정보는 넣지 않고, 영업시간은 공식 사이트 링크로 연결합니다. 소요시간·팁·주소는 샘플이며 영문 소개는 AI 번역 초안입니다.</p>
-</section>
-
-<section class="slide">
-  <div class="kicker">5. 어떻게 만드나 · 일정과 리스크</div>
-  <h2>6일차에 핵심을, 7일차에는 다듬기만 합니다</h2>
-  <table>
-    <tr><th style="width:120px">시기</th><th>할 일</th><th style="width:150px">우선순위</th></tr>
-    <tr><td>6일차 오전</td><td>장소 데이터 13곳(영문명·한글 주소·영문 소개) 정리, 입력 화면</td><td>필수</td></tr>
-    <tr><td>6일차 오후</td><td>AI 코스 추천 연결, 결과 카드(영업시간 링크, 걷기 적게 순서)</td><td>필수</td></tr>
-    <tr><td>7일차 오전</td><td>카카오톡 공유, 언어 선택·병기·카카오맵, 이동수단 택시</td><td>필수</td></tr>
-    <tr><td></td><td>복사·기본 공유, 택시 보여주기, 재추천, 로딩</td><td>선택 (밀리면 제외)</td></tr>
-    <tr><td>7일차 오후</td><td>오류 점검, 모바일 확인, 발표 시연 연습</td><td>필수</td></tr>
-  </table>
-  <div class="grid g2" style="margin-top:16px">
-    <div class="card red"><h4>밀릴 때 빼는 순서</h4><p>로딩 → 재추천 → 택시 보여주기 → 장소 13곳을 10곳으로</p></div>
-    <div class="card sea"><h4>마지막까지 지킬 것</h4><p>꼭 필요 3개 + 외국인 1순위 3개</p></div>
-  </div>
 </section>
 
 <section class="slide">
@@ -308,7 +292,7 @@ a{color:var(--sea)}
   <h2>정한 것과 남은 것</h2>
   <div class="grid g2">
     <div class="card sea"><h4>정한 것</h4>
-      <ul><li>핵심 페르소나는 서연, '꼭 필요'는 3개</li><li>화면 3개 흐름형(구성 A) + 외국인 기능은 화면 안에 추가</li><li>외국인 기능을 개발 범위에 포함, 지도는 카카오맵</li><li>장소는 13곳으로 확정, 더 추가하지 않음</li></ul></div>
+      <ul><li>핵심 페르소나는 서연, '꼭 필요'는 3개</li><li>화면 3개 흐름형(구성 A) + 외국인 기능은 화면 안에 추가</li><li>외국인 기능을 개발 범위에 포함, 지도는 카카오맵</li><li>장소는 먼저 13곳만 정리, 맑음 옵션은 이후 조금씩 확장</li></ul></div>
     <div class="card tang"><h4>남은 것</h4>
       <ul><li>AI 코스 추천 연결 (지금은 규칙 기반)</li><li>실제 지인 5~10명에게 프로토타입 확인</li><li>카카오맵 웹 링크의 영어 지원 확인</li><li>장소 주소·영업정보와 영문 번역 검수</li><li>5번 화면을 화면/팝업으로 결정</li></ul></div>
   </div>
