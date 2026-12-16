@@ -827,7 +827,7 @@ let nowWx=null, nowWxFail=false; // {kind,temp,label,apply:[...]}
 function classify(code,wind){
   const k = [45,48].includes(code)?'fog' : (code>=51&&code<=67)||(code>=80&&code<=82)||code>=95 ? 'rain' : (code>=71&&code<=77)||code===85||code===86 ? 'snow' : code<=1 ? 'clear' : 'cloud';
   const windy = wind>=36; // km/h, 약 10m/s
-  const apply = k==='rain'||k==='snow' ? ['비'] : k==='fog' ? ['안개'] : k==='clear' ? ['맑음'] : ['맑음']; // 흐림은 비가 아니므로 맑음으로 적용
+  const apply = k==='rain'||k==='snow' ? ['비'] : k==='fog' ? ['안개'] : k==='clear' ? ['맑음'] : ['안개']; // 흐림은 안개로 적용(시야가 흐린 날에 맞춰 실내 위주로 추천)
   if(windy && !apply.includes('강풍')) apply.push('강풍');
   return {kind:windy&&k!=='rain'&&k!=='snow'&&k!=='fog'?'wind':k, apply};
 }
