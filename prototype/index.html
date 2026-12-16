@@ -193,6 +193,10 @@ header p{color:var(--stone)}
 .gohint{font-size:14px}
 footer{font-size:13px}
 .nowx.err{display:none!important}
+#sub{display:none}
+.hero .slogan{font-size:22px;line-height:1.35;font-weight:800;color:var(--canola);margin:0 0 8px;letter-spacing:-.01em}
+.hero .bubble{font-size:15px;font-weight:500}
+.empty .btn{margin-top:14px}
 .sm{font-size:14px}
 </style>
 </head>
@@ -211,6 +215,7 @@ footer{font-size:13px}
     <div class="langbar" id="langbar" role="group" aria-label="Language"></div>
     <button type="button" class="nowx" id="nowx"></button>
     <div class="hero">
+      <p class="slogan" id="slogan"></p>
       <div class="guide">
         
         <div class="bubble" id="bubble" aria-live="polite"></div>
@@ -246,7 +251,7 @@ footer{font-size:13px}
     <div class="cmap" id="cmap" style="display:none"></div>
     <div class="notice" id="kakaohint" style="display:none"></div>
     <div class="timeline" id="timeline"></div>
-    <div class="actions">
+    <div class="actions" id="actions">
       <button class="btn ghost" data-mod="quiet" id="b-quiet"></button>
       <button class="btn ghost" data-mod="kids" id="b-kids"></button>
       <button class="btn ghost" data-mod="again" id="b-again"></button>
@@ -564,7 +569,7 @@ function renderLangbar(){
 }
 function applyLang(){
   document.documentElement.lang = state.lang;
-  $('sub').textContent=T('sub'); $('herosub').textContent=T('hero');
+  $('sub').textContent=''; $('slogan').textContent=T('sub'); $('herosub').textContent=T('hero');
   $('q-who').textContent=T('q_who'); $('q-wx').textContent=T('q_wx'); $('q-wx-h').textContent=T('q_wx_h');
   $('q-time').textContent=T('q_time'); $('q-move').textContent=T('q_move');
   $('walk-t').textContent=T('walk_t'); $('walk-d').textContent=T('walk_d');
@@ -692,10 +697,11 @@ function render(){
 
   const tl=$('timeline'), lead=$('lead'), hint=$('kakaohint');
   tl.innerHTML='';
+  const emptyRes=!lastCourse.length; $('actions').style.display=emptyRes?'none':''; $('renote').style.display=emptyRes?'none':''; $('reset').style.display=emptyRes?'none':'';
   const kh=T('kakao'); hint.style.display = kh ? 'block':'none'; hint.textContent=kh;
   if(!lastCourse.length){
     lead.textContent=''; $('cmap').style.display='none';
-    tl.innerHTML=`<div class="empty"><b>${T('empty')}</b></div>`;
+    tl.innerHTML=`<div class="empty"><b>${T('empty')}</b><button type="button" class="btn primary wide" id="empty-change">${T('change')}</button></div>`; $('empty-change').onclick=()=>show('s-input');
     return;
   }
   $('renote').textContent=fill(T('re_note'),Math.max(0,mods.seed-1));
