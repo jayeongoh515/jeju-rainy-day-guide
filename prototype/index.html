@@ -275,12 +275,12 @@ const track=(name,params)=>{ if(window.gtag) gtag('event',name,params||{}); };
 const LANGS = [["ko","한국어"],["en","English"],["ja","日本語"],["zh","中文"],["es","Español"]];
 const IDX = {ko:0,en:1,ja:2,zh:3,es:4};
 const I18N = {
- sub:["제주 날씨 맞춤 플랜B 가이드","Jeju rainy-day Plan B guide","済州の天気に合わせたプランBガイド","济州天气应变 Plan B 指南"],
- bub_def:["혼저 옵서예! 오늘 날씨부터 골라 주세요.","Welcome! Start by picking today's weather.","ようこそ！まず今日の天気を選んでください。","欢迎！先选择今天的天气吧。"],
- bub_rain:["비 와도 괜찮수다. 실내 명소로 짜 줄게요.","Rain is fine. I'll plan indoor spots for you.","雨でも大丈夫。屋内スポットで組みますね。","下雨也没关系，我来安排室内景点。"],
- bub_fog:["안개 낀 날엔 천천히, 가까운 곳 위주로 가요.","On foggy days, go slow and stay close.","霧の日はゆっくり、近い場所中心に行きましょう。","雾天慢慢来，以近处为主。"],
- bub_sun:["날씨 좋은 날도 실내 쉼표는 필요하죠.","Even on a clear day, an indoor break helps.","晴れの日も屋内での休憩は大事です。","晴天也需要室内休息一下。"],
- hero:["조건만 고르면 반나절 코스를 짜드려요.","Pick your conditions and get a half-day course.","条件を選ぶだけで半日コースを作ります。","选好条件，就为您安排半天路线。"],
+ sub:["비 와도 제주는 여전히 좋아", "Rain or shine, Jeju is still wonderful", "雨でも、済州はやっぱりいい", "下雨了，济州依然美好"],
+ bub_def:["오늘 날씨부터 선택해 주세요.", "Start by selecting today's weather.", "まず今日の天気を選択してください。", "请先选择今天的天气。"],
+ bub_rain:["비 오는 날에 맞춰 실내 장소로 코스를 구성합니다.", "Planning indoor stops for a rainy day.", "雨の日に合わせて屋内の場所でコースを作成します。", "根据雨天，以室内地点安排路线。"],
+ bub_fog:["안개가 낀 날에는 가까운 장소 위주로 구성합니다.", "On foggy days, stops are kept close together.", "霧の日は近い場所を中心に構成します。", "雾天以较近的地点为主安排。"],
+ bub_sun:["맑은 날에도 실내 휴식 장소를 포함할 수 있습니다.", "Even on clear days, indoor breaks can be included.", "晴れの日も屋内で休める場所を含められます。", "晴天也可以包含室内休息地点。"],
+ hero:["조건을 선택하면 반나절 코스를 구성합니다.", "Select your conditions to get a half-day course.", "条件を選択すると半日コースを作成します。", "选择条件即可生成半天路线。"],
  q_who:["누구랑 가요?","Who's coming?","誰と行きますか？","和谁一起去？"],
  q_wx:["오늘 날씨는요?","Today's weather?","今日の天気は？","今天天气如何？"],
  q_wx_h:["(여러 개 선택 가능 · 여러 개를 고르면 가장 까다로운 조건에 맞춰요)","(Choose several — I'll plan for the toughest one)","(複数選択可・最も厳しい条件に合わせます)","(可多选，按最苛刻的条件安排)"],
@@ -405,24 +405,19 @@ const PLACES = [
   tip:["식사나 간식 시간으로 끼워 넣기 좋아요.","Easy to slot in as a meal or snack stop.","食事や軽食の時間に組み込みやすい場所です。","很容易安排成用餐或小吃时间。"]}
 ];
 const NEXT = {"제주시":["동쪽","서쪽"],"서쪽":["제주시","서귀포"],"서귀포":["서쪽","동쪽"],"동쪽":["제주시","서귀포"]};
-const LOAD_MSGS = [
- ["비 오는 날엔 이쪽이지…","돌담 사이로 길을 찾는 중…","귤 향기 따라 코스를 짜는 중…"],
- ["Finding the best spots for a rainy day…","Following the stone walls…","Following the scent of tangerines…"],
- ["雨の日にぴったりの場所を探しています…","石垣の道をたどっています…","みかんの香りをたどっています…"],
- ["正在寻找适合雨天的地方…","沿着石墙找路…","循着橘子香安排路线…"]
-];
+const LOAD_MSGS = [["코스를 구성하는 중입니다…", "조건에 맞는 장소를 고르는 중입니다…", "이동 순서를 정리하는 중입니다…"], ["Building your course…", "Selecting places that fit…", "Arranging the route…"], ["コースを作成しています…", "条件に合う場所を選んでいます…", "移動の順番を整理しています…"], ["正在生成路线…", "正在挑选合适的地点…", "正在整理移动顺序…"]];
 const WHO_KEY = k => k; // 내부 키가 곧 장소 데이터의 적합 동행 값
 
 
 // ---------- 스페인어(es) 추가: 각 배열의 다섯 번째 값 ----------
 (function(){
 const ES_I18N={
- sub:"Guía Plan B para los días de lluvia en Jeju",
- bub_def:"¡Bienvenido! Empieza eligiendo el clima de hoy.",
- bub_rain:"Si llueve, no pasa nada. Te armo un plan en lugares techados.",
- bub_fog:"En días de niebla, con calma y cerca.",
- bub_sun:"Incluso con sol, un descanso bajo techo viene bien.",
- hero:"Elige tus condiciones y recibe un plan de medio día.",
+ sub:"Aunque llueva, Jeju sigue siendo genial",
+ bub_def:"Empieza seleccionando el clima de hoy.",
+ bub_rain:"Plan en lugares techados para un día de lluvia.",
+ bub_fog:"En días de niebla, se priorizan lugares cercanos.",
+ bub_sun:"Con buen tiempo también se incluyen pausas bajo techo.",
+ hero:"Selecciona tus condiciones y recibe un plan de medio día.",
  q_who:"¿Con quién vas?",q_wx:"¿Cómo está el clima hoy?",
  q_wx_h:"(Puedes elegir varios: planifico según el más difícil)",
  q_time:"¿Cuánto tiempo tienes?",q_move:"¿Cómo te mueves?",
@@ -454,7 +449,7 @@ Object.entries(ES_TYPE).forEach(([k,v])=>TYPE[k][4]=v);
 INDOOR["실내"][4]="Interior";INDOOR["반실내"][4]="Semiinterior";
 I18N.wx_names.rain[4]="Lluvia";I18N.wx_names.snow[4]="Nieve";I18N.wx_names.fog[4]="Niebla";I18N.wx_names.clear[4]="Despejado";I18N.wx_names.cloud[4]="Nublado";I18N.wx_names.wind[4]="Viento";
 I18N.map_t[4]="Mapa del plan";
-LOAD_MSGS[4]=["Buscando los mejores lugares para un día de lluvia…","Siguiendo los muros de piedra…","Siguiendo el aroma de las mandarinas…"];
+LOAD_MSGS[4]=["Creando tu plan…","Seleccionando lugares adecuados…","Ordenando el recorrido…"];
 const ES_P={
 "국립제주박물관":["Museo Nacional de Jeju","Un museo sobre la historia y la cultura de Jeju, desde la prehistoria hasta la era moderna.","Buena primera parada para conocer la historia de Jeju."],
 "제주도립미술관":["Museo de Arte de Jeju","Museo público con obras de artistas de Jeju y exposiciones temporales.","Las exposiciones cambian: revisa la muestra actual antes de ir."],
