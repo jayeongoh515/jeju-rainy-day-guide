@@ -196,7 +196,8 @@ header p{color:var(--stone)}
 .gohint{font-size:14px}
 footer{font-size:13px}
 .nowx.err{display:none!important}
-#sub{display:none}
+#sub{display:block;font-size:14px;color:var(--stone)}
+.hero .slogan{display:none}
 .hero .slogan{font-size:22px;line-height:1.35;font-weight:800;color:#fff;opacity:1;margin:0 0 8px;letter-spacing:-.01em}
 .hero .bubble{font-size:15px;font-weight:500}
 .empty .btn{margin-top:14px}
@@ -572,7 +573,7 @@ function renderLangbar(){
 }
 function applyLang(){
   document.documentElement.lang = state.lang;
-  $('sub').textContent=''; $('slogan').textContent=T('sub'); $('herosub').textContent=T('hero');
+  $('sub').textContent=T('sub'); $('slogan').textContent=''; $('herosub').textContent=T('hero');
   $('q-who').textContent=T('q_who'); $('q-wx').textContent=T('q_wx'); $('q-wx-h').textContent=T('q_wx_h');
   $('q-time').textContent=T('q_time'); $('q-move').textContent=T('q_move');
   $('walk-t').textContent=T('walk_t'); $('walk-d').textContent=T('walk_d');
