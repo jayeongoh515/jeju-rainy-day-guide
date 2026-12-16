@@ -247,6 +247,7 @@ header p{color:var(--stone)}
     <p class="lead" id="sh-l"></p>
     <div class="preview" id="sh-pre"></div>
     <button class="btn primary row2" id="sh-sys"></button>
+    <p class="hint" id="sh-hint" style="margin:-2px 0 12px"></p>
     <button class="btn ghost row2" id="sh-copy"></button>
     <button class="btn ghost row2" id="sh-back"></button>
   </section>
@@ -429,6 +430,11 @@ Object.assign(I18N,{
  walk_auto:["커플은 기본으로 켜져 있습니다.","On by default for couples.","カップルは初期設定でオンです。","情侣默认开启。","Activado por defecto para parejas."],
  re_note:["다시 만들면 같은 조건에서 장소 구성이 바뀝니다. (지금까지 {n}회)","Rebuilding keeps your conditions and changes the stops. ({n} so far)","作り直すと条件はそのままで場所の構成が変わります。（これまで{n}回）","重新生成会保持条件不变，更换地点。（目前{n}次）","Al rehacer se mantienen tus condiciones y cambian las paradas. ({n} hasta ahora)"]
 });
+Object.assign(I18N,{
+ sh_sys:["카카오톡 등으로 보내기","Send via KakaoTalk or other apps","カカオトークなどで送る","通过 KakaoTalk 等发送","Enviar por KakaoTalk u otras apps"],
+ sh_hint:["휴대폰 공유창이 열리면 목록에서 카카오톡을 선택해 주세요.","Your phone's share sheet opens. Pick KakaoTalk or any app from the list.","スマホの共有画面が開きます。一覧からカカオトークなどを選んでください。","将打开手机分享窗口，请在列表中选择 KakaoTalk 或其他应用。","Se abrirá el menú de compartir del móvil. Elige KakaoTalk u otra app."],
+ copied_kakao:["복사했습니다. 카카오톡에 붙여 넣어 주세요.","Copied. Paste it into KakaoTalk or any chat.","コピーしました。カカオトークなどに貼り付けてください。","已复制，请粘贴到 KakaoTalk 等聊天中。","Copiado. Pégalo en KakaoTalk o en cualquier chat."]
+});
 // ---------- 스페인어(es) 추가: 각 배열의 다섯 번째 값 ----------
 (function(){
 const ES_I18N={
@@ -452,7 +458,7 @@ const ES_I18N={
  car:"↓ Unos {n} min en coche",taxi:"↓ Unos {n} min en taxi",walkm:"↓ Unos {n} min",
  dur:"~{n} h",
  sh_t:"Compartir tu plan",sh_l:"Revisa lo que enviarás: incluye lugares, horarios y enlaces al mapa en texto.",
- sh_sys:"Enviar con el menú de tu móvil (KakaoTalk, WhatsApp, Mensajes)",sh_copy:"Copiar texto",sh_back:"Volver al plan",
+sh_copy:"Copiar texto",sh_back:"Volver al plan",
  copied:"Plan copiado",copyfail:"No se pudo copiar",
  tx_note:"Muestra esta pantalla al conductor",tx_prev:"Anterior",tx_next:"Siguiente",tx_copy:"Copiar dirección",
  tx_warn:"La dirección es de ejemplo: confírmala en una app de mapas antes de salir.",
@@ -549,7 +555,7 @@ function applyLang(){
   $('go').textContent=T('go'); $('retry').textContent=T('retry'); $('err-t').textContent=T('err_t'); $('err-change').textContent=T('change');
   $('b-quiet').textContent=T('b_quiet'); $('b-kids').textContent=T('b_kids'); $('b-again').textContent=T('b_again');
   $('b-taxi').textContent=T('b_taxi'); $('b-share').textContent=T('b_share'); $('reset').textContent=T('change'); $('reset-top').textContent=T('change');
-  $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
+  $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-hint').textContent=T('sh_hint'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
   renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
@@ -721,14 +727,16 @@ function generate(){
 }
 
 // ---------- 공유 화면 ----------
+// 공유 글용 짧은 지도 링크: 퍼센트 인코딩 없이 한글 그대로, 공백 없이
+function shareMapUrl(p){ const q=p.name.replace(/\s/g,''); return 'https://map.kakao.com/link/search/'+(q.includes('제주')?q:'제주'+q); }
 function shareText(){
   const lab = (key,val)=>L(OPT[key].find(o=>o[0]===val)[1]);
   const head = `[${L(["비가 오는 제주엔","Rainy Day in Jeju","雨の日の済州","下雨天的济州","Jeju en día de lluvia"])}] ${lab('who',state.who)} · ${state.weather.map(w=>lab('weather',w)).join('·')} · ${lab('time',state.time)} · ${lab('move',state.move)}`;
   const lines = lastCourse.map(({p,start,end})=>{
     const n = state.lang==='ko' ? p.name : `${nameLoc(p)} (${p.name})`;
-    return `${fmt(start)}–${fmt(end)} ${n}\n${mapUrl(p)}`;
+    return `${fmt(start)}–${fmt(end)} ${n}\n${shareMapUrl(p)}`;
   });
-  return [head,'',...lines].join('\n');
+  return [head,'',...lines.join('\n\n').split('\n')].join('\n');
 }
 function toast(msg){
   const t=$('toast'); t.textContent=msg; t.classList.add('on');
@@ -778,7 +786,7 @@ $('sh-sys').onclick=async()=>{
   const text=shareText();
   if(navigator.share){
     try{ await navigator.share({text}); track('share_system'); }catch(e){ /* 사용자가 닫음 */ }
-  } else { copyText(text,T('copied')); }
+  } else { copyText(text,T('copied_kakao')); track('share_copy_fallback'); }
 };
 $('b-taxi').onclick=()=>{ taxiIdx=0; renderTaxi(); show('s-taxi'); track('taxi_open'); };
 $('tx-prev').onclick=()=>{ taxiIdx--; renderTaxi(); };
