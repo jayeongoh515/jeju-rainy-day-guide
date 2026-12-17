@@ -204,7 +204,10 @@ footer{font-size:13px}
 .aisum{margin:0 0 10px;font-size:15px;line-height:1.55}
 .aibox input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:10px;background:#fff;color:var(--ink)}
 .aibox .btn{min-height:44px}
-.aimsg{font-size:13px;color:var(--stone);margin:8px 0 0}
+.aimsg{font-size:13px;color:var(--stone);margin:0}
+.aihint{font-size:14px;color:var(--stone);margin:0 0 10px}
+.aibox .btn.off{color:#9aa4a6;border-color:var(--line)}
+#aibox .aisum{margin-bottom:8px}
 .aimsg.busy{font-size:15px;font-weight:700;color:var(--sea-dark)}
 .aimsg.busy::after{content:'';display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--canola);animation:aipulse 1s ease-in-out infinite}
 @keyframes aipulse{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.2);opacity:1}}
@@ -248,6 +251,13 @@ footer{font-size:13px}
     <div class="group"><h3 id="q-move"></h3><div class="chips" data-key="move"></div></div>
     <button type="button" class="switch" id="walk" role="switch" aria-checked="false"><span><b id="walk-t"></b><span class="d" id="walk-d"></span></span><span class="tg" aria-hidden="true"></span></button>
 
+    <section class="aibox" id="aibox-in" aria-label="AI">
+      <div class="aihead"><b id="ai-t"></b><span class="aistat" id="ai-stat"></span></div>
+      <p class="aihint" id="ai-hint"></p>
+      <input type="text" id="ai-note" autocomplete="off">
+      <button type="button" class="btn ghost wide off" id="ai-go"></button>
+    </section>
+
     <div class="cta"><p class="gohint" id="gohint" role="status"></p><button class="btn primary off" id="go" aria-disabled="true"></button></div>
   </section>
 
@@ -267,11 +277,9 @@ footer{font-size:13px}
   <section id="s-result" class="screen" aria-label="course">
     <div class="sumrow"><div class="summary" id="summary"></div><button class="btn ghost small" id="reset-top"></button></div>
     <p class="lead" id="lead"></p>
-    <section class="aibox" id="aibox" aria-label="AI">
-      <div class="aihead"><b id="ai-t"></b><span class="aistat" id="ai-stat"></span></div>
+    <section class="aibox" id="aibox" aria-label="AI" style="display:none">
+      <div class="aihead"><b id="ai-rt"></b></div>
       <p class="aisum" id="ai-sum" hidden></p>
-      <input type="text" id="ai-note" autocomplete="off">
-      <button type="button" class="btn ghost wide" id="ai-go"></button>
       <p class="aimsg" id="ai-msg" role="status"></p>
     </section>
     <div class="cmap" id="cmap" style="display:none"></div>
@@ -489,6 +497,9 @@ Object.assign(I18N,{
 Object.assign(I18N,{
  ai_t:["AI 추천 받기","Ask the AI","AIに相談","向 AI 咨询","Pedir a la IA"],
  ai_ph:["원하는 것 (선택) 예: 걷기 적게","Optional, e.g. less walking","任意 例：あまり歩かない","选填，例如：少走路","Opcional, ej.: caminar poco"],
+ ai_in_t:["AI 추천 (선택)","AI picks (optional)","AIのおすすめ（任意）","AI 推荐（选填）","Recomendación de la IA (opcional)"],
+ ai_rt:["AI 추천","AI picks","AIのおすすめ","AI 推荐","Recomendación de la IA"],
+ ai_hint:["취향을 적고 누르면 AI가 장소를 골라 줍니다. 적지 않아도 됩니다. 아래 \"코스 짜기\"는 AI 없이 바로 만듭니다.","Add what you like and the AI picks the places. Optional. \"Build my course\" below skips the AI.","好みを書いて押すとAIが場所を選びます（任意）。下の「コースを作る」はAIなしで作成します。","写下喜好后点击，AI 会挑选地点（选填）。下方“生成路线”不使用 AI。","Escribe lo que te gusta y la IA elige los lugares (opcional). «Crear mi plan» no usa la IA."],
  ai_go:["AI에게 물어보기","Ask the AI","AIに聞く","问问 AI","Preguntar a la IA"],
  ai_again:["AI에게 다시 물어보기","Ask the AI again","AIにもう一度聞く","再问一次 AI","Preguntar de nuevo"],
  ai_on:["연결됨","Connected","接続中","已连接","Conectada"],
@@ -574,7 +585,7 @@ function setTheme(){
 function missingGroups(){ const m=[]; if(!state.who)m.push('who'); if(!state.weather.length)m.push('weather'); if(!state.time)m.push('time'); if(!state.move)m.push('move'); return m; }
 function updateGo(){
   const m=missingGroups(), off=m.length>0;
-  $('go').classList.toggle('off',off); $('go').setAttribute('aria-disabled',off?'true':'false');
+  $('go').classList.toggle('off',off); $('go').setAttribute('aria-disabled',off?'true':'false'); $('ai-go').classList.toggle('off',off);
   const h=$('gohint'); h.classList.toggle('on',off); h.textContent=off? T('go_need')+m.map(k=>T('g_'+k)).join(', ') : '';
 }
 function renderChips(){
@@ -623,7 +634,7 @@ function applyLang(){
   $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-hint').textContent=T('sh_hint'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
-  renderLangbar(); renderChips(); if(typeof renderAiBox==='function'&&$('s-result').classList.contains('on')) renderAiBox(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
+  renderLangbar(); renderChips(); if(typeof renderAiBox==='function') renderAiBox(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
 }
 
 function show(id,fromPop){
@@ -738,26 +749,28 @@ function aiCandidates(){
   return weatherPool().map(p=>({id:p.name,region:p.region,type:p.type,indoor:p.indoor,hours:p.dur,quiet:!!p.quiet,who:p.who,intro:p.intro[0],tip:p.tip[0]}));
 }
 function renderAiBox(){
-  $('ai-t').textContent=T('ai_t');
+  // 첫 화면의 AI 추천 입력칸
+  $('ai-t').textContent=T('ai_in_t'); $('ai-hint').textContent=T('ai_hint');
   const on=JejuAI.isEnabled(); const st=$('ai-stat'); st.textContent=T(on?'ai_on':'ai_off'); st.classList.toggle('on',on);
   $('ai-note').placeholder=T('ai_ph'); $('ai-note').maxLength=(window.AI_CONFIG&&AI_CONFIG.maxNoteLength)||120;
-  $('ai-go').textContent=T(aiPlan?'ai_again':'ai_go');
+  $('ai-go').textContent=T('ai_go');
+  // 결과 화면의 AI 설명·안내
+  $('ai-rt').textContent=T('ai_rt');
   const sum=$('ai-sum'); sum.hidden=!aiPlan; sum.textContent=aiPlan?aiPlan.summary:'';
   $('ai-msg').textContent=aiMsgKey?T(aiMsgKey):'';
+  $('aibox').style.display=(aiPlan||aiMsgKey)?'':'none';
 }
 async function askAi(){
+  // 로딩 화면에서 호출됨: 성공하면 aiPlan, 아니면 안내 문구 키만 정함 (코스는 render()가 그림)
   const need = state.time==="반나절" ? 3 : 5;
   const req = JejuAI.buildRequest({
     conditions:{who:state.who,weather:state.weather,time:state.time,move:state.move,walkLess:walkOn(),language:state.lang},
     candidates:aiCandidates(), userNote:$('ai-note').value.trim(),
     ruleIds:build().course.map(p=>p.name), count:need
   });
-  $('ai-go').disabled=true; $('ai-msg').textContent=T('ai_loading'); $('ai-msg').classList.add('busy');
   const res = await JejuAI.ask(req);
-  $('ai-go').disabled=false; $('ai-msg').classList.remove('busy');
   if(res.ok){ aiPlan={summary:res.answer.summary,picks:res.answer.picks,byId:Object.fromEntries(res.answer.picks.map(k=>[k.id,k]))}; aiMsgKey='ai_done'; }
   else { aiPlan=null; aiMsgKey = res.reason==='disabled' ? 'ai_fb_off' : res.reason==='ai_no_candidates' ? 'ai_fb_none' : res.reason==='ai_request_not_possible' ? 'ai_fb_cant' : 'ai_fb_fail'; }
-  render(); // 성공하면 AI 코스, 아니면 규칙 추천 코스를 그림
   track('ai_ask',{ok:res.ok,reason:res.reason||''});
 }
 function render(){
@@ -775,7 +788,7 @@ function render(){
   const tl=$('timeline'), lead=$('lead'), hint=$('kakaohint');
   tl.innerHTML='';
   const emptyRes=!lastCourse.length; $('actions').style.display=emptyRes?'none':''; $('renote').style.display=emptyRes?'none':''; $('reset').style.display=emptyRes?'none':'';
-  $('aibox').style.display=emptyRes?'none':''; if(!emptyRes) renderAiBox();
+  renderAiBox(); if(emptyRes) $('aibox').style.display='none';
   const kh=T('kakao'); hint.style.display = kh ? 'block':'none'; hint.textContent=kh;
   if(!lastCourse.length){
     lead.textContent=''; $('cmap').style.display='none';
@@ -810,21 +823,26 @@ function render(){
 }
 
 let slowTimer=null;
-function generate(){
+let lastWithAi=false;
+function generate(withAi){
+  lastWithAi=!!withAi;
   aiPlan=null; aiMsgKey='';
   show('s-loading');
   $('errbox').classList.remove('on'); $('loadbox').classList.remove('hide');
-  $('loadmsg').textContent = L(LOAD_MSGS)[Math.floor(Math.random()*3)];
+  $('loadmsg').textContent = withAi ? T('ai_loading') : L(LOAD_MSGS)[Math.floor(Math.random()*3)];
   clearTimeout(slowTimer); slowTimer=setTimeout(()=>{ $('loadmsg').textContent=T('slow'); },15000);
-  setTimeout(()=>{
+  const t0=Date.now();
+  setTimeout(async()=>{
     try{
+      if(withAi) await askAi();
+      const rest=1100-(Date.now()-t0); if(rest>0) await new Promise(r=>setTimeout(r,rest));
       render(); clearTimeout(slowTimer); show('s-result');
-      track('course_generated',{who:state.who,weather:state.weather.join(','),time:state.time,move:state.move,walk:walkOn(),lang:state.lang});
+      track('course_generated',{who:state.who,weather:state.weather.join(','),time:state.time,move:state.move,walk:walkOn(),lang:state.lang,ai:!!withAi});
     }catch(e){
       clearTimeout(slowTimer);
       $('loadbox').classList.add('hide'); $('errbox').classList.add('on');
     }
-  }, 1100);
+  }, 50);
 }
 
 // ---------- 공유 화면 ----------
@@ -867,8 +885,14 @@ function renderTaxi(){
 
 // ---------- 이벤트 ----------
 $('walk').onclick=()=>{ state.walk = !walkOn(); syncWalk(); };
-$('go').onclick=()=>{ const m=missingGroups(); if(m.length){ const g=document.querySelector('.chips[data-key="'+m[0]+'"]').parentElement; g.scrollIntoView({behavior:'smooth',block:'center'}); g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); return; } mods={quiet:false,kids:false,seed:1}; generate(); };
-$('retry').onclick=generate;
+function startWith(withAi){
+  const m=missingGroups();
+  if(m.length){ const g=document.querySelector('.chips[data-key="'+m[0]+'"]').parentElement; g.scrollIntoView({behavior:'smooth',block:'center'}); g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); return; }
+  mods={quiet:false,kids:false,seed:1}; generate(withAi);
+}
+$('go').onclick=()=>startWith(false);
+$('ai-go').onclick=()=>startWith(true);
+$('retry').onclick=()=>generate(lastWithAi);
 $('err-change').onclick=()=>show('s-input');
 document.querySelectorAll('[data-mod]').forEach(b=>{
   b.onclick=()=>{
@@ -879,7 +903,6 @@ document.querySelectorAll('[data-mod]').forEach(b=>{
     generate();
   };
 });
-$('ai-go').onclick=askAi;
 $('reset').onclick=()=>show('s-input'); $('reset-top').onclick=()=>show('s-input'); // 선택은 그대로 남아 있음
 $('b-share').onclick=()=>{ $('sh-pre').textContent=shareText(); show('s-share'); track('share_open'); };
 $('sh-back').onclick=()=>history.back();
