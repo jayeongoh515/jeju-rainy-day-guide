@@ -27,7 +27,7 @@
 
   // AI에게 보낼 요청의 형식 (prompts/system-prompt.md의 '요청의 형식'과 같음)
   // task: 'course'(코스 짜기, 기본) | 'revise'(말로 코스 고치기) | 'replace'(닫은 곳 대체) | 'taxi'(택시 기사님께 한국어 문장)
-  function buildRequest({ task, conditions, candidates, userNote, ruleIds, count, adjacency, course, closed, currentCourse, place }) {
+  function buildRequest({ task, conditions, candidates, userNote, ruleIds, count, adjacency, course, closed, currentCourse, place, materials }) {
     const req = {
       version: VERSION,
       task: task || 'course',
@@ -41,6 +41,7 @@
     if (course) req.course = course;               // replace: 남는 코스 [{id, region}]
     if (closed) req.closed = closed;               // replace: 닫은 장소 {id, region, type}
     if (currentCourse) req.currentCourse = currentCourse; // revise: 지금 코스의 id 순서
+    if (materials) req.materials = materials;      // 재료: toneExamples, unavailable, standardSentences(taxi)
     if (place) req.place = place;                  // taxi: {id, region, order, total}
     return req;
   }

@@ -838,7 +838,18 @@ let lastRelaxed=false;
 // ---------- AI 추천 ----------
 let aiPlan=null, aiMsgKey='';
 function aiEsc(t){ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-const candOf = p=>({id:p.name,region:p.region,type:p.type,indoor:p.indoor,hours:p.dur,quiet:!!p.quiet,who:p.who,intro:p.intro[0],tip:p.tip[0]});
+// 후보 한 곳: id는 항상 한국어 이름, name·intro·tip은 사용자 언어로 보냄 (AI가 번역하지 않아도 되게)
+const candOf = p=>({id:p.name,name:L(p.names),region:p.region,type:p.type,indoor:p.indoor,hours:p.dur,quiet:!!p.quiet,who:p.who,intro:L(p.intro),tip:L(p.tip)});
+// AI에게 함께 보낼 재료(docs/AI참고정보.md 정리): 말투 예시, 줄 수 없는 정보, (택시) 기본 문장 예
+function aiMaterials(task){
+  const m={
+    toneExamples:["오늘 날씨부터 선택해 주세요.","비 오는 날에 맞춰 실내 장소로 코스를 구성합니다.","안개가 낀 날에는 가까운 장소 위주로 구성합니다."],
+    unavailable:["영업시간","휴무일","입장료","예약 가능 여부","주소","전화번호","식당·카페","장소 간 실제 이동시간","날씨 수치"]
+  };
+  if(task==='taxi') m.standardSentences=FIX_TAXI.map(f=>f.ko).concat(FIX_DEFAULT.ko);
+  return m;
+}
+const mkReq = o=>JejuAI.buildRequest(Object.assign({materials:aiMaterials(o.task)},o));
 const aiCond = ()=>({who:state.who,weather:state.weather,time:state.time,move:state.move,walkLess:walkOn(),language:state.lang});
 function aiCandidates(){ return weatherPool().map(candOf); }
 function renderAiBox(){
@@ -856,7 +867,7 @@ async function askAi(){
   // 로딩 화면에서 호출됨: 성공하면 aiPlan, 아니면 안내 문구 키만 정함 (코스는 render()가 그림)
   JejuAI.setKnownPlaces(PLACES.map(p=>p.name));
   const need = state.time==="반나절" ? 3 : 5;
-  const req = JejuAI.buildRequest({
+  const req = mkReq({
     conditions:aiCond(),
     candidates:aiCandidates(), userNote:$('ai-note').value.trim(),
     ruleIds:build().course.map(p=>p.name), count:need, adjacency:NEXT
@@ -1066,7 +1077,7 @@ async function findAlt(i){
   let alts=null, summary='', msgKey='alt_fb_off';
   if(JejuAI.isEnabled()){
     JejuAI.setKnownPlaces(PLACES.map(p=>p.name));
-    const r=await JejuAI.ask(JejuAI.buildRequest({task:'replace',conditions:aiCond(),candidates:pool.map(candOf),userNote:note,count:2,adjacency:NEXT,
+    const r=await JejuAI.ask(mkReq({task:'replace',conditions:aiCond(),candidates:pool.map(candOf),userNote:note,count:2,adjacency:NEXT,
       course:rest.map(p=>({id:p.name,region:p.region})),closed:{id:cp.name,region:cp.region,type:cp.type}}));
     track('ai_replace',{ok:r.ok,reason:r.reason||''});
     if(r.ok){ alts=r.answer.picks.map(k=>({p:PLACES.find(x=>x.name===k.id),reason:k.reason,tip:k.tip,ai:true})); summary=r.answer.summary; msgKey='alt_ai_done'; }
@@ -1098,7 +1109,7 @@ async function revise(){
   if(JejuAI.isEnabled()){
     JejuAI.setKnownPlaces(PLACES.map(p=>p.name));
     const need=state.time==="반나절"?3:5;
-    const r=await JejuAI.ask(JejuAI.buildRequest({task:'revise',conditions:aiCond(),candidates:aiCandidates(),userNote:note,ruleIds:build().course.map(p=>p.name),count:need,adjacency:NEXT,currentCourse:lastCourse.map(x=>x.p.name)}));
+    const r=await JejuAI.ask(mkReq({task:'revise',conditions:aiCond(),candidates:aiCandidates(),userNote:note,ruleIds:build().course.map(p=>p.name),count:need,adjacency:NEXT,currentCourse:lastCourse.map(x=>x.p.name)}));
     track('ai_revise',{ok:r.ok,reason:r.reason||''});
     if(r.ok){
       aiPlan={summary:r.answer.summary,picks:r.answer.picks,byId:Object.fromEntries(r.answer.picks.map(k=>[k.id,k]))};
@@ -1128,7 +1139,7 @@ async function makeTaxi(){
   let fb='tx_fb_off';
   if(JejuAI.isEnabled()){
     JejuAI.setKnownPlaces(PLACES.map(x=>x.name));
-    const r=await JejuAI.ask(JejuAI.buildRequest({task:'taxi',conditions:{language:state.lang,move:state.move},userNote:note,place:{id:p.name,region:p.region,order:taxiIdx+1,total:lastCourse.length}}));
+    const r=await JejuAI.ask(mkReq({task:'taxi',conditions:{language:state.lang,move:state.move},userNote:note,place:{id:p.name,region:p.region,order:taxiIdx+1,total:lastCourse.length}}));
     track('ai_taxi',{ok:r.ok,reason:r.reason||''});
     if(r.ok){ taxiShow(r.answer.korean,r.answer.meaning,'tx_ai_done'); btn.disabled=false; return; }
     fb='tx_fb_fail';
