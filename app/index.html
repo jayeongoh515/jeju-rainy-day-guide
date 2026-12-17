@@ -204,6 +204,8 @@ footer{font-size:13px}
 .aisum{margin:0 0 10px;font-size:15px;line-height:1.55}
 .aibox input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:10px;background:#fff;color:var(--ink)}
 .aibox .btn{min-height:44px}
+.ainote{font-size:13.5px;color:var(--stone);margin:8px 0 0;line-height:1.55}
+.ainote:empty{display:none}
 .aimsg{font-size:13px;color:var(--stone);margin:0}
 .aihint{font-size:14px;color:var(--stone);margin:0 0 10px}
 #aibox .aisum{margin-bottom:8px}
@@ -295,6 +297,7 @@ footer{font-size:13px}
       <div class="aihead"><b id="ai-rt"></b></div>
       <p class="aisum" id="ai-sum" hidden></p>
       <p class="aimsg" id="ai-msg" role="status"></p>
+      <p class="ainote" id="ai-fixed"></p>
     </section>
     <div class="cmap" id="cmap" style="display:none"></div>
     <div class="notice" id="kakaohint" style="display:none"></div>
@@ -852,6 +855,12 @@ function aiMaterials(task){
 const mkReq = o=>JejuAI.buildRequest(Object.assign({materials:aiMaterials(o.task)},o));
 const aiCond = ()=>({who:state.who,weather:state.weather,time:state.time,move:state.move,walkLess:walkOn(),language:state.lang});
 function aiCandidates(){ return weatherPool().map(candOf); }
+// 고정 안내 문장은 앱이 붙임(AI는 쓰지 않음): 이동 안내(비·강풍) → 영업시간 확인 → 다음 행동(코스·고치기 결과일 때)
+function aiFixedNote(key){
+  const a=[]; if(hasWx('비','강풍')) a.push(T('ai_move')); a.push(T('ai_confirm'));
+  if(key==='ai_done'||key==='rv_done') a.push(T('ai_next'));
+  return a.join(' ');
+}
 function renderAiBox(){
   // 첫 화면의 AI 추천 입력칸
   $('ai-t').textContent=T('ai_in_t'); $('ai-hint').textContent=T('ai_hint');
@@ -861,6 +870,7 @@ function renderAiBox(){
   $('ai-rt').textContent=T('ai_rt');
   const sum=$('ai-sum'); sum.hidden=!aiSum; sum.textContent=aiSum;
   $('ai-msg').textContent=aiMsgKey?T(aiMsgKey):'';
+  $('ai-fixed').textContent=aiSum?aiFixedNote(aiMsgKey):'';
   $('aibox').style.display=(aiSum||aiMsgKey)?'':'none';
 }
 async function askAi(){
@@ -995,6 +1005,9 @@ function renderTaxi(){
 
 // ---------- 추가 기능: 닫은 곳 대체 / 말로 코스 고치기 / 택시 기사님께 한국어 문장 ----------
 Object.assign(I18N,{
+ ai_confirm:["영업시간과 휴무일은 출발 전에 공식 사이트에서 확인해 주세요.","Please check opening hours and closing days on the official site before you go.","営業時間と休業日は、出発前に公式サイトでご確認ください。","出发前请在官方网站确认营业时间和休息日。","Antes de salir, comprueba el horario y los días de cierre en el sitio oficial."],
+ ai_move:["이동 전에 도로 상황과 운행 정보를 확인해 주세요.","Please check road conditions and service updates before you travel.","移動前に道路状況と運行情報をご確認ください。","出行前请确认道路状况和运行信息。","Antes de desplazarte, comprueba el estado de las carreteras y los servicios."],
+ ai_next:["첫 장소의 지도 링크로 위치를 확인하고, 마음에 들면 공유하기를 눌러 보내 보세요.","Open the first stop's map link to check the location, then tap Share to send the plan.","最初の場所の地図リンクで位置を確認し、よければ「共有」で送りましょう。","先点开第一个地点的地图链接确认位置，满意的话点“分享”发送。","Abre el enlace del mapa de la primera parada y, si te gusta, pulsa Compartir."],
  alt_btn:["여기가 쉬는 날이에요","This place is closed","ここは休みです","这里今天不开门","Este sitio está cerrado"],
  alt_t:["대체 장소 찾기","Find a replacement","代わりを探す","寻找替代地点","Buscar alternativa"],
  alt_ph:["이유 (선택) 예: 휴관일이라고 해요","Reason (optional), e.g. closed today","理由（任意）例：休館日です","原因（选填）例如：今天休馆","Motivo (opcional), ej.: cerrado hoy"],
@@ -1085,7 +1098,7 @@ async function findAlt(i){
   }
   if(!alts) alts=rankAlt(pool,cp,rest).slice(0,2).map(p=>({p,ai:false}));
   btn.disabled=false;
-  res.innerHTML=(summary?`<p class="aisum">${aiEsc(summary)}</p>`:'')+`<p class="aimsg">${T(msgKey)}</p>`+alts.map((a,k)=>`
+  res.innerHTML=(summary?`<p class="aisum">${aiEsc(summary)}</p><p class="ainote">${aiEsc(T('ai_confirm'))}</p>`:'')+`<p class="aimsg">${T(msgKey)}</p>`+alts.map((a,k)=>`
     <div class="alt-item"><b>${nameLoc(a.p)}</b> <span class="rtag" data-r="${a.p.region}">${L(REGION[a.p.region])}</span>
       <div class="meta">${L(TYPE[a.p.type])} · ${L(INDOOR[a.p.indoor])} · ${fill(T('dur'),a.p.dur)}</div>
       <p>${a.ai?`<span class="aib">AI</span> ${aiEsc(a.reason)}${a.tip?' · '+aiEsc(a.tip):''}`:aiEsc(L(a.p.intro))}</p>

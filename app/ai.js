@@ -93,7 +93,7 @@
     if (req.task === 'taxi') return validateTaxi(data, req);
     const isReplace = req.task === 'replace';
     const minN = isReplace ? 1 : 2, maxN = isReplace ? 2 : req.count;
-    if (!str(data.summary, 300)) return { ok: false, reason: 'bad_summary' };
+    if (!str(data.summary, 220)) return { ok: false, reason: 'bad_summary' };
     if (!Array.isArray(data.picks) || data.picks.length < minN || data.picks.length > maxN) return { ok: false, reason: 'bad_count' };
     const allowed = new Set(req.candidates.map(c => c.id));
     const byId = Object.fromEntries(req.candidates.map(c => [c.id, c]));
