@@ -26,16 +26,34 @@
   }
 
   // AI에게 보낼 요청의 형식 (prompts/system-prompt.md의 '요청의 형식'과 같음)
-  function buildRequest({ conditions, candidates, userNote, ruleIds, count }) {
+  function buildRequest({ conditions, candidates, userNote, ruleIds, count, adjacency }) {
     return {
       version: VERSION,
       conditions,
+      adjacency: adjacency || {},
       userNote: maskNote(userNote).slice(0, cfg().maxNoteLength || 120),
       candidates,
       ruleCourse: ruleIds || [],
       count
     };
   }
+
+  // ---- 답 검사에 쓰는 도구 ----
+  let known = []; // 앱이 가진 장소 13곳의 이름 (이 밖의 장소 이름이 답에 나오면 버림)
+  function setKnownPlaces(list) { known = (list || []).map(norm); }
+  function norm(t) { return String(t).replace(/[\s·.,!?'"“”‘’()\[\]\-]/g, ''); }
+  const inKnown = (t) => { const n = norm(t); return known.some(k => k.includes(n) || n.includes(k)); };
+  // 두 글에 같은 6글자 이상 구절이 있으면 되풀이로 봄
+  function overlap(a, b, n = 6) {
+    a = norm(a); b = norm(b);
+    if (!a || !b) return false;
+    if (a.length < n || b.length < n) return a === b;
+    for (let i = 0; i + n <= a.length; i++) if (b.includes(a.slice(i, i + n))) return true;
+    return false;
+  }
+  const PLACE_RE = /[가-힣A-Za-z0-9]+(?:미술관|박물관|기념관|오름|해변|해수욕장|폭포|공원|시장|전시관|성당|동굴|올레)/g;
+  const NOTE_PLACE_RE = /[가-힣A-Za-z0-9]{2,}(?:미술관|박물관|기념관|오름|해변|해수욕장|폭포|공원|시장|전시관|성당|동굴|올레|일출봉|한라산|우도|봉|산|섬)/g;
+  const WALK_RE = /산책|걸어|걷|도보|둘러\s*보며\s*걸/;
 
   const str = (v, max) => typeof v === 'string' && v.trim().length > 0 && v.length <= max;
 
@@ -54,17 +72,40 @@
     if (!str(data.summary, 300)) return { ok: false, reason: 'bad_summary' };
     if (!Array.isArray(data.picks) || data.picks.length < 2 || data.picks.length > req.count) return { ok: false, reason: 'bad_count' };
     const allowed = new Set(req.candidates.map(c => c.id));
+    const byId = Object.fromEntries(req.candidates.map(c => [c.id, c]));
+    const cond = req.conditions || {};
+    const note = req.userNote || '';
+    const walkSensitive = !!cond.walkLess || /걷|도보|적게/.test(note);
     const seen = new Set();
     const picks = [];
+    let droppedTips = 0;
     for (const p of data.picks) {
       if (!p || !allowed.has(p.id)) return { ok: false, reason: 'unknown_id' };
       if (seen.has(p.id)) return { ok: false, reason: 'duplicate_id' };
       if (!str(p.reason, 120)) return { ok: false, reason: 'bad_reason' };
       if (p.tip != null && !str(p.tip, 120)) return { ok: false, reason: 'bad_tip' };
+      // 팁 정리(답을 버리지 않고 팁만 뺌): reason을 되풀이하거나, 후보의 팁을 그대로 옮기거나, 걷기 적게와 어긋나면 뺌
+      let tip = p.tip ? p.tip.trim() : '';
+      if (tip && (overlap(tip, p.reason) || overlap(tip, byId[p.id].tip || '') || (walkSensitive && WALK_RE.test(tip)))) { tip = ''; droppedTips++; }
       seen.add(p.id);
-      picks.push({ id: p.id, reason: p.reason.trim(), tip: p.tip ? p.tip.trim() : '' });
+      picks.push({ id: p.id, reason: p.reason.trim(), tip });
     }
-    return { ok: true, answer: { summary: data.summary.trim(), picks } };
+    // 이동수단·지역 규칙: 버스·도보는 한 지역, 렌터카·택시는 이웃한 2개 지역까지, 걷기 적게는 최대 2개 지역
+    const regions = [...new Set(picks.map(p => byId[p.id].region))];
+    const carLike = cond.move === '렌터카' || cond.move === '택시';
+    if (!carLike && regions.length > 1) return { ok: false, reason: 'region_violation' };
+    if (regions.length > 2) return { ok: false, reason: 'region_violation' };
+    if (regions.length === 2 && req.adjacency && Object.keys(req.adjacency).length) {
+      const [a, b] = regions;
+      if (!((req.adjacency[a] || []).includes(b) || (req.adjacency[b] || []).includes(a))) return { ok: false, reason: 'region_violation' };
+    }
+    // 후보에 없는 장소 이름이 글에 나오면 버림 (사용자가 요청에 쓴 이름을 따라 쓴 경우 포함)
+    const texts = [data.summary, ...picks.map(p => p.reason), ...picks.map(p => p.tip)].join(' ');
+    if (known.length) {
+      for (const m of (texts.match(PLACE_RE) || [])) if (!inKnown(m)) return { ok: false, reason: 'unknown_place_in_text' };
+      for (const m of (note.match(NOTE_PLACE_RE) || [])) if (!inKnown(m) && texts.includes(m)) return { ok: false, reason: 'echoes_outside_place' };
+    }
+    return { ok: true, answer: { summary: data.summary.trim(), picks, droppedTips } };
   }
 
   // 결과: {ok:true, answer} 또는 {ok:false, reason}. 실패해도 예외를 던지지 않음 → 화면은 규칙 추천으로 대신함
@@ -90,5 +131,5 @@
     } finally { clearTimeout(timer); }
   }
 
-  window.JejuAI = { isEnabled, loadSystemPrompt, buildRequest, maskNote, validate, ask };
+  window.JejuAI = { isEnabled, loadSystemPrompt, buildRequest, maskNote, setKnownPlaces, validate, ask };
 })();

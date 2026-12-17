@@ -206,7 +206,6 @@ footer{font-size:13px}
 .aibox .btn{min-height:44px}
 .aimsg{font-size:13px;color:var(--stone);margin:0}
 .aihint{font-size:14px;color:var(--stone);margin:0 0 10px}
-.aibox .btn.off{color:#9aa4a6;border-color:var(--line)}
 #aibox .aisum{margin-bottom:8px}
 .aimsg.busy{font-size:15px;font-weight:700;color:var(--sea-dark)}
 .aimsg.busy::after{content:'';display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--canola);animation:aipulse 1s ease-in-out infinite}
@@ -255,7 +254,6 @@ footer{font-size:13px}
       <div class="aihead"><b id="ai-t"></b><span class="aistat" id="ai-stat"></span></div>
       <p class="aihint" id="ai-hint"></p>
       <input type="text" id="ai-note" autocomplete="off">
-      <button type="button" class="btn ghost wide off" id="ai-go"></button>
     </section>
 
     <div class="cta"><p class="gohint" id="gohint" role="status"></p><button class="btn primary off" id="go" aria-disabled="true"></button></div>
@@ -499,7 +497,7 @@ Object.assign(I18N,{
  ai_ph:["원하는 것 (선택) 예: 걷기 적게","Optional, e.g. less walking","任意 例：あまり歩かない","选填，例如：少走路","Opcional, ej.: caminar poco"],
  ai_in_t:["AI 추천 (선택)","AI picks (optional)","AIのおすすめ（任意）","AI 推荐（选填）","Recomendación de la IA (opcional)"],
  ai_rt:["AI 추천","AI picks","AIのおすすめ","AI 推荐","Recomendación de la IA"],
- ai_hint:["취향을 적고 누르면 AI가 장소를 골라 줍니다. 적지 않아도 됩니다. 아래 \"코스 짜기\"는 AI 없이 바로 만듭니다.","Add what you like and the AI picks the places. Optional. \"Build my course\" below skips the AI.","好みを書いて押すとAIが場所を選びます（任意）。下の「コースを作る」はAIなしで作成します。","写下喜好后点击，AI 会挑选地点（选填）。下方“生成路线”不使用 AI。","Escribe lo que te gusta y la IA elige los lugares (opcional). «Crear mi plan» no usa la IA."],
+ ai_hint:["취향을 적으면 AI가 코스를 골라 줍니다. 비워 두면 기본 추천을 보여 줍니다.","Write what you like and the AI picks your course. Leave it empty for the standard recommendation.","好みを書くとAIがコースを選びます。空欄なら標準のおすすめを表示します。","写下喜好，AI 会为你挑选路线；留空则显示标准推荐。","Escribe lo que te gusta y la IA elige tu ruta. Si lo dejas vacío, verás la recomendación estándar."],
  ai_go:["AI에게 물어보기","Ask the AI","AIに聞く","问问 AI","Preguntar a la IA"],
  ai_again:["AI에게 다시 물어보기","Ask the AI again","AIにもう一度聞く","再问一次 AI","Preguntar de nuevo"],
  ai_on:["연결됨","Connected","接続中","已连接","Conectada"],
@@ -585,7 +583,7 @@ function setTheme(){
 function missingGroups(){ const m=[]; if(!state.who)m.push('who'); if(!state.weather.length)m.push('weather'); if(!state.time)m.push('time'); if(!state.move)m.push('move'); return m; }
 function updateGo(){
   const m=missingGroups(), off=m.length>0;
-  $('go').classList.toggle('off',off); $('go').setAttribute('aria-disabled',off?'true':'false'); $('ai-go').classList.toggle('off',off);
+  $('go').classList.toggle('off',off); $('go').setAttribute('aria-disabled',off?'true':'false');
   const h=$('gohint'); h.classList.toggle('on',off); h.textContent=off? T('go_need')+m.map(k=>T('g_'+k)).join(', ') : '';
 }
 function renderChips(){
@@ -753,7 +751,6 @@ function renderAiBox(){
   $('ai-t').textContent=T('ai_in_t'); $('ai-hint').textContent=T('ai_hint');
   const on=JejuAI.isEnabled(); const st=$('ai-stat'); st.textContent=T(on?'ai_on':'ai_off'); st.classList.toggle('on',on);
   $('ai-note').placeholder=T('ai_ph'); $('ai-note').maxLength=(window.AI_CONFIG&&AI_CONFIG.maxNoteLength)||120;
-  $('ai-go').textContent=T('ai_go');
   // 결과 화면의 AI 설명·안내
   $('ai-rt').textContent=T('ai_rt');
   const sum=$('ai-sum'); sum.hidden=!aiPlan; sum.textContent=aiPlan?aiPlan.summary:'';
@@ -762,11 +759,12 @@ function renderAiBox(){
 }
 async function askAi(){
   // 로딩 화면에서 호출됨: 성공하면 aiPlan, 아니면 안내 문구 키만 정함 (코스는 render()가 그림)
+  JejuAI.setKnownPlaces(PLACES.map(p=>p.name));
   const need = state.time==="반나절" ? 3 : 5;
   const req = JejuAI.buildRequest({
     conditions:{who:state.who,weather:state.weather,time:state.time,move:state.move,walkLess:walkOn(),language:state.lang},
     candidates:aiCandidates(), userNote:$('ai-note').value.trim(),
-    ruleIds:build().course.map(p=>p.name), count:need
+    ruleIds:build().course.map(p=>p.name), count:need, adjacency:NEXT
   });
   const res = await JejuAI.ask(req);
   if(res.ok){ aiPlan={summary:res.answer.summary,picks:res.answer.picks,byId:Object.fromEntries(res.answer.picks.map(k=>[k.id,k]))}; aiMsgKey='ai_done'; }
@@ -890,8 +888,9 @@ function startWith(withAi){
   if(m.length){ const g=document.querySelector('.chips[data-key="'+m[0]+'"]').parentElement; g.scrollIntoView({behavior:'smooth',block:'center'}); g.classList.remove('flash'); void g.offsetWidth; g.classList.add('flash'); return; }
   mods={quiet:false,kids:false,seed:1}; generate(withAi);
 }
-$('go').onclick=()=>startWith(false);
-$('ai-go').onclick=()=>startWith(true);
+// 코스 짜기 버튼 하나: 취향을 적었으면 AI 코스, 비어 있으면 기본(규칙) 코스
+$('go').onclick=()=>startWith($('ai-note').value.trim().length>0);
+$('ai-note').addEventListener('keydown',e=>{ if(e.key==='Enter'){ e.preventDefault(); $('go').click(); } });
 $('retry').onclick=()=>generate(lastWithAi);
 $('err-change').onclick=()=>show('s-input');
 document.querySelectorAll('[data-mod]').forEach(b=>{
