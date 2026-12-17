@@ -196,6 +196,17 @@ header p{color:var(--stone)}
 .gohint{font-size:14px}
 footer{font-size:13px}
 .nowx.err{display:none!important}
+.aibox{background:var(--card);border:1.5px solid var(--sea);border-radius:12px;padding:14px;margin:0 0 14px}
+.aihead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.aihead b{font-size:16px}
+.aistat{font-size:12.5px;font-weight:700;color:var(--stone);background:#eef1f0;border-radius:6px;padding:3px 8px}
+.aistat.on{color:var(--sea-dark);background:var(--sea-soft)}
+.aisum{margin:0 0 10px;font-size:15px;line-height:1.55}
+.aibox input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:10px;background:#fff;color:var(--ink)}
+.aibox .btn{min-height:44px}
+.aimsg{font-size:13px;color:var(--stone);margin:8px 0 0}
+.card .airs{font-size:14.5px;margin:8px 0 0;padding:8px 10px;background:var(--sea-soft);border-radius:8px}
+.card .aib{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--sea);border-radius:4px;padding:1px 6px;margin-right:4px}
 .nowx{margin:0 0 4px;padding:0;min-height:44px}
 .nowx,.nowx b,.nowx u{font-size:12.5px}
 #sub{display:block;font-size:14px;color:var(--stone)}
@@ -253,6 +264,13 @@ footer{font-size:13px}
   <section id="s-result" class="screen" aria-label="course">
     <div class="sumrow"><div class="summary" id="summary"></div><button class="btn ghost small" id="reset-top"></button></div>
     <p class="lead" id="lead"></p>
+    <section class="aibox" id="aibox" aria-label="AI">
+      <div class="aihead"><b id="ai-t"></b><span class="aistat" id="ai-stat"></span></div>
+      <p class="aisum" id="ai-sum" hidden></p>
+      <input type="text" id="ai-note" autocomplete="off">
+      <button type="button" class="btn ghost wide" id="ai-go"></button>
+      <p class="aimsg" id="ai-msg" role="status"></p>
+    </section>
     <div class="cmap" id="cmap" style="display:none"></div>
     <div class="notice" id="kakaohint" style="display:none"></div>
     <div class="timeline" id="timeline"></div>
@@ -299,6 +317,8 @@ footer{font-size:13px}
   <footer id="foot"></footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<script src="config.js"></script>
+<script src="ai.js"></script>
 <script>
 // ---------- 방문 집계 (Google Analytics 4) ----------
 // 측정 ID를 받으면 아래 ANALYTICS_ID에 "G-XXXXXXXXXX" 형태로 넣으세요. 비어 있으면 아무것도 전송하지 않습니다.
@@ -461,6 +481,19 @@ Object.assign(I18N,{
  sh_hint:["휴대폰 공유창이 열리면 목록에서 카카오톡을 선택해 주세요.","Your phone's share sheet opens. Pick KakaoTalk or any app from the list.","スマホの共有画面が開きます。一覧からカカオトークなどを選んでください。","将打开手机分享窗口，请在列表中选择 KakaoTalk 或其他应用。","Se abrirá el menú de compartir del móvil. Elige KakaoTalk u otra app."],
  copied_kakao:["복사했습니다. 카카오톡에 붙여 넣어 주세요.","Copied. Paste it into KakaoTalk or any chat.","コピーしました。カカオトークなどに貼り付けてください。","已复制，请粘贴到 KakaoTalk 等聊天中。","Copiado. Pégalo en KakaoTalk o en cualquier chat."]
 });
+// ---------- AI 추천 자리 문구 ----------
+Object.assign(I18N,{
+ ai_t:["AI 추천 받기","Ask the AI","AIに相談","向 AI 咨询","Pedir a la IA"],
+ ai_ph:["원하는 것 (선택) 예: 걷기 적게","Optional, e.g. less walking","任意 例：あまり歩かない","选填，例如：少走路","Opcional, ej.: caminar poco"],
+ ai_go:["AI에게 물어보기","Ask the AI","AIに聞く","问问 AI","Preguntar a la IA"],
+ ai_again:["AI에게 다시 물어보기","Ask the AI again","AIにもう一度聞く","再问一次 AI","Preguntar de nuevo"],
+ ai_on:["연결됨","Connected","接続中","已连接","Conectada"],
+ ai_off:["연결 안 함","Not connected","未接続","未连接","Sin conexión"],
+ ai_loading:["AI가 코스를 고르는 중입니다…","The AI is choosing your course…","AIがコースを選んでいます…","AI 正在挑选路线…","La IA está eligiendo tu ruta…"],
+ ai_done:["AI 추천을 반영했습니다.","AI picks applied.","AIの提案を反映しました。","已应用 AI 推荐。","Recomendación de la IA aplicada."],
+ ai_fb_off:["AI 연결 전입니다. 규칙 추천 결과를 보여 드립니다.","AI isn't connected yet. Showing the rule-based course.","AI は未接続です。ルールによる提案を表示します。","AI 尚未连接，显示规则推荐结果。","La IA aún no está conectada. Se muestra la ruta por reglas."],
+ ai_fb_fail:["AI가 답하지 못했습니다. 규칙 추천 결과를 보여 드립니다.","The AI couldn't answer. Showing the rule-based course.","AIが回答できませんでした。ルールによる提案を表示します。","AI 未能回答，显示规则推荐结果。","La IA no pudo responder. Se muestra la ruta por reglas."]
+});
 // ---------- 스페인어(es) 추가: 각 배열의 다섯 번째 값 ----------
 (function(){
 const ES_I18N={
@@ -584,7 +617,7 @@ function applyLang(){
   $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-hint').textContent=T('sh_hint'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
-  renderLangbar(); renderChips(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
+  renderLangbar(); renderChips(); if(typeof renderAiBox==='function'&&$('s-result').classList.contains('on')) renderAiBox(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
 }
 
 function show(id,fromPop){
@@ -608,17 +641,20 @@ function rng(seed){ // mulberry32
 }
 function shuffle(arr,r){ const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1)); [a[i],a[j]]=[a[j],a[i]];} return a; }
 
+// 날씨에 맞는 후보 (여러 날씨를 고르면 가장 까다로운 조건에 맞춤). 규칙 추천과 AI 후보가 같이 씁니다.
+function weatherPool(){
+  return PLACES.filter(p=>{
+    if(hasWx("비","강풍")) return p.indoor==="실내";
+    if(hasWx("안개")) return p.indoor!=="야외";
+    return true;
+  });
+}
 function build(){
   const r = rng(mods.seed*7919);
   const who = mods.kids ? "가족" : WHO_KEY(state.who);
   const need = state.time==="반나절" ? 3 : 5;
 
-  let pool = PLACES.filter(p=>{
-    // 여러 날씨를 고르면 가장 까다로운 조건에 맞춤
-    if(hasWx("비","강풍")) return p.indoor==="실내";
-    if(hasWx("안개")) return p.indoor!=="야외";
-    return true;
-  });
+  let pool = weatherPool();
   let matched = pool.filter(p=>p.who.includes(who));
   if(matched.length < need) matched = pool; // 조건이 너무 좁으면 동행 조건을 완화
   const relaxed = matched===pool && !pool.every(p=>p.who.includes(who));
@@ -689,8 +725,38 @@ function mapSvg(stops){
 }
 // ---------- 결과 화면 ----------
 let lastRelaxed=false;
+// ---------- AI 추천 ----------
+let aiPlan=null, aiMsgKey='';
+function aiEsc(t){ return String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function aiCandidates(){
+  return weatherPool().map(p=>({id:p.name,region:p.region,type:p.type,indoor:p.indoor,hours:p.dur,quiet:!!p.quiet,who:p.who,intro:p.intro[0],tip:p.tip[0]}));
+}
+function renderAiBox(){
+  $('ai-t').textContent=T('ai_t');
+  const on=JejuAI.isEnabled(); const st=$('ai-stat'); st.textContent=T(on?'ai_on':'ai_off'); st.classList.toggle('on',on);
+  $('ai-note').placeholder=T('ai_ph'); $('ai-note').maxLength=(window.AI_CONFIG&&AI_CONFIG.maxNoteLength)||120;
+  $('ai-go').textContent=T(aiPlan?'ai_again':'ai_go');
+  const sum=$('ai-sum'); sum.hidden=!aiPlan; sum.textContent=aiPlan?aiPlan.summary:'';
+  $('ai-msg').textContent=aiMsgKey?T(aiMsgKey):'';
+}
+async function askAi(){
+  const need = state.time==="반나절" ? 3 : 5;
+  const req = JejuAI.buildRequest({
+    conditions:{who:state.who,weather:state.weather,time:state.time,move:state.move,walkLess:walkOn(),language:state.lang},
+    candidates:aiCandidates(), userNote:$('ai-note').value.trim(),
+    ruleIds:build().course.map(p=>p.name), count:need
+  });
+  $('ai-go').disabled=true; $('ai-msg').textContent=T('ai_loading');
+  const res = await JejuAI.ask(req);
+  $('ai-go').disabled=false;
+  if(res.ok){ aiPlan={summary:res.answer.summary,picks:res.answer.picks,byId:Object.fromEntries(res.answer.picks.map(k=>[k.id,k]))}; aiMsgKey='ai_done'; }
+  else { aiPlan=null; aiMsgKey = res.reason==='disabled' ? 'ai_fb_off' : 'ai_fb_fail'; }
+  render(); // 성공하면 AI 코스, 아니면 규칙 추천 코스를 그림
+  track('ai_ask',{ok:res.ok,reason:res.reason||''});
+}
 function render(){
-  const {course,relaxed} = build();
+  let {course,relaxed} = build();
+  if(aiPlan){ course = aiPlan.picks.map(k=>PLACES.find(p=>p.name===k.id)); relaxed = false; }
   lastRelaxed = relaxed;
   lastCourse = schedule(course);
   const sum = $('summary'); sum.innerHTML='';
@@ -703,6 +769,7 @@ function render(){
   const tl=$('timeline'), lead=$('lead'), hint=$('kakaohint');
   tl.innerHTML='';
   const emptyRes=!lastCourse.length; $('actions').style.display=emptyRes?'none':''; $('renote').style.display=emptyRes?'none':''; $('reset').style.display=emptyRes?'none':'';
+  $('aibox').style.display=emptyRes?'none':''; if(!emptyRes) renderAiBox();
   const kh=T('kakao'); hint.style.display = kh ? 'block':'none'; hint.textContent=kh;
   if(!lastCourse.length){
     lead.textContent=''; $('cmap').style.display='none';
@@ -726,7 +793,7 @@ function render(){
         <div class="cardhead"><span class="time"><span class="n${i===0?' first':''}">${i+1}</span>${fmt(start)} – ${fmt(end)}</span><span class="rtag" data-r="${p.region}">${L(REGION[p.region])}</span></div>
         <h4>${nameLoc(p)}</h4>${sub}
         <div class="meta">${L(TYPE[p.type])} · ${L(INDOOR[p.indoor])} · ${fill(T('dur'),p.dur)}</div>
-        <p class="why">${L(p.intro)}</p>
+        <p class="why">${L(p.intro)}</p>${aiPlan&&aiPlan.byId[p.name]?`<p class="airs"><span class="aib">AI</span> ${aiEsc(aiPlan.byId[p.name].reason)}${aiPlan.byId[p.name].tip?' · '+aiEsc(aiPlan.byId[p.name].tip):''}</p>`:''}
         <div class="tip"><b>${T('tip')}</b> ${L(p.tip)}</div>
         <div class="links">
           <a class="map" href="${mapUrl(p)}" target="_blank" rel="noopener" data-track="map" data-place="${p.name}">${T('map')} →</a>
@@ -738,6 +805,7 @@ function render(){
 
 let slowTimer=null;
 function generate(){
+  aiPlan=null; aiMsgKey='';
   show('s-loading');
   $('errbox').classList.remove('on'); $('loadbox').classList.remove('hide');
   $('loadmsg').textContent = L(LOAD_MSGS)[Math.floor(Math.random()*3)];
@@ -805,6 +873,7 @@ document.querySelectorAll('[data-mod]').forEach(b=>{
     generate();
   };
 });
+$('ai-go').onclick=askAi;
 $('reset').onclick=()=>show('s-input'); $('reset-top').onclick=()=>show('s-input'); // 선택은 그대로 남아 있음
 $('b-share').onclick=()=>{ $('sh-pre').textContent=shareText(); show('s-share'); track('share_open'); };
 $('sh-back').onclick=()=>history.back();
