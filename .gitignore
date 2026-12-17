@@ -1,1 +1,26 @@
 .DS_Store
+__pycache__/
+
+# ---- 비밀 값(키·토큰·비밀번호)이 들어갈 수 있는 파일은 GitHub에 올리지 않습니다 ----
+# app/config.js 는 '연결 켜기/끄기, 중계 서버 주소' 같은 공개해도 되는 설정만 담아 올립니다(앱이 읽어야 해서).
+# API 키는 어떤 파일에도 넣지 말고 중계 서버의 환경 변수에만 둡니다.
+.env
+.env.*
+!.env.example
+*.env
+secrets.*
+*.secret
+*.secrets
+credentials*.json
+service-account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+.claude/settings.local.json
+
+# 내 컴퓨터에서만 쓰는 설정(주소·테스트 값)은 아래 이름으로 두면 올라가지 않습니다
+config.local.js
+config.private.js
+*.local.js
