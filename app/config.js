@@ -3,6 +3,9 @@
 // 누르면 규칙 추천 결과를 그대로 보여 줍니다.
 //
 // 연결하는 방법: enabled를 true로 바꾸고 endpoint에 중계 서버 주소를 넣습니다.
+// 내 컴퓨터에서만 다른 값을 쓰고 싶으면 같은 폴더에 config.local.js를 만들어
+//   window.AI_CONFIG_LOCAL = { enabled: true, endpoint: "http://localhost:8787/api" };
+// 처럼 적습니다. 그 파일은 .gitignore에 있어서 GitHub에 올라가지 않습니다.
 // 주의: API 키는 이 파일(브라우저에 그대로 내려가는 파일)에 절대 넣지 않습니다.
 //       키는 중계 서버에만 두고, 앱은 중계 서버 주소만 알아야 합니다.
 window.AI_CONFIG = {

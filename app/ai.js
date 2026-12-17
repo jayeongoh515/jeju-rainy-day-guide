@@ -1,7 +1,8 @@
 // AI 연결 담당: 요청 만들기 → 보내기 → 답 검사. 화면은 건드리지 않습니다.
 // 설정은 config.js, 고정 지시는 prompts/system-prompt.md에서 읽습니다.
 (function () {
-  const cfg = () => window.AI_CONFIG || {};
+  // 설정: config.js(올라감) 위에 config.local.js(내 컴퓨터에만 있고 올라가지 않음)가 있으면 덮어씀
+  const cfg = () => Object.assign({}, window.AI_CONFIG || {}, window.AI_CONFIG_LOCAL || {});
   const VERSION = 1;
   let promptCache = null;
 

@@ -1,0 +1,20 @@
+#!/bin/sh
+# 커밋 직전에 API 키·비밀 값이 들어 있는지 검사합니다. 걸리면 커밋을 막습니다.
+# (이 폴더는 git config core.hooksPath .githooks 로 켭니다. 새로 내려받았다면 그 명령을 한 번 실행하세요.)
+
+# 1) 비밀 파일 이름이 올라가려는 경우
+bad=$(git diff --cached --name-only --diff-filter=ACMR | grep -E '(^|/)(\.env(\..*)?|secrets?\..*|credentials.*\.json|service-account.*\.json|id_rsa.*|config\.(local|private)\.js)$|\.(pem|key|p12|pfx)$' | grep -v '\.env\.example$')
+if [ -n "$bad" ]; then
+  echo "[막음] 비밀 값이 들어갈 수 있는 파일이 커밋에 들어 있습니다:"; echo "$bad"
+  echo "  → git restore --staged <파일> 로 빼고, .gitignore에 있는지 확인하세요."; exit 1
+fi
+
+# 2) 추가된 줄에 키 모양의 글자가 있는 경우 (.githooks 안의 검사 규칙 자체는 제외)
+pat='sk-ant-[A-Za-z0-9_-]{10,}|sk-[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|AKIA[0-9A-Z]{12,}|xox[abprs]-[A-Za-z0-9-]{10,}|-----BEGIN [A-Z ]*PRIVATE KEY-----|(api[_-]?key|secret|token|passwd|password)[A-Za-z_]*[\"'"'"' ]*[:=][ ]*[\"'"'"'][A-Za-z0-9_./+=-]{16,}[\"'"'"']'
+hit=$(git diff --cached -U0 --diff-filter=ACMR -- . ':!.githooks' | grep -E '^\+' | grep -vE '^\+\+\+' | grep -iE "$pat")
+if [ -n "$hit" ]; then
+  echo "[막음] 키나 비밀번호처럼 보이는 글자가 커밋에 들어 있습니다. (값은 화면에 다 보여 주지 않습니다)"
+  echo "$hit" | cut -c1-40 | sed 's/$/ …/'
+  echo "  → 키는 파일에 넣지 말고 중계 서버의 환경 변수에만 두세요. 가짜 값이라면 이 검사를 피하도록 값을 짧게 바꿔 주세요."; exit 1
+fi
+exit 0
