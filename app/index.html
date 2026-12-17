@@ -62,6 +62,10 @@ header p{font-size:13px;color:var(--stone)}
 .lead{font-size:14px;color:var(--stone);margin-bottom:14px}
 .timeline{position:relative;padding-left:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.card .ph{margin:-16px -16px 12px;border-radius:12px 12px 0 0;overflow:hidden;background:#e9e4dc}
+.card .ph img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.card .ph figcaption{font-size:10.5px;color:#8a8276;padding:3px 10px;background:#faf7f2}
+.card .ph figcaption a{color:inherit}
 .card .time{font-size:12.5px;font-weight:700;color:#b4570f}
 .card h4{font-size:18px;font-weight:900;margin:2px 0 4px;letter-spacing:-.01em}
 .card .meta{font-size:12.5px;color:var(--stone);margin-bottom:8px}
@@ -451,6 +455,22 @@ const L = a => a[IDX[state.lang]];
 const T = k => L(I18N[k]);
 
 // ---------- 예약·공식 사이트 링크 (접속 확인한 주소, 시장은 관광 포털) ----------
+// 장소 사진: Wikimedia Commons에서 라이선스를 확인한 것만 사용. [파일, 촬영자, 라이선스, 원본 페이지]
+const PHOTOS = {
+ "항공우주박물관":["aerospace","Hunini","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:Jeju_Aerospace_Museum_20140606-01.JPG"],
+ "서귀포매일올레시장":["olle","Seefooddiet","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Seogwipo_Maeil_Olle_Market_02.jpg"],
+ "동문시장":["dongmun","thddbwnd","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Jeju_dongmun_market_1.JPG"],
+ "제주민속자연사박물관":["folk","제주농in","CC BY 3.0","https://commons.wikimedia.org/wiki/File:%EC%A0%9C%EC%A3%BC%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%EB%AF%BC%EC%86%8D%EC%9E%90%EC%97%B0%EC%82%AC%EB%B0%95%EB%AC%BC%EA%B4%80_%EC%9E%85%EA%B5%AC.jpg"],
+ "오설록 티뮤지엄":["osulloc","Christian Bolz","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:O%27Sulloc_Tea_Museum.jpg"],
+ "아쿠아플라넷 제주":["aqua","Camodr25","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Hanwha_Aquaplanet_Jeju_Island_Entrance.JPG"],
+ "서귀포 감귤박물관":["citrus","Bonnielou2013","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Citrus_Museum_1.jpg"],
+ "여미지식물원":["yeomiji","WSTAY.com","CC BY 3.0","https://commons.wikimedia.org/wiki/File:Yeomiji.jpg"],
+ "넥슨컴퓨터박물관":["nexon","Jinho Jung","CC BY-SA 2.0","https://commons.wikimedia.org/wiki/File:2014_%EC%A0%9C%EC%A3%BC%EC%97%AC%ED%96%89_3%EC%9D%BC_012_(11998026866).jpg"]
+};
+function photoHtml(p){
+  const f=PHOTOS[p.name]; if(!f) return '';
+  return `<figure class="ph"><img src="images/places/${f[0]}.jpg" alt="${nameLoc(p)}" loading="lazy" onerror="this.parentNode.remove()"><figcaption>© ${f[1]} · <a href="${f[3]}" target="_blank" rel="noopener">${f[2]}</a> · Wikimedia Commons</figcaption></figure>`;
+}
 const SITES = {
   "국립제주박물관":["https://jeju.museum.go.kr/html/kr/","o"],
   "제주도립미술관":["https://www.jeju.go.kr/jmoa/","o"],
@@ -925,6 +945,7 @@ function render(){
     const sub = state.lang==='ko' ? '' : `<div class="ko">${p.name}</div>`;
     tl.insertAdjacentHTML('beforeend',`
       <article class="card">
+        ${photoHtml(p)}
         <div class="cardhead"><span class="time"><span class="n${i===0?' first':''}">${i+1}</span>${fmt(start)} – ${fmt(end)}</span><span class="rtag" data-r="${p.region}">${L(REGION[p.region])}</span></div>
         <h4>${nameLoc(p)}</h4>${sub}
         <div class="meta">${L(TYPE[p.type])} · ${L(INDOOR[p.indoor])} · ${fill(T('dur'),p.dur)}</div>
