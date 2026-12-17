@@ -15,12 +15,21 @@
     return promptCache;
   }
 
+  // 사용자가 적은 글에서 이메일·전화번호·긴 숫자를 지우고 보냄 (개인정보를 AI에게 넘기지 않기 위함)
+  function maskNote(t) {
+    return String(t || '')
+      .replace(/[\w.+-]+@[\w-]+(\.[\w-]+)+/g, '')
+      .replace(/\+?\d[\d\s().-]{6,}\d/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .trim();
+  }
+
   // AI에게 보낼 요청의 형식 (prompts/system-prompt.md의 '요청의 형식'과 같음)
   function buildRequest({ conditions, candidates, userNote, ruleIds, count }) {
     return {
       version: VERSION,
       conditions,
-      userNote: String(userNote || '').slice(0, cfg().maxNoteLength || 120),
+      userNote: maskNote(userNote).slice(0, cfg().maxNoteLength || 120),
       candidates,
       ruleCourse: ruleIds || [],
       count
@@ -36,6 +45,11 @@
       catch (e) { return { ok: false, reason: 'not_json' }; }
     }
     if (!data || typeof data !== 'object') return { ok: false, reason: 'not_object' };
+    // AI가 약속한 '답할 수 없음' 형식: 코스는 없고 이유만 있음
+    if (data.error !== undefined) {
+      const known = ['no_candidates', 'request_not_possible'];
+      return { ok: false, reason: known.includes(data.error) ? 'ai_' + data.error : 'ai_error' };
+    }
     if (!str(data.summary, 300)) return { ok: false, reason: 'bad_summary' };
     if (!Array.isArray(data.picks) || data.picks.length < 2 || data.picks.length > req.count) return { ok: false, reason: 'bad_count' };
     const allowed = new Set(req.candidates.map(c => c.id));
@@ -75,5 +89,5 @@
     } finally { clearTimeout(timer); }
   }
 
-  window.JejuAI = { isEnabled, loadSystemPrompt, buildRequest, validate, ask };
+  window.JejuAI = { isEnabled, loadSystemPrompt, buildRequest, maskNote, validate, ask };
 })();
