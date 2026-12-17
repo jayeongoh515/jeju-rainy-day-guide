@@ -205,6 +205,9 @@ footer{font-size:13px}
 .aibox input{width:100%;min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:15px;margin-bottom:10px;background:#fff;color:var(--ink)}
 .aibox .btn{min-height:44px}
 .aimsg{font-size:13px;color:var(--stone);margin:8px 0 0}
+.aimsg.busy{font-size:15px;font-weight:700;color:var(--sea-dark)}
+.aimsg.busy::after{content:'';display:inline-block;width:8px;height:8px;margin-left:8px;border-radius:50%;background:var(--canola);animation:aipulse 1s ease-in-out infinite}
+@keyframes aipulse{0%,100%{transform:scale(.6);opacity:.5}50%{transform:scale(1.2);opacity:1}}
 .card .airs{font-size:14.5px;margin:8px 0 0;padding:8px 10px;background:var(--sea-soft);border-radius:8px}
 .card .aib{display:inline-block;font-size:11.5px;font-weight:800;color:#fff;background:var(--sea);border-radius:4px;padding:1px 6px;margin-right:4px}
 .nowx{margin:0 0 4px;padding:0;min-height:44px}
@@ -490,7 +493,7 @@ Object.assign(I18N,{
  ai_again:["AI에게 다시 물어보기","Ask the AI again","AIにもう一度聞く","再问一次 AI","Preguntar de nuevo"],
  ai_on:["연결됨","Connected","接続中","已连接","Conectada"],
  ai_off:["연결 안 함","Not connected","未接続","未连接","Sin conexión"],
- ai_loading:["AI가 코스를 고르는 중입니다…","The AI is choosing your course…","AIがコースを選んでいます…","AI 正在挑选路线…","La IA está eligiendo tu ruta…"],
+ ai_loading:["추천을 고르는 중…","Choosing your picks…","おすすめを選んでいます…","正在挑选推荐…","Eligiendo recomendaciones…"],
  ai_done:["AI 추천을 반영했습니다.","AI picks applied.","AIの提案を反映しました。","已应用 AI 推荐。","Recomendación de la IA aplicada."],
  ai_fb_off:["AI 연결 전입니다. 규칙 추천 결과를 보여 드립니다.","AI isn't connected yet. Showing the rule-based course.","AI は未接続です。ルールによる提案を表示します。","AI 尚未连接，显示规则推荐结果。","La IA aún no está conectada. Se muestra la ruta por reglas."],
  ai_fb_none:["조건에 맞는 후보가 적어 AI가 고르지 못했습니다. 규칙 추천 결과를 보여 드립니다.","Too few places fit, so the AI couldn't choose. Showing the rule-based course.","条件に合う候補が少なく、AIは選べませんでした。ルールによる提案を表示します。","符合条件的地点太少，AI 无法挑选，显示规则推荐结果。","Hay pocos lugares que encajen, así que la IA no pudo elegir. Se muestra la ruta por reglas."],
@@ -749,9 +752,9 @@ async function askAi(){
     candidates:aiCandidates(), userNote:$('ai-note').value.trim(),
     ruleIds:build().course.map(p=>p.name), count:need
   });
-  $('ai-go').disabled=true; $('ai-msg').textContent=T('ai_loading');
+  $('ai-go').disabled=true; $('ai-msg').textContent=T('ai_loading'); $('ai-msg').classList.add('busy');
   const res = await JejuAI.ask(req);
-  $('ai-go').disabled=false;
+  $('ai-go').disabled=false; $('ai-msg').classList.remove('busy');
   if(res.ok){ aiPlan={summary:res.answer.summary,picks:res.answer.picks,byId:Object.fromEntries(res.answer.picks.map(k=>[k.id,k]))}; aiMsgKey='ai_done'; }
   else { aiPlan=null; aiMsgKey = res.reason==='disabled' ? 'ai_fb_off' : res.reason==='ai_no_candidates' ? 'ai_fb_none' : res.reason==='ai_request_not_possible' ? 'ai_fb_cant' : 'ai_fb_fail'; }
   render(); // 성공하면 AI 코스, 아니면 규칙 추천 코스를 그림

@@ -24,3 +24,6 @@ id_rsa*
 config.local.js
 config.private.js
 *.local.js
+
+# AI 테스트 서버가 실행 중에만 쓰는 요청·답 파일
+test-ai/

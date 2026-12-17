@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "ai-test-server",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["tools/ai-test-server.py"],
+      "port": 8787
+    }
+  ]
+}
