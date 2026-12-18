@@ -1364,7 +1364,7 @@ applyLang();
     busy=false; sendBtn.disabled=false; inp.focus();
   };
   labels();
-  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#langbar'))setTimeout(labels,0)});
+  if(typeof applyLang==='function'){const o=applyLang; window.applyLang=function(){const r=o.apply(this,arguments);labels();return r}}
 })();
 </script>
 </body>
