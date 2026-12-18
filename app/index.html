@@ -595,7 +595,6 @@ const TYPE = {"박물관":["박물관","Museum","博物館","博物馆"],"미술
 const INDOOR = {"실내":["실내","Indoor","屋内","室内"],"반실내":["반실내","Partly indoor","半屋内","半室内"]};
 
 const state = {lang:'ko',who:null,weather:['비'],time:null,move:null,walk:null};
-(function(){ const n=(navigator.language||'ko').toLowerCase(); state.lang = n.startsWith('ko')?'ko': n.startsWith('ja')?'ja': n.startsWith('zh')?'zh': n.startsWith('es')?'es':'en'; })();
 const L = a => a[IDX[state.lang]];
 const T = k => L(I18N[k]);
 
@@ -1581,6 +1580,5 @@ applyLang();
 })();
 </script>
 <script src="i18n-pt.js"></script>
-<script>if((navigator.language||"").toLowerCase().startsWith("pt")&&IDX.pt){state.lang="pt";applyLang();}</script>
 </body>
 </html>
