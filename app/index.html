@@ -261,6 +261,13 @@ footer{font-size:13px}
 .b.wait i:nth-of-type(2){animation-delay:.2s}.b.wait i:nth-of-type(3){animation-delay:.4s}
 @keyframes cdot{0%,80%,100%{opacity:.25}40%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.b.wait i{animation:none}.chat{transition:none}}
+.chat-q{flex:none;padding:8px 12px 4px;border-top:1px solid var(--line);background:#fff;max-height:34%;overflow-y:auto}
+.chat-q .qh{font-size:12.5px;color:#5b6670;margin:0 0 6px}
+.chat-q .row{display:flex;flex-wrap:wrap;gap:6px}
+.chat-q button{font:inherit;font-size:14px;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--sea,#1f7a8c);background:#fff;color:var(--sea-dark,#14525e);cursor:pointer;text-align:left}
+.chat-q button.q{border-radius:12px;padding:6px 12px;line-height:1.35}
+.chat-q button.back{border-color:var(--line);color:#5b6670}
+.chat-q button:disabled{opacity:.5;cursor:default}
 .chat-f{display:flex;gap:8px;padding:10px 12px 14px;border-top:1px solid var(--line);flex:none;background:#fff}
 .chat-f input{flex:1;min-width:0;min-height:46px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;font:inherit;font-size:16px}
 .chat-f input:focus{outline:2px solid var(--sea,#1f7a8c)}
@@ -393,6 +400,7 @@ footer{font-size:13px}
 <section class="chat" id="chat" role="dialog" aria-label="Helper">
   <div class="chat-h"><b id="chat-t"></b><button type="button" class="chat-x" id="chat-x"></button></div>
   <div class="chat-m" id="chat-m" role="log" aria-live="polite"></div>
+  <div class="chat-q" id="chat-q"></div>
   <form class="chat-f" id="chat-f" autocomplete="off">
     <input type="text" id="chat-i" maxlength="200">
     <button type="submit" id="chat-s"></button>
@@ -1326,9 +1334,42 @@ applyLang();
     off:["도우미가 아직 연결되지 않았어요.","The helper isn't connected yet.","ヘルパーはまだ接続されていません。","小助手尚未连接。","El ayudante aún no está conectado."]
   };
   const tx=k=>TX[k][Math.max(0,['ko','en','ja','zh','es'].indexOf(state.lang))]||TX[k][0];
+  // 질문 카테고리: 고르면 예시 질문이 나오고, 질문을 누르면 자동으로 보냅니다. [장소 이름(데이터의 키), 질문 5개 언어 ({n}=장소 이름)]
+  const CATS=[
+    {l:["소요 시간","Time needed","所要時間","所需时间","Duración"],q:[
+      ["아쿠아플라넷 제주",["{n} 관람에 얼마나 걸려요?","How long does {n} take?","{n}の所要時間はどれくらいですか？","{n}需要多长时间？","¿Cuánto tiempo lleva {n}?"]],
+      ["본태박물관",["{n}은 몇 시간쯤 둘러봐요?","How many hours should I plan for {n}?","{n}は何時間ほど見ればいいですか？","{n}大概逛几个小时？","¿Cuántas horas necesito para {n}?"]]]},
+    {l:["위치·주소","Location","場所・住所","位置·地址","Ubicación"],q:[
+      ["제주도립미술관",["{n}은 어느 지역에 있어요?","Which area is {n} in?","{n}はどの地域にありますか？","{n}在哪个区域？","¿En qué zona está {n}?"]],
+      ["빛의 벙커",["{n} 주소가 어떻게 돼요?","What is the address of {n}?","{n}の住所を教えてください。","{n}的地址是什么？","¿Cuál es la dirección de {n}?"]]]},
+    {l:["분위기","Atmosphere","雰囲気","氛围","Ambiente"],q:[
+      ["국립제주박물관",["{n}은 조용한 곳인가요?","Is {n} a quiet place?","{n}は静かな場所ですか？","{n}安静吗？","¿Es {n} un lugar tranquilo?"]],
+      ["아르떼뮤지엄 제주",["{n}은 어떤 곳이에요?","What is {n} like?","{n}はどんな場所ですか？","{n}是什么样的地方？","¿Cómo es {n}?"]]]},
+    {l:["함께 가는 사람","Who it suits","同行者","同行人","Para quién"],q:[
+      ["테디베어뮤지엄",["{n}은 아이와 가기 좋아요?","Is {n} good for kids?","{n}は子ども連れに向いていますか？","{n}适合带孩子去吗？","¿Es {n} bueno para ir con niños?"]],
+      ["이중섭미술관",["{n}은 혼자 가도 괜찮아요?","Is {n} fine to visit alone?","{n}は一人でも大丈夫ですか？","{n}一个人去可以吗？","¿Está bien visitar {n} solo?"]]]},
+    {l:["실내·비 오는 날","Indoor / rain","屋内・雨の日","室内·雨天","Interior / lluvia"],q:[
+      ["동문시장",["{n}은 실내인가요?","Is {n} indoors?","{n}は屋内ですか？","{n}是室内吗？","¿{n} es interior?"]],
+      ["항공우주박물관",["{n}은 비 오는 날 가도 돼요?","Is {n} okay to visit on a rainy day?","{n}は雨の日に行っても大丈夫ですか？","{n}下雨天可以去吗？","¿Se puede ir a {n} un día de lluvia?"]]]},
+    {l:["이름·공식 사이트","Names & site","名称・公式サイト","名称·官网","Nombre y sitio"],q:[
+      ["오설록 티뮤지엄",["{n} 공식 사이트가 있어요?","Does {n} have an official website?","{n}の公式サイトはありますか？","{n}有官方网站吗？","¿{n} tiene sitio web oficial?"]],
+      ["제주도립미술관",["{n}의 영어 이름이 뭐예요?","What is the English name of {n}?","{n}の英語名は何ですか？","{n}的英文名称是什么？","¿Cuál es el nombre en inglés de {n}?"]]]}
+  ];
+  const QH={pick:["궁금한 항목을 골라 보세요","Pick a topic","知りたい項目を選んでください","请选择想了解的内容","Elige un tema"],ask:["눌러서 바로 물어보기","Tap to ask","押すとすぐ質問します","点击即可提问","Toca para preguntar"],back:["← 항목 다시 고르기","← Back to topics","← 項目に戻る","← 返回","← Volver a los temas"]};
+  const qbox=$c('chat-q'); let curCat=null;
+  const li=()=>Math.max(0,['ko','en','ja','zh','es'].indexOf(state.lang));
+  const pname=k=>{const p=PLACES.find(x=>x.name===k);return p?(p.names[li()]||p.names[0]):k};
+  const ql=c=>c.q.map(([k,t])=>t[li()].replace('{n}',pname(k)));
+  function renderQ(){
+    qbox.textContent=''; const row=document.createElement('div'); row.className='row'; const h=document.createElement('p'); h.className='qh';
+    const mk=(txt,cls,fn)=>{const b=document.createElement('button');b.type='button';b.className=cls||'';b.textContent=txt;b.disabled=busy;b.onclick=fn;row.appendChild(b)};
+    if(curCat===null){h.textContent=QH.pick[li()];CATS.forEach((c,i)=>mk(c.l[li()],'cat',()=>{curCat=i;renderQ()}))}
+    else{h.textContent=CATS[curCat].l[li()]+' · '+QH.ask[li()];ql(CATS[curCat]).forEach(q=>mk(q,'q',()=>send(q)));mk(QH.back[li()],'back',()=>{curCat=null;renderQ()})}
+    qbox.appendChild(h);qbox.appendChild(row);
+  }
   let history=[], busy=false, greeted=false, sysCache=null;
   function labels(){fab.textContent=tx('fab');$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
-    if(msgs.firstChild&&msgs.firstChild.dataset.hi==='1') msgs.firstChild.textContent=tx('hi')}
+    if(msgs.firstChild&&msgs.firstChild.dataset.hi==='1') msgs.firstChild.textContent=tx('hi'); renderQ()}
   const add=(text,cls)=>{const d=document.createElement('div');d.className='b '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');
     if(!greeted){greeted=true;const d=add(tx('hi'),'bot');d.dataset.hi='1'}
@@ -1354,15 +1395,16 @@ applyLang();
       return parse(await r.json())||tx('fail');
     }catch(e){return tx('fail')}
   }
-  form.onsubmit=async e=>{
-    e.preventDefault(); let q=inp.value.trim(); if(!q||busy) return;
+  async function send(raw){
+    let q=String(raw).trim(); if(!q||busy) return;
     q=q.replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,'').replace(/\d{2,4}[-\s]?\d{3,4}[-\s]?\d{4}/g,'').trim()||'-';
-    add(q,'me'); inp.value=''; busy=true; sendBtn.disabled=true;
+    add(q,'me'); busy=true; sendBtn.disabled=true; renderQ();
     const w=add('','bot wait'); w.innerHTML=tx('wait')+'…<i></i><i></i><i></i>';
     const a=await ask(q); w.className='b bot'; w.textContent=a; msgs.scrollTop=msgs.scrollHeight;
     if(a!==tx('fail')&&a!==tx('off')) history.push({q,a});
-    busy=false; sendBtn.disabled=false; inp.focus();
-  };
+    busy=false; sendBtn.disabled=false; renderQ(); inp.focus();
+  }
+  form.onsubmit=e=>{e.preventDefault(); const v=inp.value; inp.value=''; send(v)};
   labels();
   if(typeof applyLang==='function'){const o=applyLang; window.applyLang=function(){const r=o.apply(this,arguments);labels();return r}}
 })();
