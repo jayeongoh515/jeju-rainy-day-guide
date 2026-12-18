@@ -788,7 +788,7 @@ function renderLangbar(){
   LANGS.forEach(([code,label])=>{ const o=document.createElement('option'); o.value=code; o.textContent=label; o.lang=code; if(state.lang===code) o.selected=true; sel.appendChild(o); });
   sel.onchange=()=>{ state.lang=sel.value; track('language_change',{lang:state.lang}); applyLang(); };
   const ic=document.createElementNS('http://www.w3.org/2000/svg','svg'); ic.setAttribute('viewBox','0 0 24 24'); ic.setAttribute('class','langic'); ic.setAttribute('aria-hidden','true');
-  ic.innerHTML='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>';
+  ic.innerHTML='<path d="M4 5h7"/><path d="M9 3v2c0 4.4-2.2 8-5 8"/><path d="M5 9c0 2.1 3 3.9 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/>';
   bar.appendChild(ic); bar.appendChild(sel);
 }
 function applyLang(){
