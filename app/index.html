@@ -248,6 +248,29 @@ footer{font-size:13px}
 .empty .btn{margin-top:14px}
 .sm{font-size:14px}
 
+/* 비 오는 분위기 */
+.app{position:relative;background:linear-gradient(180deg,#d5e3e9 0,#e6eef0 230px,var(--bg) 460px)}
+.app::before{content:"";position:absolute;left:0;right:0;top:0;height:300px;pointer-events:none;z-index:0;opacity:.55;
+ background:repeating-linear-gradient(100deg,transparent 0 22px,rgba(60,110,130,.5) 22px 23px,transparent 23px 47px),repeating-linear-gradient(100deg,transparent 0 37px,rgba(60,110,130,.35) 37px 38px,transparent 38px 71px);
+ background-size:100% 100%,100% 100%;animation:rainfall 1.1s linear infinite;
+ -webkit-mask-image:linear-gradient(#000 25%,transparent);mask-image:linear-gradient(#000 25%,transparent)}
+@keyframes rainfall{from{background-position:0 0,0 0}to{background-position:-18px 140px,-30px 220px}}
+:root[data-wx="sun"] .app::before,:root[data-wx="fog"] .app::before{display:none}
+@media (prefers-reduced-motion:reduce){.app::before{animation:none}}
+.app>*{position:relative;z-index:1}
+header{padding-top:34px}
+header h1{font-size:23px}
+.hero{box-shadow:0 10px 24px -12px rgba(20,82,94,.55)}
+.group{background:#fff;border-radius:18px;padding:16px 16px 18px;margin-bottom:14px;box-shadow:0 1px 2px rgba(20,60,70,.06),0 8px 20px -14px rgba(20,60,70,.25)}
+.group h3{font-size:15.5px;margin-bottom:10px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 8px}
+.group .chip{background:#f3f7f7;border-color:transparent}
+.group .chip[aria-pressed="true"]{background:var(--sea);color:#fff}
+.group .chips{gap:10px}
+#q-wx-h{flex-basis:100%;margin-top:-4px}
+.nowx{min-height:34px!important}
+header .mark{width:38px;height:38px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 24a6 6 0 0 1-.6-12A8.5 8.5 0 0 1 28 10.5 6.5 6.5 0 0 1 28.5 24z' fill='%23fff' stroke='%230e5560' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cg stroke='%231b8a8f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M14 29l-2 5M21 29l-2 5M28 29l-2 5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none}
+:root[data-wx="sun"] header .mark{width:16px;height:16px;border-radius:50%;background:var(--canola);box-shadow:0 0 0 5px var(--sea-soft)}
+#herosub{display:none}
 /* 챗봇 */
 .app{padding-bottom:84px}
 .fab{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
@@ -438,7 +461,7 @@ const I18N = {
  hero:["조건을 선택하면 반나절 코스를 구성합니다.", "Select your conditions to get a half-day course.", "条件を選択すると半日コースを作成します。", "选择条件即可生成半天路线。"],
  q_who:["누구랑 가요?","Who's coming?","誰と行きますか？","和谁一起去？"],
  q_wx:["오늘 날씨는요?","Today's weather?","今日の天気は？","今天天气如何？"],
- q_wx_h:["(여러 개 선택 가능 · 여러 개를 고르면 가장 까다로운 조건에 맞춥니다)","(Choose several — I'll plan for the toughest one)","(複数選択可・最も厳しい条件に合わせます)","(可多选，按最苛刻的条件安排)"],
+ q_wx_h:["여러 개 선택 가능","Choose several","複数選択可","可多选"],
  q_time:["얼마나 돌아다닐까요?","How long will you be out?","どのくらい回りますか？","打算玩多久？"],
  q_move:["이동수단은요?","How will you get around?","移動手段は？","出行方式？"],
  walk_t:["걷기 적게","Less walking","歩く距離を少なく","少走路"],
@@ -677,7 +700,7 @@ const ES_I18N={
  bub_sun:"Con buen tiempo también se incluyen pausas bajo techo.",
  hero:"Selecciona tus condiciones y recibe un plan de medio día.",
  q_who:"¿Con quién vas?",q_wx:"¿Cómo está el clima hoy?",
- q_wx_h:"(Puedes elegir varios: planifico según el más difícil)",
+ q_wx_h:"Puedes elegir varios",
  q_time:"¿Cuánto tiempo tienes?",q_move:"¿Cómo te mueves?",
  walk_t:"Caminar poco",walk_d:"Activado: agrupo las paradas cercanas.",
  go:"Crear mi plan",slow:"Un momento más…",err_t:"No se pudo crear el plan.",retry:"Reintentar",change:"Cambiar condiciones",
