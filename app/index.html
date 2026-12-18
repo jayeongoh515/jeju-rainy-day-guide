@@ -133,7 +133,9 @@ header p{color:var(--stone)}
 .chip{border:1.5px solid var(--line);border-radius:10px;font-weight:500}
 .chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
 .langbar .chip{border-radius:999px}
-.langsel{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:8px 38px 8px 14px;font:inherit;font-size:14.5px;color:var(--basalt);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.langbar{position:relative}
+.langic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--basalt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.langsel{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:8px 38px 8px 44px;font:inherit;font-size:14.5px;color:var(--basalt);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;cursor:pointer}
 .langsel:focus-visible{outline:2px solid var(--basalt);outline-offset:2px}
 .btn{border-radius:10px}
 .btn.primary{background:var(--canola);color:var(--basalt)}
@@ -785,7 +787,9 @@ function renderLangbar(){
   const sel=document.createElement('select'); sel.className='langsel'; sel.setAttribute('aria-label','Language');
   LANGS.forEach(([code,label])=>{ const o=document.createElement('option'); o.value=code; o.textContent=label; o.lang=code; if(state.lang===code) o.selected=true; sel.appendChild(o); });
   sel.onchange=()=>{ state.lang=sel.value; track('language_change',{lang:state.lang}); applyLang(); };
-  bar.appendChild(sel);
+  const ic=document.createElementNS('http://www.w3.org/2000/svg','svg'); ic.setAttribute('viewBox','0 0 24 24'); ic.setAttribute('class','langic'); ic.setAttribute('aria-hidden','true');
+  ic.innerHTML='<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.7 3.9 5.7 3.9 9s-1.3 6.3-3.9 9c-2.6-2.7-3.9-5.7-3.9-9S9.4 5.7 12 3z"/>';
+  bar.appendChild(ic); bar.appendChild(sel);
 }
 function applyLang(){
   document.documentElement.lang = state.lang;
