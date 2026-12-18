@@ -1,0 +1,610 @@
+{
+ "title": "비가 오는 제주엔 장소 정보",
+ "note": "샘플 정보입니다. 영업시간·휴무일·입장료·예약은 이 파일에 없습니다.",
+ "places": [
+  {
+   "name": "국립제주박물관",
+   "names": {
+    "ko": "국립제주박물관",
+    "en": "National Museum of Jeju",
+    "ja": "国立済州博物館",
+    "zh": "国立济州博物馆",
+    "es": "Museo Nacional de Jeju"
+   },
+   "address": "제주특별자치도 제주시 일주동로 8",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": true,
+   "intro_ko": "선사시대부터 근현대까지 제주의 역사와 문화를 한곳에서 볼 수 있는 박물관입니다.",
+   "tip_ko": "제주 역사 입문용으로 좋습니다. 첫 곳으로 넣기 편합니다.",
+   "official_site": "https://jeju.museum.go.kr/html/kr/"
+  },
+  {
+   "name": "제주도립미술관",
+   "names": {
+    "ko": "제주도립미술관",
+    "en": "Jeju Museum of Art",
+    "ja": "済州道立美術館",
+    "zh": "济州道立美术馆",
+    "es": "Museo de Arte de Jeju"
+   },
+   "address": "제주특별자치도 제주시 1100로 2894-78",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": true,
+   "intro_ko": "제주 지역 작가의 작품과 기획전을 만날 수 있는 공립 미술관입니다.",
+   "tip_ko": "전시가 바뀌니 가기 전에 현재 전시를 확인해 보세요.",
+   "official_site": "https://www.jeju.go.kr/jmoa/"
+  },
+  {
+   "name": "제주4·3평화기념관",
+   "names": {
+    "ko": "제주4·3평화기념관",
+    "en": "Jeju 4·3 Peace Memorial Hall",
+    "ja": "済州4・3平和記念館",
+    "zh": "济州4·3和平纪念馆",
+    "es": "Sala Conmemorativa de la Paz del Incidente 4·3 de Jeju"
+   },
+   "address": "제주특별자치도 제주시 명림로 430",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "혼자",
+    "가족",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": true,
+   "intro_ko": "제주4·3의 역사를 전시와 영상으로 차분히 돌아보는 곳입니다.",
+   "tip_ko": "차분히 둘러볼 시간이 필요한 곳이라 일정에 여유를 두세요.",
+   "official_site": "https://jeju43peace.or.kr/"
+  },
+  {
+   "name": "넥슨컴퓨터박물관",
+   "names": {
+    "ko": "넥슨컴퓨터박물관",
+    "en": "Nexon Computer Museum",
+    "ja": "ネクソンコンピュータ博物館",
+    "zh": "NEXON电脑博物馆",
+    "es": "Museo de Ordenadores Nexon"
+   },
+   "address": "제주특별자치도 제주시 첨단로 242",
+   "type": "체험",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": false,
+   "intro_ko": "컴퓨터와 게임의 역사를 보고 직접 해볼 수 있는 체험형 박물관입니다.",
+   "tip_ko": "직접 해보는 전시가 많아 아이와 친구끼리 가기 좋습니다.",
+   "official_site": "https://www.nexonmuseum.org/"
+  },
+  {
+   "name": "동문시장",
+   "names": {
+    "ko": "동문시장",
+    "en": "Dongmun Market",
+    "ja": "東門市場",
+    "zh": "东门市场",
+    "es": "Mercado Dongmun"
+   },
+   "address": "제주특별자치도 제주시 관덕로14길 20",
+   "type": "시장",
+   "indoor": "반실내",
+   "suited_for": [
+    "가족",
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": false,
+   "intro_ko": "제주 먹거리와 특산물을 한자리에서 구경할 수 있는 제주시의 대표 전통시장입니다.",
+   "tip_ko": "출출할 때 간식 투어를 넣기 좋은 곳입니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EB%8F%99%EB%AC%B8%EC%8B%9C%EC%9E%A5"
+  },
+  {
+   "name": "본태박물관",
+   "names": {
+    "ko": "본태박물관",
+    "en": "Bonte Museum",
+    "ja": "ボンテ博物館",
+    "zh": "本态博物馆",
+    "es": "Museo Bonte"
+   },
+   "address": "제주특별자치도 서귀포시 안덕면 일주서로 2100",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 2,
+   "region": "서쪽",
+   "quiet": true,
+   "intro_ko": "한국 공예품과 현대미술을 함께 전시하고 안도 다다오가 설계한 건축으로도 알려진 곳입니다.",
+   "tip_ko": "건물 자체가 볼거리라 사진 찍는 시간을 넉넉히 잡으세요.",
+   "official_site": "https://bontemuseum.com/"
+  },
+  {
+   "name": "제주현대미술관",
+   "names": {
+    "ko": "제주현대미술관",
+    "en": "Jeju Museum of Contemporary Art",
+    "ja": "済州現代美術館",
+    "zh": "济州现代美术馆",
+    "es": "Museo de Arte Contemporáneo de Jeju"
+   },
+   "address": "제주특별자치도 제주시 한경면 저지14길 35",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "서쪽",
+   "quiet": true,
+   "intro_ko": "현대미술 작품을 전시하는 미술관으로, 저지예술인마을에 자리해 있습니다.",
+   "tip_ko": "전시 관람 뒤 주변 산책은 날씨를 보고 정하세요.",
+   "official_site": "https://www.jeju.go.kr/jejumuseum/index.htm"
+  },
+  {
+   "name": "항공우주박물관",
+   "names": {
+    "ko": "항공우주박물관",
+    "en": "Jeju Aerospace Museum",
+    "ja": "済州航空宇宙博物館",
+    "zh": "济州航空宇宙博物馆",
+    "es": "Museo Aeroespacial de Jeju"
+   },
+   "address": "제주특별자치도 서귀포시 안덕면 신화역사로 218",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "친구"
+   ],
+   "duration_hours": 2,
+   "region": "서쪽",
+   "quiet": false,
+   "intro_ko": "항공기와 우주 관련 전시, 체험을 한곳에서 볼 수 있는 박물관입니다.",
+   "tip_ko": "체험형 전시가 있어 아이 동반 일정에 잘 맞습니다.",
+   "official_site": "https://www.jdc-jam.com/main.do"
+  },
+  {
+   "name": "오설록 티뮤지엄",
+   "names": {
+    "ko": "오설록 티뮤지엄",
+    "en": "O'sulloc Tea Museum",
+    "ja": "オソルロック ティーミュージアム",
+    "zh": "O'sulloc 茶博物馆",
+    "es": "Museo del Té O'sulloc"
+   },
+   "address": "제주특별자치도 서귀포시 안덕면 신화역사로 15",
+   "type": "체험",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "가족",
+    "친구"
+   ],
+   "duration_hours": 1,
+   "region": "서쪽",
+   "quiet": false,
+   "intro_ko": "제주 녹차와 차 문화를 소개하는 공간입니다. 차와 디저트를 즐기며 쉬어가기 좋습니다.",
+   "tip_ko": "차 한 잔 하며 쉬어가는 코스의 중간 지점으로 좋습니다.",
+   "official_site": "https://www.osulloc.com/kr/ko/museum"
+  },
+  {
+   "name": "아쿠아플라넷 제주",
+   "names": {
+    "ko": "아쿠아플라넷 제주",
+    "en": "Aqua Planet Jeju",
+    "ja": "アクアプラネット済州",
+    "zh": "Aqua Planet 济州",
+    "es": "Aqua Planet Jeju"
+   },
+   "address": "제주특별자치도 서귀포시 성산읍 섭지코지로 95",
+   "type": "수족관",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "커플"
+   ],
+   "duration_hours": 2.5,
+   "region": "동쪽",
+   "quiet": false,
+   "intro_ko": "다양한 해양생물을 가까이서 볼 수 있는 대형 수족관입니다.",
+   "tip_ko": "비 오는 날 가장 먼저 떠오르는 실내 코스라 일찍 가는 게 좋습니다.",
+   "official_site": "https://www.aquaplanet.co.kr/ko/jeju"
+  },
+  {
+   "name": "이중섭미술관",
+   "names": {
+    "ko": "이중섭미술관",
+    "en": "Lee Jung-seob Museum",
+    "ja": "イ・ジュンソプ美術館",
+    "zh": "李仲燮美术馆",
+    "es": "Museo Lee Jung-seob"
+   },
+   "address": "제주특별자치도 서귀포시 이중섭로 27-3",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "혼자"
+   ],
+   "duration_hours": 1,
+   "region": "서귀포",
+   "quiet": true,
+   "intro_ko": "화가 이중섭이 서귀포에 머문 시간을 기리는 아담한 미술관입니다.",
+   "tip_ko": "규모가 아담해서 짧게 들르기 좋습니다.",
+   "official_site": "https://culture.seogwipo.go.kr/jslee/index.htm"
+  },
+  {
+   "name": "테디베어뮤지엄",
+   "names": {
+    "ko": "테디베어뮤지엄",
+    "en": "Teddy Bear Museum",
+    "ja": "テディベアミュージアム",
+    "zh": "泰迪熊博物馆",
+    "es": "Museo del Osito de Peluche"
+   },
+   "address": "제주특별자치도 서귀포시 중문관광로110번길 31",
+   "type": "체험",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "커플"
+   ],
+   "duration_hours": 1.5,
+   "region": "서귀포",
+   "quiet": false,
+   "intro_ko": "다양한 테디베어 작품과 전시 공간을 둘러보는 체험형 전시관입니다.",
+   "tip_ko": "사진 찍기 좋은 공간이 많습니다.",
+   "official_site": "http://www.teddybearmuseum.com/site/"
+  },
+  {
+   "name": "서귀포매일올레시장",
+   "names": {
+    "ko": "서귀포매일올레시장",
+    "en": "Seogwipo Maeil Olle Market",
+    "ja": "西帰浦毎日オルレ市場",
+    "zh": "西归浦每日偶来市场",
+    "es": "Mercado Maeil Olle de Seogwipo"
+   },
+   "address": "제주특별자치도 서귀포시 중앙로62번길 18",
+   "type": "시장",
+   "indoor": "반실내",
+   "suited_for": [
+    "가족",
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "서귀포",
+   "quiet": false,
+   "intro_ko": "먹거리와 특산물을 구경하기 좋은 서귀포의 대표 전통시장입니다.",
+   "tip_ko": "식사나 간식 시간으로 끼워 넣기 좋습니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5"
+  },
+  {
+   "name": "제주해녀박물관",
+   "names": {
+    "ko": "제주해녀박물관",
+    "en": "Jeju Haenyeo Museum",
+    "ja": "済州海女博物館",
+    "zh": "济州海女博物馆",
+    "es": "Museo de las Haenyeo de Jeju"
+   },
+   "address": "제주특별자치도 제주시 구좌읍 해녀박물관길 26",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "동쪽",
+   "quiet": true,
+   "intro_ko": "제주 해녀의 삶과 물질 문화를 전시와 영상으로 만나는 박물관입니다.",
+   "tip_ko": "전시 해설을 읽으며 천천히 둘러보기 좋습니다.",
+   "official_site": "https://www.jeju.go.kr/haenyeo/index.htm"
+  },
+  {
+   "name": "제주 세계자연유산센터",
+   "names": {
+    "ko": "제주 세계자연유산센터",
+    "en": "Jeju World Natural Heritage Center",
+    "ja": "済州世界自然遺産センター",
+    "zh": "济州世界自然遗产中心",
+    "es": "Centro del Patrimonio Natural Mundial de Jeju"
+   },
+   "address": "제주특별자치도 제주시 조천읍 선교로 569-36",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1.5,
+   "region": "동쪽",
+   "quiet": true,
+   "intro_ko": "제주의 화산섬과 용암동굴 같은 자연유산을 전시와 영상으로 소개하는 곳입니다.",
+   "tip_ko": "제주 자연을 한 번에 훑어보는 첫 코스로 알맞습니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%A0%9C%EC%A3%BC%20%EC%84%B8%EA%B3%84%EC%9E%90%EC%97%B0%EC%9C%A0%EC%82%B0%EC%84%BC%ED%84%B0"
+  },
+  {
+   "name": "빛의 벙커",
+   "names": {
+    "ko": "빛의 벙커",
+    "en": "Bunker des Lumières",
+    "ja": "光のバンカー",
+    "zh": "光之掩体",
+    "es": "Bunker des Lumières"
+   },
+   "address": "제주특별자치도 서귀포시 성산읍 서성일로1168번길 89-17",
+   "type": "체험",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "duration_hours": 1,
+   "region": "동쪽",
+   "quiet": false,
+   "intro_ko": "옛 군사 벙커 안에서 벽과 바닥 가득 펼쳐지는 몰입형 미디어아트를 볼 수 있는 곳입니다.",
+   "tip_ko": "전시 주제는 시기마다 바뀌니 출발 전에 확인해 보세요.",
+   "official_site": "https://www.deslumieres.co.kr/bunker"
+  },
+  {
+   "name": "제주민속자연사박물관",
+   "names": {
+    "ko": "제주민속자연사박물관",
+    "en": "Jeju Folklore & Natural History Museum",
+    "ja": "済州民俗自然史博物館",
+    "zh": "济州民俗自然史博物馆",
+    "es": "Museo de Folclore e Historia Natural de Jeju"
+   },
+   "address": "제주특별자치도 제주시 삼성로 40",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "가족",
+    "혼자",
+    "친구",
+    "커플"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": true,
+   "intro_ko": "제주의 생활 민속과 자연사를 함께 볼 수 있는 박물관입니다.",
+   "tip_ko": "시내에 있어 다른 시내 장소와 묶기 편합니다.",
+   "official_site": "https://www.jeju.go.kr/museum"
+  },
+  {
+   "name": "아라리오뮤지엄 탑동시네마",
+   "names": {
+    "ko": "아라리오뮤지엄 탑동시네마",
+    "en": "Arario Museum Tapdong Cinema",
+    "ja": "アラリオミュージアム塔洞シネマ",
+    "zh": "阿拉里奥博物馆塔洞电影院",
+    "es": "Museo Arario Tapdong Cinema"
+   },
+   "address": "제주특별자치도 제주시 탑동로 14",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "duration_hours": 1.5,
+   "region": "제주시",
+   "quiet": true,
+   "intro_ko": "옛 극장 건물을 고쳐 현대미술 작품을 전시하는 미술관입니다.",
+   "tip_ko": "건물 자체가 볼거리라 사진 찍기에도 좋습니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EB%AE%A4%EC%A7%80%EC%97%84%20%ED%83%91%EB%8F%99%EC%8B%9C%EB%84%A4%EB%A7%88"
+  },
+  {
+   "name": "아르떼뮤지엄 제주",
+   "names": {
+    "ko": "아르떼뮤지엄 제주",
+    "en": "Arte Museum Jeju",
+    "ja": "アルテミュージアム済州",
+    "zh": "济州Arte Museum",
+    "es": "Arte Museum Jeju"
+   },
+   "address": "제주특별자치도 제주시 애월읍 어림비로 478",
+   "type": "체험",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "친구",
+    "가족",
+    "혼자"
+   ],
+   "duration_hours": 1,
+   "region": "서쪽",
+   "quiet": false,
+   "intro_ko": "큰 전시실 전체에 영상과 음악이 펼쳐지는 몰입형 미디어아트 전시관입니다.",
+   "tip_ko": "비 오는 날 실내에서 시간을 보내기 편한 곳입니다.",
+   "official_site": "https://kr.artemuseum.com"
+  },
+  {
+   "name": "제주도립 김창열미술관",
+   "names": {
+    "ko": "제주도립 김창열미술관",
+    "en": "Kim Tschang-Yeul Art Museum",
+    "ja": "済州道立 キム・チャンヨル美術館",
+    "zh": "济州道立金昌烈美术馆",
+    "es": "Museo de Arte Kim Tschang-Yeul"
+   },
+   "address": "제주특별자치도 제주시 한림읍 용금로 883-5",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1,
+   "region": "서쪽",
+   "quiet": true,
+   "intro_ko": "물방울 그림으로 알려진 김창열 작가의 작품을 모은 도립 미술관입니다.",
+   "tip_ko": "작품 수가 많지 않아 한 시간 안팎으로 보기 알맞습니다.",
+   "official_site": "https://kimtschang-yeul.jeju.go.kr"
+  },
+  {
+   "name": "제주 추사관",
+   "names": {
+    "ko": "제주 추사관",
+    "en": "Jeju Chusa Hall",
+    "ja": "済州秋史館",
+    "zh": "济州秋史馆",
+    "es": "Sala Chusa de Jeju"
+   },
+   "address": "제주특별자치도 서귀포시 대정읍 추사로 44",
+   "type": "박물관",
+   "indoor": "실내",
+   "suited_for": [
+    "혼자",
+    "가족",
+    "친구",
+    "커플"
+   ],
+   "duration_hours": 1,
+   "region": "서쪽",
+   "quiet": true,
+   "intro_ko": "조선 후기 학자 김정희가 제주에서 보낸 유배 생활과 그의 글씨를 소개하는 전시관입니다.",
+   "tip_ko": "건물 모양도 눈여겨보면 더 재미있습니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%A0%9C%EC%A3%BC%20%EC%B6%94%EC%82%AC%EA%B4%80"
+  },
+  {
+   "name": "왈종미술관",
+   "names": {
+    "ko": "왈종미술관",
+    "en": "Woljeong Museum of Art",
+    "ja": "ワルジョン美術館",
+    "zh": "瓦尔钟美术馆",
+    "es": "Museo de Arte Woljeong"
+   },
+   "address": "제주특별자치도 서귀포시 칠십리로214번길 30",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "커플",
+    "혼자",
+    "친구"
+   ],
+   "duration_hours": 1,
+   "region": "서귀포",
+   "quiet": true,
+   "intro_ko": "제주 생활을 밝은 색으로 그린 이왈종 작가의 작품을 볼 수 있는 미술관입니다.",
+   "tip_ko": "밝은 색감 덕에 흐린 날에도 기분 전환이 됩니다.",
+   "official_site": "http://walartmuseum.or.kr/"
+  },
+  {
+   "name": "서귀포 감귤박물관",
+   "names": {
+    "ko": "서귀포 감귤박물관",
+    "en": "Citrus Museum",
+    "ja": "西帰浦みかん博物館",
+    "zh": "西归浦柑橘博物馆",
+    "es": "Museo de los Cítricos de Seogwipo"
+   },
+   "address": "제주특별자치도 서귀포시 효돈순환로 441",
+   "type": "박물관",
+   "indoor": "반실내",
+   "suited_for": [
+    "가족",
+    "친구",
+    "커플"
+   ],
+   "duration_hours": 1.5,
+   "region": "서귀포",
+   "quiet": false,
+   "intro_ko": "제주 감귤의 역사와 품종을 전시와 체험으로 알아보는 박물관입니다.",
+   "tip_ko": "아이와 함께 가면 체험 위주로 보기 좋습니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80"
+  },
+  {
+   "name": "기당미술관",
+   "names": {
+    "ko": "기당미술관",
+    "en": "Kidang Art Museum",
+    "ja": "キダン美術館",
+    "zh": "基堂美术馆",
+    "es": "Museo de Arte Kidang"
+   },
+   "address": "제주특별자치도 서귀포시 남성중로153번길 15",
+   "type": "미술관",
+   "indoor": "실내",
+   "suited_for": [
+    "혼자",
+    "커플",
+    "친구"
+   ],
+   "duration_hours": 1,
+   "region": "서귀포",
+   "quiet": true,
+   "intro_ko": "서귀포 시내에서 제주 작가의 작품과 기획전을 만날 수 있는 시립 미술관입니다.",
+   "tip_ko": "이중섭미술관과 같은 동네라 이어서 보기 편합니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EA%B8%B0%EB%8B%B9%EB%AF%B8%EC%88%A0%EA%B4%80"
+  },
+  {
+   "name": "여미지식물원",
+   "names": {
+    "ko": "여미지식물원",
+    "en": "Yeomiji Botanical Garden",
+    "ja": "ヨミジ植物園",
+    "zh": "如美地植物园",
+    "es": "Jardín Botánico Yeomiji"
+   },
+   "address": "제주특별자치도 서귀포시 중문관광로 93",
+   "type": "식물원",
+   "indoor": "반실내",
+   "suited_for": [
+    "가족",
+    "커플",
+    "친구",
+    "혼자"
+   ],
+   "duration_hours": 1.5,
+   "region": "서귀포",
+   "quiet": false,
+   "intro_ko": "큰 유리 온실 안에서 열대·아열대 식물을 볼 수 있는 식물원입니다.",
+   "tip_ko": "실내 온실 위주로 보면 비 오는 날에도 부담이 적습니다.",
+   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%97%AC%EB%AF%B8%EC%A7%80%EC%8B%9D%EB%AC%BC%EC%9B%90"
+  }
+ ]
+}
