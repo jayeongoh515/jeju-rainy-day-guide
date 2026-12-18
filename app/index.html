@@ -333,9 +333,11 @@ details.txbox[open]>summary{margin-bottom:8px}
  -webkit-mask-image:linear-gradient(#000 70%,transparent)!important;mask-image:linear-gradient(#000 70%,transparent)!important;animation-duration:.7s!important}
 header{padding-bottom:166px!important}
 @media (prefers-reduced-motion:reduce){.scene .cl,.scene .kid,.scene .bob,.scene .lg1,.scene .lg2{animation:none}.scene .kid{transform:translate(180px,186px)}}
+.fab{padding:0!important}
+.fab svg{width:28px;height:28px}
 /* 챗봇 */
 .app{padding-bottom:84px}
-.fab{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
+.fab{display:flex;justify-content:center;width:56px;height:56px;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
 .chat{position:fixed;left:50%;bottom:0;width:min(100%,400px);height:min(78vh,640px);z-index:50;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(20,40,45,.3);display:flex;flex-direction:column;transform:translate(-50%,105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
 .chat.open{transform:translate(-50%,0);visibility:visible}
 .chat-h{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
@@ -918,7 +920,7 @@ function applyLang(){
   $('sh-t').textContent=T('sh_t'); $('sh-l').textContent=T('sh_l'); $('sh-sys').textContent=T('sh_sys'); $('sh-hint').textContent=T('sh_hint'); $('sh-copy').textContent=T('sh_copy'); $('sh-back').textContent=T('sh_back');
   $('tx-note').textContent=T('tx_note'); $('tx-prev').textContent=T('tx_prev'); $('tx-next').textContent=T('tx_next'); $('tx-copy').textContent=T('tx_copy'); $('tx-back').textContent=T('sh_back'); applyExtra(); $('tx-warn').textContent=T('tx_warn');
   $('foot').textContent=T('foot');
-  { const NAME=['비가 오는 제주엔','Jeju on a Rainy Day','雨の日の済州','下雨天的济州','Jeju en un día de lluvia'][IDX[state.lang]]||'비가 오는 제주엔'; $('h1').textContent=NAME; document.title=NAME; }
+  { const NAME=['비가 오는 제주엔','Jeju on a Rainy Day','雨の日の済州','下雨天的济州','Jeju en un día de lluvia','Jeju num dia de chuva'][IDX[state.lang]]||'비가 오는 제주엔'; $('h1').textContent=NAME; document.title=NAME; }
   renderLangbar(); renderChips(); if(typeof renderAiBox==='function') renderAiBox(); setTheme(); syncWalk(); updateGo(); if(typeof renderNowWx==='function') renderNowWx();
 }
 
@@ -1106,7 +1108,7 @@ function render(){
   const cm=$('cmap'); cm.style.display='block'; cm.innerHTML=mapSvg(shown)+`<div class="cap"><b>${T('map_t')}</b><span>${shown.map((p,i)=>(i+1)+' '+nameLoc(p)).join(' → ')}</span></div>`;
   const area = [...new Set(shown.map(p=>L(REGION[p.region])))].join(" · ");
   const n=shown.length;
-  const leadF = [`${area} 중심으로 ${n}곳을 구성했습니다.`,`${n} stops around ${area}.`,`${area}中心に${n}か所をつなぎました。`,`以${area}为中心，安排了${n}个地点。`,`${n} paradas por ${area}.`];
+  const leadF = [`${area} 중심으로 ${n}곳을 구성했습니다.`,`${n} stops around ${area}.`,`${area}中心に${n}か所をつなぎました。`,`以${area}为中心，安排了${n}个地点。`,`${n} paradas por ${area}.`,`${n} paradas na região ${area}.`];
   lead.textContent = L(leadF) + (relaxed ? T('relaxed') : "");
   const moveKey = state.move==="렌터카" ? 'car' : state.move==="택시" ? 'taxi' : 'walkm';
   lastCourse.forEach(({p,start,end,gap},i)=>{
@@ -1161,7 +1163,7 @@ function generate(withAi){
 function shareMapUrl(p){ const q=p.name.replace(/\s/g,''); return 'https://map.kakao.com/link/search/'+(q.includes('제주')?q:'제주'+q); }
 function shareText(){
   const lab = (key,val)=>L(OPT[key].find(o=>o[0]===val)[1]);
-  const head = `[${L(["비가 오는 제주엔","Rainy Day in Jeju","雨の日の済州","下雨天的济州","Jeju en día de lluvia"])}] ${lab('who',state.who)} · ${state.weather.map(w=>lab('weather',w)).join('·')} · ${lab('time',state.time)} · ${lab('move',state.move)}`;
+  const head = `[${L(["비가 오는 제주엔","Rainy Day in Jeju","雨の日の済州","下雨天的济州","Jeju en día de lluvia","Dia de chuva em Jeju"])}] ${lab('who',state.who)} · ${state.weather.map(w=>lab('weather',w)).join('·')} · ${lab('time',state.time)} · ${lab('move',state.move)}`;
   const lines = lastCourse.map(({p,start,end})=>{
     const n = state.lang==='ko' ? p.name : `${nameLoc(p)} (${p.name})`;
     return `${fmt(start)}–${fmt(end)} ${n}\n${shareMapUrl(p)}`;
@@ -1453,7 +1455,7 @@ applyLang();
     fail:["지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.","I couldn't get an answer right now. Please try again in a moment.","今は答えを取得できませんでした。しばらくしてからもう一度どうぞ。","暂时无法获取回答，请稍后再试。","Ahora no pude obtener una respuesta. Inténtalo de nuevo en un momento."],
     off:["챗봇이 아직 연결되지 않았어요.","The chatbot isn't connected yet.","チャットボットはまだ接続されていません。","聊天机器人尚未连接。","El chatbot aún no está conectado."]
   };
-  const tx=k=>TX[k][Math.max(0,['ko','en','ja','zh','es'].indexOf(state.lang))]||TX[k][0];
+  const tx=k=>TX[k][Math.max(0,['ko','en','ja','zh','es','pt'].indexOf(state.lang))]||TX[k][0];
   // 질문 카테고리: 고르면 예시 질문이 나오고, 질문을 누르면 자동으로 보냅니다. [장소 이름(데이터의 키), 질문 5개 언어 ({n}=장소 이름)]
   const CATS=[
     {l:["코스 짜기","Plan a course","コース作成","安排路线","Armar un plan"],q:[
@@ -1479,8 +1481,26 @@ applyLang();
       ["제주도립미술관",["{n}의 영어 이름이 뭐예요?","What is the English name of {n}?","{n}の英語名は何ですか？","{n}的英文名称是什么？","¿Cuál es el nombre en inglés de {n}?"]]]}
   ];
   const QH={pick:["궁금한 항목을 골라 보세요","Pick a topic","知りたい項目を選んでください","请选择想了解的内容","Elige un tema"],ask:["눌러서 바로 물어보기","Tap to ask","押すとすぐ質問します","点击即可提问","Toca para preguntar"],back:["← 항목 다시 고르기","← Back to topics","← 項目に戻る","← 返回","← Volver a los temas"]};
+
+  /* 포르투갈어(pt-BR): 각 배열의 여섯 번째 값 */
+  (function(){
+    const PT_TX={fab:"Chatbot",title:"Chatbot",close:"Fechar",send:"Enviar",ph:"Digite sua pergunta",
+      hi:"Olá, sou o chatbot. Pergunte sobre um lugar ou peça um roteiro.",wait:"Pensando",
+      fail:"Não consegui obter uma resposta agora. Tente novamente em instantes.",off:"O chatbot ainda não está conectado."};
+    Object.keys(PT_TX).forEach(k=>{TX[k][5]=PT_TX[k]});
+    const PT_CATS=[
+      {l:"Montar roteiro",q:["Monte um roteiro para um dia de chuva","Recomende um roteiro de meio dia com crianças"]},
+      {l:"Duração",q:["Quanto tempo leva {n}?","Quantas horas devo reservar para {n}?"]},
+      {l:"Localização",q:["Em que região fica {n}?","Qual é o endereço de {n}?"]},
+      {l:"Ambiente",q:["{n} é um lugar tranquilo?","Como é {n}?"]},
+      {l:"Para quem",q:["{n} é bom para ir com crianças?","Tudo bem visitar {n} sozinho?"]},
+      {l:"Interno / chuva",q:["{n} é um lugar interno?","Posso ir a {n} em um dia de chuva?"]},
+      {l:"Nome e site",q:["{n} tem site oficial?","Qual é o nome de {n} em inglês?"]}];
+    CATS.forEach((c,i)=>{c.l[5]=PT_CATS[i].l; c.q.forEach((x,j)=>{x[1][5]=PT_CATS[i].q[j]})});
+    QH.pick[5]="Escolha um tema";QH.ask[5]="Toque para perguntar";QH.back[5]="← Voltar aos temas";
+  })();
   const qbox=$c('chat-q'); let curCat=null;
-  const li=()=>Math.max(0,['ko','en','ja','zh','es'].indexOf(state.lang));
+  const li=()=>Math.max(0,['ko','en','ja','zh','es','pt'].indexOf(state.lang));
   const pname=k=>{const p=PLACES.find(x=>x.name===k);return p?(p.names[li()]||p.names[0]):k};
   const ql=c=>c.q.map(([k,t])=>t[li()].replace('{n}',pname(k)));
   function renderQ(){
@@ -1492,7 +1512,7 @@ applyLang();
   }
   let history=[], busy=false, greeted=false, sysCache=null;
   const BUB='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="8" cy="10" r="1.4" fill="#fff"/><circle cx="12" cy="10" r="1.4" fill="#fff"/><circle cx="16" cy="10" r="1.4" fill="#fff"/></svg>';
-  function labels(){fab.innerHTML=BUB+'<span>'+tx('fab')+'</span>';fab.setAttribute('aria-label',tx('title'));$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
+  function labels(){fab.innerHTML=BUB;fab.title=tx('title');fab.setAttribute('aria-label',tx('title'));$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
     if(msgs.firstChild&&msgs.firstChild.dataset.hi==='1') msgs.firstChild.textContent=tx('hi'); renderQ()}
   const add=(text,cls)=>{const d=document.createElement('div');d.className='b '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');
@@ -1560,5 +1580,7 @@ applyLang();
   document.getElementById('foot').onclick=function(){ this.classList.toggle('open'); };
 })();
 </script>
+<script src="i18n-pt.js"></script>
+<script>if((navigator.language||"").toLowerCase().startsWith("pt")&&IDX.pt){state.lang="pt";applyLang();}</script>
 </body>
 </html>

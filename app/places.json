@@ -1,6 +1,6 @@
 {
  "title": "비가 오는 제주엔 장소 정보",
- "note": "샘플 정보입니다. 영업시간·휴무일·입장료·예약은 이 파일에 없습니다. 이름·소개·팁은 한국어(ko)·영어(en)·일본어(ja)·중국어(zh)·스페인어(es)로 들어 있습니다.",
+ "note": "샘플 정보입니다. 영업시간·휴무일·입장료·예약은 이 파일에 없습니다. 이름·소개·팁은 한국어(ko)·영어(en)·일본어(ja)·중국어(zh)·스페인어(es)·포르투갈어(pt)로 들어 있습니다.",
  "places": [
   {
    "name": "국립제주박물관",
@@ -9,7 +9,8 @@
     "en": "National Museum of Jeju",
     "ja": "国立済州博物館",
     "zh": "国立济州博物馆",
-    "es": "Museo Nacional de Jeju"
+    "es": "Museo Nacional de Jeju",
+    "pt": "Museu Nacional de Jeju"
    },
    "address": "제주특별자치도 제주시 일주동로 8",
    "type": "박물관",
@@ -18,7 +19,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -35,14 +37,16 @@
     "en": "A museum covering Jeju's history and culture from prehistoric times to the modern era.",
     "ja": "先史時代から近現代まで、済州の歴史と文化を一か所で見られる博物館です。",
     "zh": "可以一次了解济州从史前到近现代历史与文化的博物馆。",
-    "es": "Un museo sobre la historia y la cultura de Jeju, desde la prehistoria hasta la era moderna."
+    "es": "Un museo sobre la historia y la cultura de Jeju, desde la prehistoria hasta la era moderna.",
+    "pt": "Um museu sobre a história e a cultura de Jeju, da pré-história à era moderna."
    },
    "tip": {
     "ko": "제주 역사 입문용으로 좋습니다. 첫 곳으로 넣기 편합니다.",
     "en": "Good as a first stop for an introduction to Jeju history.",
     "ja": "済州の歴史の入門に最適。最初の立ち寄り先にぴったりです。",
     "zh": "很适合作为了解济州历史的第一站。",
-    "es": "Buena primera parada para conocer la historia de Jeju."
+    "es": "Buena primera parada para conocer la historia de Jeju.",
+    "pt": "Boa primeira parada para conhecer a história de Jeju."
    },
    "official_site": "https://jeju.museum.go.kr/html/kr/"
   },
@@ -53,7 +57,8 @@
     "en": "Jeju Museum of Art",
     "ja": "済州道立美術館",
     "zh": "济州道立美术馆",
-    "es": "Museo de Arte de Jeju"
+    "es": "Museo de Arte de Jeju",
+    "pt": "Museu de Arte de Jeju"
    },
    "address": "제주특별자치도 제주시 1100로 2894-78",
    "type": "미술관",
@@ -62,7 +67,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -78,14 +84,16 @@
     "en": "A public art museum showing works by Jeju artists and special exhibitions.",
     "ja": "済州の作家の作品や企画展を楽しめる公立美術館です。",
     "zh": "展出济州艺术家作品和企划展的公立美术馆。",
-    "es": "Museo público con obras de artistas de Jeju y exposiciones temporales."
+    "es": "Museo público con obras de artistas de Jeju y exposiciones temporales.",
+    "pt": "Museu público com obras de artistas de Jeju e exposições temporárias."
    },
    "tip": {
     "ko": "전시가 바뀌니 가기 전에 현재 전시를 확인해 보세요.",
     "en": "Exhibitions change, so check the current show before you go.",
     "ja": "展示が変わるので、行く前に開催中の展示を確認しましょう。",
     "zh": "展览内容会更换，出发前请先确认当前展览。",
-    "es": "Las exposiciones cambian: revisa la muestra actual antes de ir."
+    "es": "Las exposiciones cambian: revisa la muestra actual antes de ir.",
+    "pt": "As exposições mudam: confira a mostra atual antes de ir."
    },
    "official_site": "https://www.jeju.go.kr/jmoa/"
   },
@@ -96,7 +104,8 @@
     "en": "Jeju 4·3 Peace Memorial Hall",
     "ja": "済州4・3平和記念館",
     "zh": "济州4·3和平纪念馆",
-    "es": "Sala Conmemorativa de la Paz del Incidente 4·3 de Jeju"
+    "es": "Sala Conmemorativa de la Paz del Incidente 4·3 de Jeju",
+    "pt": "Memorial da Paz do Incidente 4·3 de Jeju"
    },
    "address": "제주특별자치도 제주시 명림로 430",
    "type": "박물관",
@@ -105,7 +114,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -121,14 +131,16 @@
     "en": "A quiet place to learn about the history of the Jeju 4·3 Incident through exhibits and film.",
     "ja": "済州4・3の歴史を展示と映像で静かに振り返る場所です。",
     "zh": "通过展览和影像静静回顾济州4·3历史的地方。",
-    "es": "Un lugar tranquilo para conocer la historia del Incidente 4·3 de Jeju mediante exposiciones y vídeos."
+    "es": "Un lugar tranquilo para conocer la historia del Incidente 4·3 de Jeju mediante exposiciones y vídeos.",
+    "pt": "Um lugar tranquilo para conhecer a história do Incidente 4·3 de Jeju por meio de exposições e vídeos."
    },
    "tip": {
     "ko": "차분히 둘러볼 시간이 필요한 곳이라 일정에 여유를 두세요.",
     "en": "Leave extra time in your schedule to look around calmly.",
     "ja": "ゆっくり見学できるよう、予定に余裕を持たせてください。",
     "zh": "需要安静参观的时间，请在行程中留出充裕的时间。",
-    "es": "Deja tiempo extra en tu plan para recorrerlo con calma."
+    "es": "Deja tiempo extra en tu plan para recorrerlo con calma.",
+    "pt": "Reserve um tempo extra no roteiro para percorrer com calma."
    },
    "official_site": "https://jeju43peace.or.kr/"
   },
@@ -139,7 +151,8 @@
     "en": "Nexon Computer Museum",
     "ja": "ネクソンコンピュータ博物館",
     "zh": "NEXON电脑博物馆",
-    "es": "Museo de Ordenadores Nexon"
+    "es": "Museo de Ordenadores Nexon",
+    "pt": "Museu do Computador Nexon"
    },
    "address": "제주특별자치도 제주시 첨단로 242",
    "type": "체험",
@@ -148,7 +161,8 @@
     "en": "Experience",
     "ja": "体験",
     "zh": "体验",
-    "es": "Experiencia"
+    "es": "Experiencia",
+    "pt": "Experiência"
    },
    "indoor": "실내",
    "suited_for": [
@@ -163,14 +177,16 @@
     "en": "A hands-on museum about the history of computers and games, where you can play too.",
     "ja": "コンピューターとゲームの歴史を見て、実際に遊べる体験型博物館です。",
     "zh": "可以了解电脑和游戏历史并亲自体验的体验型博物馆。",
-    "es": "Museo interactivo sobre la historia de los ordenadores y los videojuegos, donde también se puede jugar."
+    "es": "Museo interactivo sobre la historia de los ordenadores y los videojuegos, donde también se puede jugar.",
+    "pt": "Museu interativo sobre a história dos computadores e dos videogames, onde também é possível jogar."
    },
    "tip": {
     "ko": "직접 해보는 전시가 많아 아이와 친구끼리 가기 좋습니다.",
     "en": "Lots of hands-on exhibits, great for kids and friends.",
     "ja": "体験できる展示が多く、子どもや友達と行くのにおすすめです。",
     "zh": "体验展示很多，适合带孩子或和朋友一起去。",
-    "es": "Muchas exposiciones interactivas, ideal para niños y amigos."
+    "es": "Muchas exposiciones interactivas, ideal para niños y amigos.",
+    "pt": "Muitas exposições interativas, ótimo para crianças e amigos."
    },
    "official_site": "https://www.nexonmuseum.org/"
   },
@@ -181,7 +197,8 @@
     "en": "Dongmun Market",
     "ja": "東門市場",
     "zh": "东门市场",
-    "es": "Mercado Dongmun"
+    "es": "Mercado Dongmun",
+    "pt": "Mercado Dongmun"
    },
    "address": "제주특별자치도 제주시 관덕로14길 20",
    "type": "시장",
@@ -190,7 +207,8 @@
     "en": "Market",
     "ja": "市場",
     "zh": "市场",
-    "es": "Mercado"
+    "es": "Mercado",
+    "pt": "Mercado"
    },
    "indoor": "반실내",
    "suited_for": [
@@ -207,14 +225,16 @@
     "en": "Jeju's best-known traditional market, with local food and specialties in one place.",
     "ja": "済州の食べ物や特産品が一か所で楽しめる、済州市の代表的な伝統市場です。",
     "zh": "济州市的代表性传统市场，可以一次逛遍济州美食和特产。",
-    "es": "El mercado tradicional más conocido de la ciudad de Jeju, con comida y productos locales."
+    "es": "El mercado tradicional más conocido de la ciudad de Jeju, con comida y productos locales.",
+    "pt": "O mercado tradicional mais conhecido da cidade de Jeju, com comida e produtos locais."
    },
    "tip": {
     "ko": "출출할 때 간식 투어를 넣기 좋은 곳입니다.",
     "en": "A good spot to add a snack tour when you get hungry.",
     "ja": "小腹がすいたときの食べ歩きにぴったりです。",
     "zh": "肚子饿时加入小吃之旅很合适。",
-    "es": "Buen sitio para un recorrido de tentempiés cuando te dé hambre."
+    "es": "Buen sitio para un recorrido de tentempiés cuando te dé hambre.",
+    "pt": "Bom lugar para provar petiscos quando bater a fome."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EB%8F%99%EB%AC%B8%EC%8B%9C%EC%9E%A5"
   },
@@ -225,7 +245,8 @@
     "en": "Bonte Museum",
     "ja": "ボンテ博物館",
     "zh": "本态博物馆",
-    "es": "Museo Bonte"
+    "es": "Museo Bonte",
+    "pt": "Museu Bonte"
    },
    "address": "제주특별자치도 서귀포시 안덕면 일주서로 2100",
    "type": "박물관",
@@ -234,7 +255,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -250,14 +272,16 @@
     "en": "Shows Korean crafts and contemporary art in a building designed by Tadao Ando.",
     "ja": "韓国の工芸品と現代美術を展示し、安藤忠雄設計の建築でも知られています。",
     "zh": "展出韩国工艺品和现代艺术，也以安藤忠雄设计的建筑闻名。",
-    "es": "Exhibe artesanía coreana y arte contemporáneo en un edificio diseñado por Tadao Ando."
+    "es": "Exhibe artesanía coreana y arte contemporáneo en un edificio diseñado por Tadao Ando.",
+    "pt": "Expõe artesanato coreano e arte contemporânea em um edifício projetado por Tadao Ando."
    },
    "tip": {
     "ko": "건물 자체가 볼거리라 사진 찍는 시간을 넉넉히 잡으세요.",
     "en": "The building itself is a highlight, so allow time for photos.",
     "ja": "建物自体が見どころなので、写真を撮る時間を多めに取りましょう。",
     "zh": "建筑本身就是看点，请多留些拍照时间。",
-    "es": "El edificio es una atracción en sí: deja tiempo para fotos."
+    "es": "El edificio es una atracción en sí: deja tiempo para fotos.",
+    "pt": "O prédio já é uma atração: reserve tempo para fotos."
    },
    "official_site": "https://bontemuseum.com/"
   },
@@ -268,7 +292,8 @@
     "en": "Jeju Museum of Contemporary Art",
     "ja": "済州現代美術館",
     "zh": "济州现代美术馆",
-    "es": "Museo de Arte Contemporáneo de Jeju"
+    "es": "Museo de Arte Contemporáneo de Jeju",
+    "pt": "Museu de Arte Contemporânea de Jeju"
    },
    "address": "제주특별자치도 제주시 한경면 저지14길 35",
    "type": "미술관",
@@ -277,7 +302,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -293,14 +319,16 @@
     "en": "A contemporary art museum in Jeoji Artists' Village.",
     "ja": "現代美術を展示する美術館で、楮旨芸術人村にあります。",
     "zh": "位于楮旨艺术人村的现代美术馆。",
-    "es": "Museo de arte contemporáneo en la Aldea de Artistas de Jeoji."
+    "es": "Museo de arte contemporáneo en la Aldea de Artistas de Jeoji.",
+    "pt": "Museu de arte contemporânea na Vila dos Artistas de Jeoji."
    },
    "tip": {
     "ko": "전시 관람 뒤 주변 산책은 날씨를 보고 정하세요.",
     "en": "Whether to stroll around the area after the exhibits depends on the weather.",
     "ja": "展示のあとの周辺散策は、天気を見て決めましょう。",
     "zh": "参观后是否在周边散步，请根据天气决定。",
-    "es": "Decide si paseas por los alrededores según el tiempo."
+    "es": "Decide si paseas por los alrededores según el tiempo.",
+    "pt": "Decida se vai passear pelos arredores conforme o tempo."
    },
    "official_site": "https://www.jeju.go.kr/jejumuseum/index.htm"
   },
@@ -311,7 +339,8 @@
     "en": "Jeju Aerospace Museum",
     "ja": "済州航空宇宙博物館",
     "zh": "济州航空宇宙博物馆",
-    "es": "Museo Aeroespacial de Jeju"
+    "es": "Museo Aeroespacial de Jeju",
+    "pt": "Museu Aeroespacial de Jeju"
    },
    "address": "제주특별자치도 서귀포시 안덕면 신화역사로 218",
    "type": "박물관",
@@ -320,7 +349,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -335,14 +365,16 @@
     "en": "Aircraft and space exhibits with hands-on experiences in one museum.",
     "ja": "航空機や宇宙に関する展示と体験を楽しめる博物館です。",
     "zh": "可以参观航空器和宇宙展览并参与体验的博物馆。",
-    "es": "Aviones y exposiciones espaciales con actividades interactivas en un solo museo."
+    "es": "Aviones y exposiciones espaciales con actividades interactivas en un solo museo.",
+    "pt": "Aviões e exposições espaciais com atividades interativas em um só museu."
    },
    "tip": {
     "ko": "체험형 전시가 있어 아이 동반 일정에 잘 맞습니다.",
     "en": "Hands-on exhibits make it a good fit for trips with kids.",
     "ja": "体験展示があり、子ども連れの日程に合います。",
     "zh": "有体验展示，适合带孩子的行程。",
-    "es": "Las exposiciones interactivas encajan bien con niños."
+    "es": "Las exposiciones interactivas encajan bien con niños.",
+    "pt": "As exposições interativas combinam bem com crianças."
    },
    "official_site": "https://www.jdc-jam.com/main.do"
   },
@@ -353,7 +385,8 @@
     "en": "O'sulloc Tea Museum",
     "ja": "オソルロック ティーミュージアム",
     "zh": "O'sulloc 茶博物馆",
-    "es": "Museo del Té O'sulloc"
+    "es": "Museo del Té O'sulloc",
+    "pt": "Museu do Chá O'sulloc"
    },
    "address": "제주특별자치도 서귀포시 안덕면 신화역사로 15",
    "type": "체험",
@@ -362,7 +395,8 @@
     "en": "Experience",
     "ja": "体験",
     "zh": "体验",
-    "es": "Experiencia"
+    "es": "Experiencia",
+    "pt": "Experiência"
    },
    "indoor": "실내",
    "suited_for": [
@@ -378,14 +412,16 @@
     "en": "Introduces Jeju green tea and tea culture; a nice place to rest with tea and dessert.",
     "ja": "済州の緑茶とお茶文化を紹介する施設。お茶とデザートで一息つけます。",
     "zh": "介绍济州绿茶和茶文化的空间，适合喝茶、吃甜点休息。",
-    "es": "Presenta el té verde y la cultura del té de Jeju; ideal para descansar con té y postre."
+    "es": "Presenta el té verde y la cultura del té de Jeju; ideal para descansar con té y postre.",
+    "pt": "Apresenta o chá verde e a cultura do chá de Jeju; ótimo para descansar com chá e sobremesa."
    },
    "tip": {
     "ko": "차 한 잔 하며 쉬어가는 코스의 중간 지점으로 좋습니다.",
     "en": "A good midpoint for a course with a tea break.",
     "ja": "お茶で休憩するコースの中間地点にぴったりです。",
     "zh": "很适合作为喝茶休息的路线中间站。",
-    "es": "Una buena parada intermedia para una pausa con té."
+    "es": "Una buena parada intermedia para una pausa con té.",
+    "pt": "Boa parada no meio do roteiro para uma pausa com chá."
    },
    "official_site": "https://www.osulloc.com/kr/ko/museum"
   },
@@ -396,7 +432,8 @@
     "en": "Aqua Planet Jeju",
     "ja": "アクアプラネット済州",
     "zh": "Aqua Planet 济州",
-    "es": "Aqua Planet Jeju"
+    "es": "Aqua Planet Jeju",
+    "pt": "Aqua Planet Jeju"
    },
    "address": "제주특별자치도 서귀포시 성산읍 섭지코지로 95",
    "type": "수족관",
@@ -405,7 +442,8 @@
     "en": "Aquarium",
     "ja": "水族館",
     "zh": "水族馆",
-    "es": "Acuario"
+    "es": "Acuario",
+    "pt": "Aquário"
    },
    "indoor": "실내",
    "suited_for": [
@@ -420,14 +458,16 @@
     "en": "A large aquarium where you can see many marine animals up close.",
     "ja": "多彩な海の生き物を間近で見られる大型水族館です。",
     "zh": "可以近距离观赏各种海洋生物的大型水族馆。",
-    "es": "Gran acuario donde ver de cerca muchos animales marinos."
+    "es": "Gran acuario donde ver de cerca muchos animales marinos.",
+    "pt": "Grande aquário para ver de perto muitos animais marinhos."
    },
    "tip": {
     "ko": "비 오는 날 가장 먼저 떠오르는 실내 코스라 일찍 가는 게 좋습니다.",
     "en": "The classic indoor choice on a rainy day, so go early.",
     "ja": "雨の日の定番屋内スポットなので、早めに行くのがおすすめです。",
     "zh": "雨天的经典室内选择，建议早点去。",
-    "es": "El clásico plan de interior en días de lluvia: ve temprano."
+    "es": "El clásico plan de interior en días de lluvia: ve temprano.",
+    "pt": "O clássico programa interno em dia de chuva: vá cedo."
    },
    "official_site": "https://www.aquaplanet.co.kr/ko/jeju"
   },
@@ -438,7 +478,8 @@
     "en": "Lee Jung-seob Museum",
     "ja": "イ・ジュンソプ美術館",
     "zh": "李仲燮美术馆",
-    "es": "Museo Lee Jung-seob"
+    "es": "Museo Lee Jung-seob",
+    "pt": "Museu Lee Jung-seob"
    },
    "address": "제주특별자치도 서귀포시 이중섭로 27-3",
    "type": "미술관",
@@ -447,7 +488,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -462,14 +504,16 @@
     "en": "A small museum honoring the time painter Lee Jung-seob spent in Seogwipo.",
     "ja": "画家イ・ジュンソプが西帰浦で過ごした時間をたたえる小さな美術館です。",
     "zh": "纪念画家李仲燮在西归浦生活时光的小型美术馆。",
-    "es": "Pequeño museo que recuerda el tiempo que el pintor Lee Jung-seob vivió en Seogwipo."
+    "es": "Pequeño museo que recuerda el tiempo que el pintor Lee Jung-seob vivió en Seogwipo.",
+    "pt": "Pequeno museu que lembra o período em que o pintor Lee Jung-seob viveu em Seogwipo."
    },
    "tip": {
     "ko": "규모가 아담해서 짧게 들르기 좋습니다.",
     "en": "Compact, so it works well for a short visit.",
     "ja": "小規模で、短時間の立ち寄りに向いています。",
     "zh": "规模小巧，适合短暂参观。",
-    "es": "Compacto: perfecto para una visita corta."
+    "es": "Compacto: perfecto para una visita corta.",
+    "pt": "Compacto: perfeito para uma visita curta."
    },
    "official_site": "https://culture.seogwipo.go.kr/jslee/index.htm"
   },
@@ -480,7 +524,8 @@
     "en": "Teddy Bear Museum",
     "ja": "テディベアミュージアム",
     "zh": "泰迪熊博物馆",
-    "es": "Museo del Osito de Peluche"
+    "es": "Museo del Osito de Peluche",
+    "pt": "Museu do Ursinho de Pelúcia"
    },
    "address": "제주특별자치도 서귀포시 중문관광로110번길 31",
    "type": "체험",
@@ -489,7 +534,8 @@
     "en": "Experience",
     "ja": "体験",
     "zh": "体验",
-    "es": "Experiencia"
+    "es": "Experiencia",
+    "pt": "Experiência"
    },
    "indoor": "실내",
    "suited_for": [
@@ -504,14 +550,16 @@
     "en": "An experience-style exhibition hall with many teddy bear works.",
     "ja": "さまざまなテディベア作品を見て回る体験型の展示館です。",
     "zh": "展示各种泰迪熊作品的体验型展馆。",
-    "es": "Sala de exposiciones con muchas obras de ositos de peluche."
+    "es": "Sala de exposiciones con muchas obras de ositos de peluche.",
+    "pt": "Espaço de exposição com muitas obras de ursinhos de pelúcia."
    },
    "tip": {
     "ko": "사진 찍기 좋은 공간이 많습니다.",
     "en": "Plenty of photo-friendly spaces.",
     "ja": "写真映えするスポットがたくさんあります。",
     "zh": "有很多适合拍照的空间。",
-    "es": "Muchos rincones ideales para fotos."
+    "es": "Muchos rincones ideales para fotos.",
+    "pt": "Muitos cantinhos ótimos para fotos."
    },
    "official_site": "http://www.teddybearmuseum.com/site/"
   },
@@ -522,7 +570,8 @@
     "en": "Seogwipo Maeil Olle Market",
     "ja": "西帰浦毎日オルレ市場",
     "zh": "西归浦每日偶来市场",
-    "es": "Mercado Maeil Olle de Seogwipo"
+    "es": "Mercado Maeil Olle de Seogwipo",
+    "pt": "Mercado Maeil Olle de Seogwipo"
    },
    "address": "제주특별자치도 서귀포시 중앙로62번길 18",
    "type": "시장",
@@ -531,7 +580,8 @@
     "en": "Market",
     "ja": "市場",
     "zh": "市场",
-    "es": "Mercado"
+    "es": "Mercado",
+    "pt": "Mercado"
    },
    "indoor": "반실내",
    "suited_for": [
@@ -548,14 +598,16 @@
     "en": "Seogwipo's representative traditional market for food and local specialties.",
     "ja": "食べ物や特産品を見て回るのに良い、西帰浦の代表的な伝統市場です。",
     "zh": "适合逛美食和特产的西归浦代表性传统市场。",
-    "es": "El mercado tradicional más representativo de Seogwipo para comida y productos locales."
+    "es": "El mercado tradicional más representativo de Seogwipo para comida y productos locales.",
+    "pt": "O mercado tradicional mais representativo de Seogwipo, com comida e produtos locais."
    },
    "tip": {
     "ko": "식사나 간식 시간으로 끼워 넣기 좋습니다.",
     "en": "Easy to slot in as a meal or snack stop.",
     "ja": "食事や軽食の時間に組み込みやすい場所です。",
     "zh": "很容易安排成用餐或小吃时间。",
-    "es": "Fácil de encajar como parada para comer o picar algo."
+    "es": "Fácil de encajar como parada para comer o picar algo.",
+    "pt": "Fácil de encaixar como parada para comer ou beliscar algo."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5"
   },
@@ -566,7 +618,8 @@
     "en": "Jeju Haenyeo Museum",
     "ja": "済州海女博物館",
     "zh": "济州海女博物馆",
-    "es": "Museo de las Haenyeo de Jeju"
+    "es": "Museo de las Haenyeo de Jeju",
+    "pt": "Museu Haenyeo de Jeju"
    },
    "address": "제주특별자치도 제주시 구좌읍 해녀박물관길 26",
    "type": "박물관",
@@ -575,7 +628,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -592,14 +646,16 @@
     "en": "A museum on the lives and diving culture of Jeju's haenyeo women, with exhibits and films.",
     "ja": "済州の海女の暮らしと潜水文化を、展示と映像で紹介する博物館です。",
     "zh": "通过展览和影像了解济州海女生活与潜水文化的博物馆。",
-    "es": "Un museo sobre la vida y la cultura del buceo de las haenyeo, con exposiciones y vídeos."
+    "es": "Un museo sobre la vida y la cultura del buceo de las haenyeo, con exposiciones y vídeos.",
+    "pt": "Um museu sobre a vida e a cultura de mergulho das haenyeo, as mergulhadoras de Jeju, com exposições e vídeos."
    },
    "tip": {
     "ko": "전시 해설을 읽으며 천천히 둘러보기 좋습니다.",
     "en": "Best enjoyed slowly, reading the exhibit notes.",
     "ja": "展示の解説を読みながらゆっくり見るのがおすすめです。",
     "zh": "适合边读展览说明边慢慢参观。",
-    "es": "Conviene recorrerlo despacio, leyendo las explicaciones."
+    "es": "Conviene recorrerlo despacio, leyendo las explicaciones.",
+    "pt": "Vale percorrer devagar, lendo as explicações."
    },
    "official_site": "https://www.jeju.go.kr/haenyeo/index.htm"
   },
@@ -610,7 +666,8 @@
     "en": "Jeju World Natural Heritage Center",
     "ja": "済州世界自然遺産センター",
     "zh": "济州世界自然遗产中心",
-    "es": "Centro del Patrimonio Natural Mundial de Jeju"
+    "es": "Centro del Patrimonio Natural Mundial de Jeju",
+    "pt": "Centro do Patrimônio Natural Mundial de Jeju"
    },
    "address": "제주특별자치도 제주시 조천읍 선교로 569-36",
    "type": "박물관",
@@ -619,7 +676,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -636,14 +694,16 @@
     "en": "A center introducing Jeju's volcanic island and lava tube heritage through exhibits and film.",
     "ja": "済州の火山島や溶岩洞窟などの自然遺産を、展示と映像で紹介する施設です。",
     "zh": "通过展览和影像介绍济州火山岛与熔岩洞等自然遗产的场所。",
-    "es": "Un centro que presenta el patrimonio natural de Jeju, como la isla volcánica y los tubos de lava."
+    "es": "Un centro que presenta el patrimonio natural de Jeju, como la isla volcánica y los tubos de lava.",
+    "pt": "Um centro que apresenta o patrimônio natural de Jeju, como a ilha vulcânica e os tubos de lava."
    },
    "tip": {
     "ko": "제주 자연을 한 번에 훑어보는 첫 코스로 알맞습니다.",
     "en": "A good first stop to get an overview of Jeju's nature.",
     "ja": "済州の自然をひと通り知る最初の立ち寄り先に向いています。",
     "zh": "适合作为了解济州自然的第一站。",
-    "es": "Buena primera parada para conocer la naturaleza de Jeju."
+    "es": "Buena primera parada para conocer la naturaleza de Jeju.",
+    "pt": "Boa primeira parada para conhecer a natureza de Jeju."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%A0%9C%EC%A3%BC%20%EC%84%B8%EA%B3%84%EC%9E%90%EC%97%B0%EC%9C%A0%EC%82%B0%EC%84%BC%ED%84%B0"
   },
@@ -654,7 +714,8 @@
     "en": "Bunker des Lumières",
     "ja": "光のバンカー",
     "zh": "光之掩体",
-    "es": "Bunker des Lumières"
+    "es": "Bunker des Lumières",
+    "pt": "Bunker de Lumières"
    },
    "address": "제주특별자치도 서귀포시 성산읍 서성일로1168번길 89-17",
    "type": "체험",
@@ -663,7 +724,8 @@
     "en": "Experience",
     "ja": "体験",
     "zh": "体验",
-    "es": "Experiencia"
+    "es": "Experiencia",
+    "pt": "Experiência"
    },
    "indoor": "실내",
    "suited_for": [
@@ -679,14 +741,16 @@
     "en": "Immersive media art projected across the walls and floor of a former military bunker.",
     "ja": "旧軍事バンカーの壁と床いっぱいに広がる没入型メディアアートを楽しめます。",
     "zh": "在旧军事掩体内欣赏铺满墙面与地面的沉浸式媒体艺术。",
-    "es": "Arte multimedia inmersivo proyectado sobre paredes y suelo de un antiguo búnker militar."
+    "es": "Arte multimedia inmersivo proyectado sobre paredes y suelo de un antiguo búnker militar.",
+    "pt": "Arte multimídia imersiva projetada nas paredes e no chão de um antigo bunker militar."
    },
    "tip": {
     "ko": "전시 주제는 시기마다 바뀌니 출발 전에 확인해 보세요.",
     "en": "The featured show changes over time, so check it before you go.",
     "ja": "展示テーマは時期によって変わるので、出発前に確認しましょう。",
     "zh": "展出主题会不定期更换，出发前请确认。",
-    "es": "La exposición cambia con el tiempo: revísala antes de ir."
+    "es": "La exposición cambia con el tiempo: revísala antes de ir.",
+    "pt": "A exposição muda com o tempo: confira antes de ir."
    },
    "official_site": "https://www.deslumieres.co.kr/bunker"
   },
@@ -697,7 +761,8 @@
     "en": "Jeju Folklore & Natural History Museum",
     "ja": "済州民俗自然史博物館",
     "zh": "济州民俗自然史博物馆",
-    "es": "Museo de Folclore e Historia Natural de Jeju"
+    "es": "Museo de Folclore e Historia Natural de Jeju",
+    "pt": "Museu de Folclore e História Natural de Jeju"
    },
    "address": "제주특별자치도 제주시 삼성로 40",
    "type": "박물관",
@@ -706,7 +771,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -723,14 +789,16 @@
     "en": "A museum showing both Jeju's folk life and its natural history.",
     "ja": "済州の民俗と自然史を一緒に見られる博物館です。",
     "zh": "可以同时了解济州民俗生活与自然史的博物馆。",
-    "es": "Un museo que reúne la vida tradicional y la historia natural de Jeju."
+    "es": "Un museo que reúne la vida tradicional y la historia natural de Jeju.",
+    "pt": "Um museu que reúne a vida tradicional e a história natural de Jeju."
    },
    "tip": {
     "ko": "시내에 있어 다른 시내 장소와 묶기 편합니다.",
     "en": "It's in the city, so it pairs easily with other city stops.",
     "ja": "市内にあるので、ほかの市内スポットと組み合わせやすいです。",
     "zh": "位于市区，容易与其他市区景点搭配。",
-    "es": "Está en la ciudad y combina bien con otras paradas urbanas."
+    "es": "Está en la ciudad y combina bien con otras paradas urbanas.",
+    "pt": "Fica na cidade e combina bem com outras paradas urbanas."
    },
    "official_site": "https://www.jeju.go.kr/museum"
   },
@@ -741,7 +809,8 @@
     "en": "Arario Museum Tapdong Cinema",
     "ja": "アラリオミュージアム塔洞シネマ",
     "zh": "阿拉里奥博物馆塔洞电影院",
-    "es": "Museo Arario Tapdong Cinema"
+    "es": "Museo Arario Tapdong Cinema",
+    "pt": "Museu Arario Tapdong Cinema"
    },
    "address": "제주특별자치도 제주시 탑동로 14",
    "type": "미술관",
@@ -750,7 +819,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -766,14 +836,16 @@
     "en": "A contemporary art museum in a renovated old cinema building.",
     "ja": "古い映画館の建物を改装した現代美術館です。",
     "zh": "由旧电影院改造而成的当代美术馆。",
-    "es": "Un museo de arte contemporáneo en un antiguo cine renovado."
+    "es": "Un museo de arte contemporáneo en un antiguo cine renovado.",
+    "pt": "Um museu de arte contemporânea em um antigo cinema reformado."
    },
    "tip": {
     "ko": "건물 자체가 볼거리라 사진 찍기에도 좋습니다.",
     "en": "The building itself is a sight, good for photos too.",
     "ja": "建物そのものが見どころで、写真にも向いています。",
     "zh": "建筑本身就是看点，也适合拍照。",
-    "es": "El propio edificio ya merece la visita y queda bien en fotos."
+    "es": "El propio edificio ya merece la visita y queda bien en fotos.",
+    "pt": "O próprio prédio já vale a visita e rende boas fotos."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EB%AE%A4%EC%A7%80%EC%97%84%20%ED%83%91%EB%8F%99%EC%8B%9C%EB%84%A4%EB%A7%88"
   },
@@ -784,7 +856,8 @@
     "en": "Arte Museum Jeju",
     "ja": "アルテミュージアム済州",
     "zh": "济州Arte Museum",
-    "es": "Arte Museum Jeju"
+    "es": "Arte Museum Jeju",
+    "pt": "Arte Museum Jeju"
    },
    "address": "제주특별자치도 제주시 애월읍 어림비로 478",
    "type": "체험",
@@ -793,7 +866,8 @@
     "en": "Experience",
     "ja": "体験",
     "zh": "体验",
-    "es": "Experiencia"
+    "es": "Experiencia",
+    "pt": "Experiência"
    },
    "indoor": "실내",
    "suited_for": [
@@ -810,14 +884,16 @@
     "en": "An immersive media-art hall where video and music fill the entire exhibition rooms.",
     "ja": "大きな展示室全体に映像と音楽が広がる没入型メディアアートの展示館です。",
     "zh": "影像与音乐铺满整个展厅的沉浸式媒体艺术馆。",
-    "es": "Una sala de arte multimedia inmersivo donde vídeo y música llenan todas las salas."
+    "es": "Una sala de arte multimedia inmersivo donde vídeo y música llenan todas las salas.",
+    "pt": "Um espaço de arte multimídia imersiva onde vídeo e música preenchem todas as salas."
    },
    "tip": {
     "ko": "비 오는 날 실내에서 시간을 보내기 편한 곳입니다.",
     "en": "A handy place to spend time indoors on a rainy day.",
     "ja": "雨の日に屋内で過ごしやすい場所です。",
     "zh": "雨天在室内度过时间很方便的地方。",
-    "es": "Un lugar cómodo para pasar un rato bajo techo en un día de lluvia."
+    "es": "Un lugar cómodo para pasar un rato bajo techo en un día de lluvia.",
+    "pt": "Um lugar confortável para passar um tempo coberto em dia de chuva."
    },
    "official_site": "https://kr.artemuseum.com"
   },
@@ -828,7 +904,8 @@
     "en": "Kim Tschang-Yeul Art Museum",
     "ja": "済州道立 キム・チャンヨル美術館",
     "zh": "济州道立金昌烈美术馆",
-    "es": "Museo de Arte Kim Tschang-Yeul"
+    "es": "Museo de Arte Kim Tschang-Yeul",
+    "pt": "Museu de Arte Kim Tschang-Yeul"
    },
    "address": "제주특별자치도 제주시 한림읍 용금로 883-5",
    "type": "미술관",
@@ -837,7 +914,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -853,14 +931,16 @@
     "en": "A provincial museum of works by Kim Tschang-Yeul, known for his water-drop paintings.",
     "ja": "水滴の絵で知られるキム・チャンヨル作家の作品を集めた道立美術館です。",
     "zh": "收藏以水滴画闻名的金昌烈作品的道立美术馆。",
-    "es": "Un museo provincial con obras de Kim Tschang-Yeul, conocido por sus pinturas de gotas de agua."
+    "es": "Un museo provincial con obras de Kim Tschang-Yeul, conocido por sus pinturas de gotas de agua.",
+    "pt": "Um museu provincial com obras de Kim Tschang-Yeul, conhecido por suas pinturas de gotas de água."
    },
    "tip": {
     "ko": "작품 수가 많지 않아 한 시간 안팎으로 보기 알맞습니다.",
     "en": "A modest collection that suits about an hour.",
     "ja": "作品数は多くなく、1時間前後で見るのにちょうどいいです。",
     "zh": "作品数量不多，一小时左右参观刚好。",
-    "es": "La colección es pequeña y se ve bien en una hora aproximadamente."
+    "es": "La colección es pequeña y se ve bien en una hora aproximadamente.",
+    "pt": "O acervo é pequeno e dá para ver em cerca de uma hora."
    },
    "official_site": "https://kimtschang-yeul.jeju.go.kr"
   },
@@ -871,7 +951,8 @@
     "en": "Jeju Chusa Hall",
     "ja": "済州秋史館",
     "zh": "济州秋史馆",
-    "es": "Sala Chusa de Jeju"
+    "es": "Sala Chusa de Jeju",
+    "pt": "Salão Chusa de Jeju"
    },
    "address": "제주특별자치도 서귀포시 대정읍 추사로 44",
    "type": "박물관",
@@ -880,7 +961,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "실내",
    "suited_for": [
@@ -897,14 +979,16 @@
     "en": "An exhibition hall on scholar Kim Jeong-hui's exile in Jeju and his calligraphy.",
     "ja": "朝鮮後期の学者キム・ジョンヒの済州での流刑生活と書を紹介する展示館です。",
     "zh": "介绍朝鲜后期学者金正喜在济州流放生活及其书法的展馆。",
-    "es": "Una sala sobre el exilio del erudito Kim Jeong-hui en Jeju y su caligrafía."
+    "es": "Una sala sobre el exilio del erudito Kim Jeong-hui en Jeju y su caligrafía.",
+    "pt": "Um espaço sobre o exílio do erudito Kim Jeong-hui em Jeju e sua caligrafia."
    },
    "tip": {
     "ko": "건물 모양도 눈여겨보면 더 재미있습니다.",
     "en": "The shape of the building is worth a look too.",
     "ja": "建物の形にも注目するとより楽しめます。",
     "zh": "留意建筑造型会更有趣。",
-    "es": "La forma del edificio también merece una mirada."
+    "es": "La forma del edificio también merece una mirada.",
+    "pt": "O formato do edifício também merece um olhar."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%A0%9C%EC%A3%BC%20%EC%B6%94%EC%82%AC%EA%B4%80"
   },
@@ -915,7 +999,8 @@
     "en": "Woljeong Museum of Art",
     "ja": "ワルジョン美術館",
     "zh": "瓦尔钟美术馆",
-    "es": "Museo de Arte Woljeong"
+    "es": "Museo de Arte Woljeong",
+    "pt": "Museu de Arte Woljeong"
    },
    "address": "제주특별자치도 서귀포시 칠십리로214번길 30",
    "type": "미술관",
@@ -924,7 +1009,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -940,14 +1026,16 @@
     "en": "A museum of works by Lee Wal-jong, who paints Jeju life in bright colors.",
     "ja": "済州の暮らしを明るい色で描くイ・ワルジョン作家の作品が見られる美術館です。",
     "zh": "可欣赏以明亮色彩描绘济州生活的李曰钟作品的美术馆。",
-    "es": "Un museo con obras de Lee Wal-jong, que pinta la vida de Jeju en colores vivos."
+    "es": "Un museo con obras de Lee Wal-jong, que pinta la vida de Jeju en colores vivos.",
+    "pt": "Um museu com obras de Lee Wal-jong, que retrata a vida em Jeju em cores vivas."
    },
    "tip": {
     "ko": "밝은 색감 덕에 흐린 날에도 기분 전환이 됩니다.",
     "en": "The bright colors lift the mood even on gloomy days.",
     "ja": "明るい色づかいで、曇りの日も気分転換になります。",
     "zh": "明亮的色彩让阴天也能换个心情。",
-    "es": "Sus colores vivos animan incluso los días grises."
+    "es": "Sus colores vivos animan incluso los días grises.",
+    "pt": "Suas cores vivas alegram até os dias cinzentos."
    },
    "official_site": "http://walartmuseum.or.kr/"
   },
@@ -958,7 +1046,8 @@
     "en": "Citrus Museum",
     "ja": "西帰浦みかん博物館",
     "zh": "西归浦柑橘博物馆",
-    "es": "Museo de los Cítricos de Seogwipo"
+    "es": "Museo de los Cítricos de Seogwipo",
+    "pt": "Museu dos Cítricos de Seogwipo"
    },
    "address": "제주특별자치도 서귀포시 효돈순환로 441",
    "type": "박물관",
@@ -967,7 +1056,8 @@
     "en": "Museum",
     "ja": "博物館",
     "zh": "博物馆",
-    "es": "Museo"
+    "es": "Museo",
+    "pt": "Museu"
    },
    "indoor": "반실내",
    "suited_for": [
@@ -983,14 +1073,16 @@
     "en": "A museum on the history and varieties of Jeju citrus, with exhibits and hands-on activities.",
     "ja": "済州みかんの歴史や品種を、展示と体験で学べる博物館です。",
     "zh": "通过展览和体验了解济州柑橘历史与品种的博物馆。",
-    "es": "Un museo sobre la historia y las variedades de los cítricos de Jeju, con exposiciones y actividades."
+    "es": "Un museo sobre la historia y las variedades de los cítricos de Jeju, con exposiciones y actividades.",
+    "pt": "Um museu sobre a história e as variedades dos cítricos de Jeju, com exposições e atividades."
    },
    "tip": {
     "ko": "아이와 함께 가면 체험 위주로 보기 좋습니다.",
     "en": "With children, it works well as a hands-on stop.",
     "ja": "お子さま連れなら体験中心に楽しめます。",
     "zh": "带孩子同行时适合以体验为主。",
-    "es": "Con niños funciona bien como parada de actividades."
+    "es": "Con niños funciona bien como parada de actividades.",
+    "pt": "Com crianças, funciona bem como parada de atividades."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80"
   },
@@ -1001,7 +1093,8 @@
     "en": "Kidang Art Museum",
     "ja": "キダン美術館",
     "zh": "基堂美术馆",
-    "es": "Museo de Arte Kidang"
+    "es": "Museo de Arte Kidang",
+    "pt": "Museu de Arte Kidang"
    },
    "address": "제주특별자치도 서귀포시 남성중로153번길 15",
    "type": "미술관",
@@ -1010,7 +1103,8 @@
     "en": "Art museum",
     "ja": "美術館",
     "zh": "美术馆",
-    "es": "Museo de arte"
+    "es": "Museo de arte",
+    "pt": "Museu de arte"
    },
    "indoor": "실내",
    "suited_for": [
@@ -1026,14 +1120,16 @@
     "en": "A city art museum in Seogwipo showing works by Jeju artists and special exhibitions.",
     "ja": "西帰浦市内で済州の作家の作品や企画展が見られる市立美術館です。",
     "zh": "可在西归浦市区欣赏济州艺术家作品与企划展的市立美术馆。",
-    "es": "Un museo municipal en Seogwipo con obras de artistas de Jeju y exposiciones temporales."
+    "es": "Un museo municipal en Seogwipo con obras de artistas de Jeju y exposiciones temporales.",
+    "pt": "Um museu municipal em Seogwipo com obras de artistas de Jeju e exposições temporárias."
    },
    "tip": {
     "ko": "이중섭미술관과 같은 동네라 이어서 보기 편합니다.",
     "en": "It's in the same area as the Lee Jung-seob Museum, so they pair easily.",
     "ja": "イ・ジュンソプ美術館と同じエリアなので続けて回れます。",
     "zh": "与李仲燮美术馆在同一区域，方便接着参观。",
-    "es": "Está en la misma zona que el Museo Lee Jung-seob y se combinan fácilmente."
+    "es": "Está en la misma zona que el Museo Lee Jung-seob y se combinan fácilmente.",
+    "pt": "Fica na mesma região do Museu Lee Jung-seob e os dois combinam fácil."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EA%B8%B0%EB%8B%B9%EB%AF%B8%EC%88%A0%EA%B4%80"
   },
@@ -1044,7 +1140,8 @@
     "en": "Yeomiji Botanical Garden",
     "ja": "ヨミジ植物園",
     "zh": "如美地植物园",
-    "es": "Jardín Botánico Yeomiji"
+    "es": "Jardín Botánico Yeomiji",
+    "pt": "Jardim Botânico Yeomiji"
    },
    "address": "제주특별자치도 서귀포시 중문관광로 93",
    "type": "식물원",
@@ -1053,7 +1150,8 @@
     "en": "Botanical garden",
     "ja": "植物園",
     "zh": "植物园",
-    "es": "Jardín botánico"
+    "es": "Jardín botánico",
+    "pt": "Jardim botânico"
    },
    "indoor": "반실내",
    "suited_for": [
@@ -1070,14 +1168,16 @@
     "en": "A botanical garden with tropical and subtropical plants inside a large glass greenhouse.",
     "ja": "大きなガラス温室で熱帯・亜熱帯の植物が見られる植物園です。",
     "zh": "可在大型玻璃温室内观赏热带与亚热带植物的植物园。",
-    "es": "Un jardín botánico con plantas tropicales y subtropicales dentro de un gran invernadero de cristal."
+    "es": "Un jardín botánico con plantas tropicales y subtropicales dentro de un gran invernadero de cristal.",
+    "pt": "Um jardim botânico com plantas tropicais e subtropicais dentro de uma grande estufa de vidro."
    },
    "tip": {
     "ko": "실내 온실 위주로 보면 비 오는 날에도 부담이 적습니다.",
     "en": "Focusing on the indoor greenhouse keeps a rainy visit easy.",
     "ja": "屋内の温室を中心に見れば、雨の日も負担が少ないです。",
     "zh": "以室内温室为主参观，雨天也不吃力。",
-    "es": "Si te centras en el invernadero, la visita bajo la lluvia es llevadera."
+    "es": "Si te centras en el invernadero, la visita bajo la lluvia es llevadera.",
+    "pt": "Se você focar na estufa, a visita na chuva é tranquila."
    },
    "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%97%AC%EB%AF%B8%EC%A7%80%EC%8B%9D%EB%AC%BC%EC%9B%90"
   }
