@@ -1390,7 +1390,7 @@ applyLang();
       if(!sysCache){const r=await fetch('prompts/chat-prompt.md');if(!r.ok)throw 0;const t=await r.text();const p=t.split(/^----\s*$/m);sysCache=(p.length>=3?p[1]:t).trim()}
       const ctrl=window.AbortController?new AbortController():null; const tm=ctrl?setTimeout(()=>ctrl.abort(),c.timeoutMs||120000):null;
       const r=await fetch(c.endpoint,{method:'POST',headers:{'Content-Type':'application/json'},signal:ctrl?ctrl.signal:undefined,
-        body:JSON.stringify({system:sysCache,model:c.model||'',input:{task:'chat',data_file:'places.json',question:q,history:history.slice(-6)}})});
+        body:JSON.stringify({system:sysCache,model:c.model||'',input:{task:'chat',language:state.lang,data_file:'places.json',question:q,history:history.slice(-6)}})});
       clearTimeout(tm); if(!r.ok) throw 0;
       return parse(await r.json())||tx('fail');
     }catch(e){return tx('fail')}
