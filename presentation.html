@@ -77,7 +77,7 @@ a{color:var(--sea)}
     <div class="card sea"><h4>2. 누구를 위해</h4><p>설문 50건과 페르소나, 외국인 보조 타깃</p></div>
     <div class="card sea"><h4>3. 무엇을 만드나</h4><p>기능 우선순위와 '꼭 필요' 3개</p></div>
     <div class="card sea"><h4>4. 어떻게 보이나</h4><p>메뉴 구조, 이용 흐름, 화면 5개</p></div>
-    <div class="card sea"><h4>5. 어떻게 만드나</h4><p>AI 설계, 장소 13곳</p></div>
+    <div class="card sea"><h4>5. 어떻게 만드나</h4><p>AI 설계, 장소 25곳</p></div>
     <div class="card tang"><h4>6. 만든 것</h4><p>프로토타입 시연과 링크</p></div>
   </div>
 </section>
@@ -108,7 +108,7 @@ a{color:var(--sea)}
   <div class="grid g3">
     <div class="card sea"><h4>조건 선택형</h4><p>글을 쓰지 않아도 버튼 선택만으로 결과가 나옵니다.</p></div>
     <div class="card sea"><h4>코스 단위 결과</h4><p>장소 나열이 아니라 시간대별 순서로 보여 줍니다. 설문에서 가장 마음에 든 점 1위(32%)였습니다.</p></div>
-    <div class="card sea"><h4>큐레이션 기반</h4><p>먼저 정리해 둔 실내 장소 13곳 안에서만 추천해 오답을 막습니다.</p></div>
+    <div class="card sea"><h4>큐레이션 기반</h4><p>먼저 정리해 둔 실내 장소 25곳 안에서만 추천해 오답을 막습니다.</p></div>
   </div>
   <p class="muted" style="margin-top:22px;font-size:18px">콘셉트: 제주 토박이 친구가 "오늘은 이쪽으로 가보게" 하고 알려주는 말투와 톤</p>
 </section>
@@ -254,44 +254,55 @@ a{color:var(--sea)}
 
 <section class="slide">
   <div class="kicker">5. 어떻게 만드나 · 장소 데이터</div>
-  <h2>장소는 먼저 실내 후보 13곳만 정리해 두었습니다</h2>
+  <h2>장소는 실내 25곳을 정리해 두었습니다 (처음 13곳에서 늘림)</h2>
   <div class="grid g4" style="gap:12px">
-    <div class="card"><span class="tag">제주시</span><p>국립제주박물관<br>제주도립미술관<br>제주4·3평화기념관<br>넥슨컴퓨터박물관<br>동문시장</p></div>
-    <div class="card"><span class="tag">서쪽</span><p>본태박물관<br>제주현대미술관<br>항공우주박물관<br>오설록 티뮤지엄</p></div>
-    <div class="card"><span class="tag">동쪽</span><p>아쿠아플라넷 제주</p></div>
-    <div class="card"><span class="tag">서귀포</span><p>이중섭미술관<br>테디베어뮤지엄<br>서귀포매일올레시장</p></div>
+    <div class="card"><span class="tag">제주시 7</span><p>국립제주박물관<br>제주도립미술관<br>제주4·3평화기념관<br>넥슨컴퓨터박물관<br>동문시장<br>제주민속자연사박물관<br>아라리오뮤지엄 탑동시네마</p></div>
+    <div class="card"><span class="tag">서쪽 7</span><p>본태박물관<br>제주현대미술관<br>항공우주박물관<br>오설록 티뮤지엄<br>아르떼뮤지엄 제주<br>제주도립 김창열미술관<br>제주 추사관</p></div>
+    <div class="card"><span class="tag">동쪽 4</span><p>아쿠아플라넷 제주<br>제주해녀박물관<br>제주 세계자연유산센터<br>빛의 벙커</p></div>
+    <div class="card"><span class="tag">서귀포 7</span><p>이중섭미술관<br>테디베어뮤지엄<br>서귀포매일올레시장<br>왈종미술관<br>서귀포 감귤박물관<br>기당미술관<br>여미지식물원</p></div>
   </div>
-  <p style="margin-top:20px;font-size:19px">필드: 장소명, 유형, 실내 여부, 적합 동행, 소요시간, 지역, 로컬 팁, 영문 장소명, 한글 주소</p>
-  <div class="card tang" style="margin-top:14px"><h4>맑음을 선택한 경우</h4><p>비 오는 날 중심의 13곳으로 시작하고, 맑음을 고른 경우에는 선택지(옵션)를 조금씩 더 추가해 나갈 수 있습니다.</p></div>
-  <p class="muted" style="font-size:17px;margin-top:8px">영업 여부·가격처럼 변하는 정보는 넣지 않고, 영업시간은 공식 사이트 링크로 연결합니다. 소요시간·팁·주소는 샘플이며 영문 소개는 AI 번역 초안입니다.</p>
+  <p style="margin-top:20px;font-size:19px">필드: 장소명, 유형, 실내 여부, 적합 동행, 소요시간, 지역, 로컬 팁, 6개 언어 이름·소개, 한글 주소</p>
+  <div class="card tang" style="margin-top:14px"><h4>맑음을 선택한 경우</h4><p>비 오는 날 중심의 실내 장소로 시작하고, 맑음을 고른 경우에는 선택지(옵션)를 조금씩 더 추가해 나갈 수 있습니다.</p></div>
+  <p class="muted" style="font-size:17px;margin-top:8px">영업 여부·가격처럼 변하는 정보는 넣지 않고, 영업시간은 공식 사이트나 지도 링크로 연결합니다. 소요시간·팁·주소는 샘플이며 번역은 AI 초안입니다.</p>
 </section>
 
 <section class="slide">
   <div class="kicker">6. 만든 것 · 프로토타입</div>
-  <h2>직접 눌러 볼 수 있는 모바일 웹 프로토타입</h2>
+  <h2>직접 눌러 볼 수 있는 모바일 웹 앱</h2>
   <div class="row">
-    <div class="phone"><iframe src="prototype/index.html" title="prototype" loading="lazy"></iframe></div>
+    <div class="phone"><iframe src="app/index.html" title="app" loading="lazy"></iframe></div>
     <div style="flex:1">
       <ul style="font-size:20px">
         <li>동행·날씨(복수)·시간·이동수단(렌터카/버스·도보/택시) 선택</li>
         <li><b>걷기 적게</b> 스위치 (커플이면 자동 켜짐)</li>
         <li>시간대별 코스 카드: 소개, 로컬 팁, 카카오맵, <b>영업시간 확인</b> 링크</li>
-        <li><b>5개 언어</b> 전환 (한·영·일·중·스페인어), 장소명 병기</li>
+        <li><b>6개 언어</b> 드롭다운 (한·영·일·중·스페인·포르투갈어), 처음엔 한국어, 서비스 이름도 언어별로 바뀜</li>
         <li><b>공유</b> 화면: 휴대폰 공유창, 텍스트 복사</li>
         <li><b>택시 기사님께 보여주기</b>: 한글 주소 큰 글씨</li>
-        <li>더 한적하게 · 아이 동반 · 다른 코스 재추천</li>
+        <li>더 한적하게 · 아이 동반 · 다른 코스 재추천, 닫은 곳 대체, 말로 코스 고치기</li>
         <li>로딩 15초 안내, 실패 시 다시 시도</li>
       </ul>
-      <p class="muted" style="font-size:16px;margin-top:10px">지금은 규칙 기반 추천이며, AI 연동은 다음 단계입니다.</p>
+      <p class="muted" style="font-size:16px;margin-top:10px">기본은 규칙 추천이고, AI 연결 자리와 검사까지 만들었습니다. 실제 AI 연결은 다음 단계입니다.</p>
     </div>
   </div>
 </section>
 
 <section class="slide">
+  <div class="kicker">6. 만든 것 · 이후 더한 것</div>
+  <h2>챗봇, 비 오는 분위기, 6개 언어, 인터넷 주소를 더했습니다</h2>
+  <div class="grid g2">
+    <div class="card sea"><h4>챗봇 (에이전트 방식)</h4><p>장소 정보는 데이터로 바로 답합니다. 코스를 부탁하면 시간·동행·이동수단 중 모르는 것을 한두 개씩 묻고, 조건이 모이면 25곳 안에서만 순서와 이유를 정합니다. 데이터에 없는 정보(영업시간·가격)는 "정보에 없다"고 답하고, 맞는 곳이 없으면 솔직히 말한 뒤 가까운 대안을 알립니다. 버튼은 말풍선 아이콘만 둡니다.</p></div>
+    <div class="card tang"><h4>비 오는 제주 분위기</h4><p>굵은 빗줄기와 한라산·돌담·돌하르방·감귤나무·우산 쓴 아이가 있는 게임 배경 같은 장면을 맨 위에 둡니다. 질문은 카드로 나누고, 선택 버튼은 같은 선 아이콘으로 통일했으며, 글자는 키웠습니다. 결과 화면의 버튼은 아이콘 타일로 줄이고, 택시 화면의 한 마디는 접어 두었습니다.</p></div>
+    <div class="card"><h4>6개 언어</h4><p>포르투갈어(브라질)를 더해 화면, 장소 25곳, 택시 문장, 챗봇을 모두 옮겼습니다. 번역은 AI 초안이라 원어민 검수가 필요합니다.</p></div>
+    <div class="card"><h4>인터넷 주소와 링크 정리</h4><p>GitHub Pages와 Vercel 두 곳에 올려 주소로 누구나 열 수 있습니다. 열리지 않던 비짓제주 검색 링크 8곳은 공식 페이지나 지도 검색으로 바꿨습니다. 키와 비밀번호는 저장소에 올리지 않았음을 확인했습니다.</p></div>
+  </div>
+</section>
+
+<section class="slide">
   <div class="kicker">6. 만든 것 · 화면 미리보기</div>
-  <h2>프로토타입 실제 화면</h2>
+  <h2>처음 프로토타입의 실제 화면</h2>
   <div style="display:flex;gap:22px;justify-content:center;margin-top:6px"><figure style="text-align:center"><img src="images/proto-main.png" alt="1 메인 · 조건 선택" style="width:205px;height:385px;object-fit:cover;object-position:top;border:6px solid #1d2a30;border-radius:22px;background:#fff"><figcaption style="font-size:15px;font-weight:700;margin-top:8px;color:var(--sea-dark)">1 메인 · 조건 선택</figcaption></figure><figure style="text-align:center"><img src="images/proto-result-ko.png" alt="3 결과 · 한국어" style="width:205px;height:385px;object-fit:cover;object-position:top;border:6px solid #1d2a30;border-radius:22px;background:#fff"><figcaption style="font-size:15px;font-weight:700;margin-top:8px;color:var(--sea-dark)">3 결과 · 한국어</figcaption></figure><figure style="text-align:center"><img src="images/proto-result-en.png" alt="3 결과 · English" style="width:205px;height:385px;object-fit:cover;object-position:top;border:6px solid #1d2a30;border-radius:22px;background:#fff"><figcaption style="font-size:15px;font-weight:700;margin-top:8px;color:var(--sea-dark)">3 결과 · English</figcaption></figure><figure style="text-align:center"><img src="images/proto-share.png" alt="4 공유" style="width:205px;height:385px;object-fit:cover;object-position:top;border:6px solid #1d2a30;border-radius:22px;background:#fff"><figcaption style="font-size:15px;font-weight:700;margin-top:8px;color:var(--sea-dark)">4 공유</figcaption></figure><figure style="text-align:center"><img src="images/proto-taxi.png" alt="5 택시 기사님께" style="width:205px;height:385px;object-fit:cover;object-position:top;border:6px solid #1d2a30;border-radius:22px;background:#fff"><figcaption style="font-size:15px;font-weight:700;margin-top:8px;color:var(--sea-dark)">5 택시 기사님께</figcaption></figure></div>
-  <p class="muted" style="margin-top:12px;font-size:17px;text-align:center">같은 결과 화면이 English로도 나옵니다(장소명은 영문과 한글 병기). 택시 화면의 주소는 샘플입니다.</p>
+  <p class="muted" style="margin-top:12px;font-size:17px;text-align:center">같은 결과 화면이 English로도 나옵니다(장소명은 영문과 한글 병기). 택시 화면의 주소는 샘플입니다. 지금 앱의 디자인은 위 슬라이드의 비 오는 장면과 아이콘 버튼으로 바뀌었습니다.</p>
 </section>
 
 <section class="slide">
@@ -299,9 +310,9 @@ a{color:var(--sea)}
   <h2>정한 것과 남은 것</h2>
   <div class="grid g2">
     <div class="card sea"><h4>정한 것</h4>
-      <ul><li>핵심 페르소나는 서연, '꼭 필요'는 3개</li><li>화면 3개 흐름형(구성 A) + 외국인 기능은 화면 안에 추가</li><li>외국인 기능을 개발 범위에 포함, 지도는 카카오맵</li><li>장소는 먼저 13곳만 정리, 맑음 옵션은 이후 조금씩 확장</li></ul></div>
+      <ul><li>핵심 페르소나는 서연, '꼭 필요'는 3개</li><li>화면 3개 흐름형(구성 A) + 외국인 기능은 화면 안에 추가</li><li>외국인 기능을 개발 범위에 포함, 지도는 카카오맵</li><li>장소는 25곳으로 늘림, 맑음 옵션은 이후 조금씩 확장</li><li>챗봇은 에이전트 방식, 언어는 6개, 처음 화면은 한국어</li></ul></div>
     <div class="card tang"><h4>남은 것</h4>
-      <ul><li>AI 코스 추천 연결 (지금은 규칙 기반)</li><li>카카오맵 웹 링크의 영어 지원 확인</li><li>장소 주소·영업정보 확인</li><li>5번 화면을 화면/팝업으로 결정</li></ul></div>
+      <ul><li>실제 AI 연결(키를 숨기는 중계 서버, 지금은 규칙 기반)</li><li>카카오맵 웹 링크의 영어 지원 확인</li><li>장소 주소·영업정보 확인, 번역 원어민 검수</li><li>5번 화면을 화면/팝업으로 결정</li></ul></div>
   </div>
   <p class="muted" style="margin-top:18px;font-size:17px">설문은 AI가 만든 가상 응답 50건이라, 실제 사용자 검증이 필요합니다.</p>
 </section>
@@ -309,7 +320,9 @@ a{color:var(--sea)}
 <section class="slide dark" style="justify-content:center">
   <div class="kicker">링크</div><h2>직접 확인하기</h2>
   <div class="links">
-    <a href="prototype/index.html" style="color:#fff">▶ 프로토타입 (prototype/)</a>
+    <a href="https://jeju-rainy-day-guide.vercel.app/" style="color:#fff">▶ 서비스 (Vercel)</a>
+    <a href="https://jayeongoh515.github.io/jeju-rainy-day-guide/" style="color:#fff">▶ 서비스 (GitHub Pages)</a>
+    <a href="prototype/index.html" style="color:#fff">▶ 처음 프로토타입 (prototype/)</a>
     <a href="flow.html" style="color:#fff">▶ 메뉴 구조도 · 이용 흐름도 · 외국인 점검 (flow.html)</a>
     <a href="report.html" style="color:#fff">▶ 설문 리포트 (report.html)</a>
     <a href="https://github.com/jayeongoh515/jeju-rainy-day-guide" style="color:#fff">▶ GitHub 저장소</a>
