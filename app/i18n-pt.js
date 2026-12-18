@@ -17,7 +17,7 @@ const PT_I18N = {
  empty:"Nenhum local corresponde. Tente mudar o clima ou o grupo.",
  b_quiet:"Mais tranquilo",b_kids:"Com crianças",b_again:"Outro roteiro",b_share:"Compartilhar",b_taxi:"Mostrar ao taxista",
  tip:"Dica local",map:"Abrir no KakaoMap",
- site_o:"Ver horários (site oficial)",site_t:"Ver horários (info turística)",
+ site_o:"Ver horários (site oficial)",site_t:"Ver horários (info do mapa)",
  kakao:"Dica do KakaoMap: no app, vá em Configurações → Idioma → English para ver em inglês.",
  car:"↓ Cerca de {n} min de carro",taxi:"↓ Cerca de {n} min de táxi",walkm:"↓ Cerca de {n} min",
  dur:"~{n} h",

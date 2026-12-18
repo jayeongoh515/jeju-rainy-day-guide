@@ -236,7 +236,7 @@
     "es": "Buen sitio para un recorrido de tentempiés cuando te dé hambre.",
     "pt": "Bom lugar para provar petiscos quando bater a fome."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EB%8F%99%EB%AC%B8%EC%8B%9C%EC%9E%A5"
+   "official_site": "https://map.naver.com/p/search/%EB%8F%99%EB%AC%B8%EC%8B%9C%EC%9E%A5"
   },
   {
    "name": "본태박물관",
@@ -609,7 +609,7 @@
     "es": "Fácil de encajar como parada para comer o picar algo.",
     "pt": "Fácil de encaixar como parada para comer ou beliscar algo."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5"
+   "official_site": "https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%EB%A7%A4%EC%9D%BC%EC%98%AC%EB%A0%88%EC%8B%9C%EC%9E%A5"
   },
   {
    "name": "제주해녀박물관",
@@ -705,7 +705,7 @@
     "es": "Buena primera parada para conocer la naturaleza de Jeju.",
     "pt": "Boa primeira parada para conhecer a natureza de Jeju."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%A0%9C%EC%A3%BC%20%EC%84%B8%EA%B3%84%EC%9E%90%EC%97%B0%EC%9C%A0%EC%82%B0%EC%84%BC%ED%84%B0"
+   "official_site": "https://map.naver.com/p/search/%EC%A0%9C%EC%A3%BC%20%EC%84%B8%EA%B3%84%EC%9E%90%EC%97%B0%EC%9C%A0%EC%82%B0%EC%84%BC%ED%84%B0"
   },
   {
    "name": "빛의 벙커",
@@ -847,7 +847,7 @@
     "es": "El propio edificio ya merece la visita y queda bien en fotos.",
     "pt": "O próprio prédio já vale a visita e rende boas fotos."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EB%AE%A4%EC%A7%80%EC%97%84%20%ED%83%91%EB%8F%99%EC%8B%9C%EB%84%A4%EB%A7%88"
+   "official_site": "https://map.naver.com/p/search/%EC%95%84%EB%9D%BC%EB%A6%AC%EC%98%A4%EB%AE%A4%EC%A7%80%EC%97%84%20%ED%83%91%EB%8F%99%EC%8B%9C%EB%84%A4%EB%A7%88"
   },
   {
    "name": "아르떼뮤지엄 제주",
@@ -990,7 +990,7 @@
     "es": "La forma del edificio también merece una mirada.",
     "pt": "O formato do edifício também merece um olhar."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%A0%9C%EC%A3%BC%20%EC%B6%94%EC%82%AC%EA%B4%80"
+   "official_site": "https://www.jeju.go.kr/chusa/index.htm"
   },
   {
    "name": "왈종미술관",
@@ -1084,7 +1084,7 @@
     "es": "Con niños funciona bien como parada de actividades.",
     "pt": "Com crianças, funciona bem como parada de atividades."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%84%9C%EA%B7%80%ED%8F%AC%20%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80"
+   "official_site": "https://map.naver.com/p/search/%EC%84%9C%EA%B7%80%ED%8F%AC%20%EA%B0%90%EA%B7%A4%EB%B0%95%EB%AC%BC%EA%B4%80"
   },
   {
    "name": "기당미술관",
@@ -1131,7 +1131,7 @@
     "es": "Está en la misma zona que el Museo Lee Jung-seob y se combinan fácilmente.",
     "pt": "Fica na mesma região do Museu Lee Jung-seob e os dois combinam fácil."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EA%B8%B0%EB%8B%B9%EB%AF%B8%EC%88%A0%EA%B4%80"
+   "official_site": "https://culture.seogwipo.go.kr/gidang/index.htm"
   },
   {
    "name": "여미지식물원",
@@ -1179,7 +1179,7 @@
     "es": "Si te centras en el invernadero, la visita bajo la lluvia es llevadera.",
     "pt": "Se você focar na estufa, a visita na chuva é tranquila."
    },
-   "official_site": "https://www.visitjeju.net/kr/search/result?q=%EC%97%AC%EB%AF%B8%EC%A7%80%EC%8B%9D%EB%AC%BC%EC%9B%90"
+   "official_site": "https://map.naver.com/p/search/%EC%97%AC%EB%AF%B8%EC%A7%80%EC%8B%9D%EB%AC%BC%EC%9B%90"
   }
  ]
 }
