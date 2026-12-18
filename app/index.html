@@ -271,6 +271,27 @@ header h1{font-size:23px}
 header .mark{width:38px;height:38px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath d='M12 24a6 6 0 0 1-.6-12A8.5 8.5 0 0 1 28 10.5 6.5 6.5 0 0 1 28.5 24z' fill='%23fff' stroke='%230e5560' stroke-width='2.2' stroke-linejoin='round'/%3E%3Cg stroke='%231b8a8f' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M14 29l-2 5M21 29l-2 5M28 29l-2 5'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat;box-shadow:none}
 :root[data-wx="sun"] header .mark{width:16px;height:16px;border-radius:50%;background:var(--canola);box-shadow:0 0 0 5px var(--sea-soft)}
 #herosub{display:none}
+/* 글자 크기·아이콘 */
+html{font-size:17px}
+header p,.hero p,.hint,.renote,.nowx,.nowx b,.nowx u,.card .meta,.card .time,.card .ko,.move,.notice,.alt-item .meta,.cmap .cap,.ainote,.aimsg,.gohint,footer,.switch span.d,.lnk,.chat-q .qh,.rtag,.tag{font-size:14.5px}
+.tag,.rtag{padding:5px 12px}
+.card .tip{font-size:15px}.card .ph figcaption{font-size:12px}.aistat,.card .aib{font-size:13px}
+.group h3{font-size:17px}
+#q-wx-h{font-size:14px!important}
+.chip{font-size:16.5px}
+.chips{gap:10px}
+.chip.ic{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:76px;min-height:78px;padding:10px 12px;font-size:15px;font-weight:600;flex:1 1 76px}
+.chip.ic.only{min-width:0;flex:1 1 0;min-height:68px}
+.chip .ci{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip.only .ci{width:34px;height:34px}
+.chip.ic span{line-height:1.25;text-align:center}
+.chip.ic[aria-pressed="true"] .ci{stroke:#fff}
+.btn{font-size:18px}
+.chips[data-key]{display:grid;gap:8px}
+.chips[data-key=who],.chips[data-key=weather]{grid-template-columns:repeat(4,1fr)}
+.chips[data-key=time]{grid-template-columns:repeat(2,1fr)}
+.chips[data-key=move]{grid-template-columns:repeat(3,1fr)}
+.chips[data-key] .chip.ic{min-width:0;padding:10px 4px;font-size:14.5px}
 /* 챗봇 */
 .app{padding-bottom:84px}
 .fab{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
@@ -780,12 +801,29 @@ function updateGo(){
   $('go').classList.toggle('off',off); $('go').setAttribute('aria-disabled',off?'true':'false');
   const h=$('gohint'); h.classList.toggle('on',off); h.textContent=off? T('go_need')+m.map(k=>T('g_'+k)).join(', ') : '';
 }
+const ICON={
+ '혼자':'<circle cx="12" cy="8" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/>',
+ '커플':'<path d="M12 20.5l-7.4-7.3a4.9 4.9 0 1 1 7.4-6.3 4.9 4.9 0 1 1 7.4 6.3z"/>',
+ '가족':'<circle cx="9" cy="7.5" r="3.5"/><path d="M3 21v-1.5A4.5 4.5 0 0 1 7.5 15h3a4.5 4.5 0 0 1 4.5 4.5V21"/><circle cx="18" cy="12" r="2.2"/><path d="M17 21v-2.5a2.5 2.5 0 0 1 2.5-2.5H21"/>',
+ '친구':'<circle cx="8" cy="8" r="3.5"/><path d="M2 21v-1.5A4.5 4.5 0 0 1 6.500 15h3a4.5 4.5 0 0 1 4.500 4.500V21"/><circle cx="17" cy="9" r="3"/><path d="M16.500 15H17.500a4 4 0 0 1 4 4v2"/>',
+ '비':'<path d="M7 16a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 8a4 4 0 0 1 0 8z"/><path d="M9 19l-1 2.500M13 19l-1 2.500M17 19l-1 2.500"/>',
+ '강풍':'<path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/>',
+ '안개':'<path d="M7 14a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 6a4 4 0 0 1 0 8z"/><path d="M5 18h14M8 21.500h8"/>',
+ '맑음':'<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600l1.400 1.400M17 17l1.400 1.400M5.600 18.400L7 17M17 7l1.400-1.400"/>',
+ '반나절':'<circle cx="12" cy="12" r="8.500"/><path d="M12 3.500a8.500 8.500 0 0 1 0 17z" fill="currentColor"/>',
+ '하루':'<circle cx="12" cy="12" r="8.500" fill="currentColor"/>',
+ '렌터카':'<path d="M4 16v-4l2-5h12l2 5v4zM4 12h16"/><circle cx="7.500" cy="16.500" r="1.800"/><circle cx="16.500" cy="16.500" r="1.800"/>',
+ '버스·도보':'<rect x="4" y="3.500" width="16" height="14" rx="2.500"/><path d="M4 11h16M8 21v-3.500M16 21v-3.500"/><circle cx="8" cy="14.500" r=".6"/><circle cx="16" cy="14.500" r=".6"/>',
+ '택시':'<path d="M10 4h4M12 4v2"/><path d="M4 18v-5l2-5h12l2 5v5zM4 13h16"/><circle cx="7.500" cy="17.500" r="1.800"/><circle cx="16.500" cy="17.500" r="1.800"/>'
+};
+const iconSvg=v=>ICON[v]?'<svg class="ci" viewBox="0 0 24 24" aria-hidden="true">'+ICON[v]+'</svg>':'';
 function renderChips(){
   document.querySelectorAll('.chips').forEach(box=>{
     const key=box.dataset.key; box.innerHTML='';
     OPT[key].forEach(([val,labels])=>{
       const b=document.createElement('button');
-      b.className='chip'; b.type='button'; b.textContent=L(labels); b.dataset.v=val;
+      b.className='chip'+(ICON[val]?' ic':'')+(key==='weather'?' only':''); b.type='button'; b.dataset.v=val;
+      if(ICON[val]){ b.innerHTML=iconSvg(val); if(key==='weather'){ b.setAttribute('aria-label',L(labels)); b.title=L(labels); } else { const sp=document.createElement('span'); sp.textContent=L(labels); b.appendChild(sp); } } else b.textContent=L(labels);
       const on = key==='weather' ? state.weather.includes(val) : state[key]===val;
       b.setAttribute('aria-pressed', on?'true':'false');
       b.onclick=()=>{
