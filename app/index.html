@@ -245,7 +245,7 @@ footer{font-size:13px}
 .empty .btn{margin-top:14px}
 .sm{font-size:14px}
 
-/* 코스 도우미(챗봇) */
+/* 챗봇 */
 .app{padding-bottom:84px}
 .fab{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
 .chat{position:fixed;left:50%;bottom:0;width:min(100%,400px);height:min(78vh,640px);z-index:50;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(20,40,45,.3);display:flex;flex-direction:column;transform:translate(-50%,105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
@@ -1319,20 +1319,20 @@ function setWhere(){ if(nowWx){ nowWx.where=T(nowWx.whereKey); renderNowWx(); } 
 applyLang();
 </script>
 <script>
-/* ===== 코스 도우미(챗봇): 질문에 답만 한다. 되묻기·코스 짜기 없음. 지시: prompts/chat-prompt.md, 정보: places.json ===== */
+/* ===== 챗봇: 질문에 답만 한다. 되묻기·코스 짜기 없음. 지시: prompts/chat-prompt.md, 정보: places.json ===== */
 (function(){
   const $c=id=>document.getElementById(id);
   const box=$c('chat'), msgs=$c('chat-m'), form=$c('chat-f'), inp=$c('chat-i'), sendBtn=$c('chat-s'), fab=$c('fab');
   const TX={
     fab:["챗봇","Chatbot","チャットボット","聊天机器人","Chatbot"],
-    title:["코스 도우미","Course helper","コースヘルパー","路线小助手","Ayudante del plan"],
+    title:["챗봇","Chatbot","チャットボット","聊天机器人","Chatbot"],
     close:["닫기","Close","閉じる","关闭","Cerrar"],
     send:["보내기","Send","送信","发送","Enviar"],
     ph:["궁금한 점을 적어 주세요","Type your question","質問を入力","请输入问题","Escribe tu pregunta"],
-    hi:["안녕하세요, 도우미예요. 궁금한 점을 물어보세요.","Hi, I'm the helper. Ask me anything about the places.","こんにちは、ヘルパーです。気になることを聞いてください。","你好，我是小助手。有想了解的请问我。","Hola, soy el ayudante. Pregúntame lo que quieras."],
+    hi:["안녕하세요, 챗봇이에요. 궁금한 점을 물어보세요.","Hi, I'm the chatbot. Ask me anything about the places.","こんにちは、チャットボットです。気になることを聞いてください。","你好，我是聊天机器人。有想了解的请问我。","Hola, soy el chatbot. Pregúntame lo que quieras."],
     wait:["생각하는 중","Thinking","考え中","思考中","Pensando"],
     fail:["지금은 답을 가져오지 못했어요. 잠시 뒤에 다시 물어봐 주세요.","I couldn't get an answer right now. Please try again in a moment.","今は答えを取得できませんでした。しばらくしてからもう一度どうぞ。","暂时无法获取回答，请稍后再试。","Ahora no pude obtener una respuesta. Inténtalo de nuevo en un momento."],
-    off:["도우미가 아직 연결되지 않았어요.","The helper isn't connected yet.","ヘルパーはまだ接続されていません。","小助手尚未连接。","El ayudante aún no está conectado."]
+    off:["챗봇이 아직 연결되지 않았어요.","The chatbot isn't connected yet.","チャットボットはまだ接続されていません。","聊天机器人尚未连接。","El chatbot aún no está conectado."]
   };
   const tx=k=>TX[k][Math.max(0,['ko','en','ja','zh','es'].indexOf(state.lang))]||TX[k][0];
   // 질문 카테고리: 고르면 예시 질문이 나오고, 질문을 누르면 자동으로 보냅니다. [장소 이름(데이터의 키), 질문 5개 언어 ({n}=장소 이름)]
@@ -1370,7 +1370,7 @@ applyLang();
   }
   let history=[], busy=false, greeted=false, sysCache=null;
   const BUB='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="8" cy="10" r="1.4" fill="#fff"/><circle cx="12" cy="10" r="1.4" fill="#fff"/><circle cx="16" cy="10" r="1.4" fill="#fff"/></svg>';
-  function labels(){fab.innerHTML=BUB+'<span>'+tx('fab')+'</span>';fab.setAttribute('aria-label',tx('title')+' · '+tx('fab'));$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
+  function labels(){fab.innerHTML=BUB+'<span>'+tx('fab')+'</span>';fab.setAttribute('aria-label',tx('title'));$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
     if(msgs.firstChild&&msgs.firstChild.dataset.hi==='1') msgs.firstChild.textContent=tx('hi'); renderQ()}
   const add=(text,cls)=>{const d=document.createElement('div');d.className='b '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');
