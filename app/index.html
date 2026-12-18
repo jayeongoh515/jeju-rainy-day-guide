@@ -136,6 +136,11 @@ header p{color:var(--stone)}
 .langbar{position:relative}
 .langic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--basalt);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .langsel{appearance:none;-webkit-appearance:none;width:100%;min-height:44px;padding:8px 38px 8px 44px;font:inherit;font-size:14.5px;color:var(--basalt);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.langsel{flex:1;min-width:0;width:auto}
+.rainbtn{flex:0 0 44px;width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer;padding:0;color:var(--basalt)}
+.rainbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rainbtn[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:#fff}
+.rainbtn:focus-visible{outline:2px solid var(--basalt);outline-offset:2px}
 .langsel:focus-visible{outline:2px solid var(--basalt);outline-offset:2px}
 .btn{border-radius:10px}
 .btn.primary{background:var(--canola);color:var(--basalt)}
@@ -898,6 +903,68 @@ function renderChips(){
   });
 }
 function syncWalk(){ $('walk').setAttribute('aria-checked', walkOn()?'true':'false'); $('walk-d').textContent = T('walk_d') + (state.walk===null && state.who==='커플' ? ' '+T('walk_auto') : ''); }
+/* 빗소리: 파일 없이 브라우저에서 직접 만든 소리(잡음을 걸러 빗소리처럼). 첫 터치에 시작하고, 끄면 기억합니다. */
+const Rain=(function(){
+  let ctx=null,master=null,on=false,wired=false;
+  const KEY='rainSound', VOL=0.45;
+  const LAB=[['빗소리 켜기','빗소리 끄기'],['Turn rain sound on','Turn rain sound off'],['雨音をオンにする','雨音をオフにする'],['开启雨声','关闭雨声'],['Activar sonido de lluvia','Desactivar sonido de lluvia'],['Ativar som de chuva','Desativar som de chuva']];
+  const SRC='audio/rain-veranda.ogg', XF=4; // 실제 녹음(Wikimedia Commons, 퍼블릭 도메인). 끝과 처음을 4초 겹쳐 이어 붙입니다.
+  let sample=null, nextAt=0, ticker=null, fell=false;
+  function generated(){ // 녹음 파일을 못 쓰는 브라우저를 위한 예비 소리
+    if(fell) return; fell=true;
+    const len=ctx.sampleRate*4, buf=ctx.createBuffer(1,len,ctx.sampleRate), d=buf.getChannelData(0);
+    for(let i=0;i<len;i++) d[i]=Math.random()*2-1;
+    const layer=(hp,lp,g,off)=>{
+      const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true;
+      const h=ctx.createBiquadFilter(); h.type='highpass'; h.frequency.value=hp;
+      const l=ctx.createBiquadFilter(); l.type='lowpass'; l.frequency.value=lp;
+      const gn=ctx.createGain(); gn.gain.value=g;
+      src.connect(h); h.connect(l); l.connect(gn); gn.connect(master); src.start(0,off);
+    };
+    layer(1500,7000,0.4,0); layer(350,1400,0.35,1.3); layer(70,260,0.22,2.6);
+  }
+  function schedule(){
+    if(!sample||!ctx||ctx.state!=='running') return;
+    const D=sample.duration;
+    if(nextAt===0) nextAt=ctx.currentTime+0.05;
+    while(nextAt-ctx.currentTime<3){
+      const src=ctx.createBufferSource(); src.buffer=sample;
+      const g=ctx.createGain(), first=(nextAt<ctx.currentTime+0.2&&!src._n&&!schedule.started);
+      schedule.started=true;
+      if(first){ g.gain.setValueAtTime(1,nextAt); } else { g.gain.setValueAtTime(0,nextAt); g.gain.linearRampToValueAtTime(1,nextAt+XF); }
+      g.gain.setValueAtTime(1,nextAt+D-XF); g.gain.linearRampToValueAtTime(0,nextAt+D);
+      src.connect(g); g.connect(tone); src.start(nextAt);
+      nextAt+=D-XF;
+    }
+  }
+  let tone=null;
+  function build(){
+    const AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false;
+    ctx=new AC(); master=ctx.createGain(); master.gain.value=0; master.connect(ctx.destination);
+    tone=ctx.createBiquadFilter(); tone.type='lowpass'; tone.frequency.value=6000; tone.connect(master); // 높은 소리를 살짝 눌러 포근하게
+    fetch(SRC).then(r=>{ if(!r.ok) throw 0; return r.arrayBuffer(); })
+      .then(ab=>new Promise((ok,no)=>ctx.decodeAudioData(ab,ok,no)))
+      .then(buf=>{ sample=buf; schedule(); ticker=setInterval(schedule,1000); })
+      .catch(()=>generated());
+    return true;
+  }
+  function label(){ const b=document.getElementById('rainbtn'); if(!b) return; const i=(typeof IDX!=='undefined'&&IDX[state.lang]!=null)?IDX[state.lang]:0; const t=LAB[i][on?1:0]; b.setAttribute('aria-label',t); b.title=t; b.setAttribute('aria-pressed',on?'true':'false'); b.innerHTML=on?ON_SVG:OFF_SVG; }
+  const ON_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 9.2a4 4 0 0 1 0 5.6"/><path d="M19 6.8a7.4 7.4 0 0 1 0 10.4"/></svg>';
+  const OFF_SVG='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9.5l4 5"/><path d="M21 9.5l-4 5"/></svg>';
+  function start(){ if(!ctx && !build()) return; ctx.resume&&ctx.resume(); on=true; master.gain.setTargetAtTime(VOL,ctx.currentTime,0.5); try{localStorage.setItem(KEY,'on')}catch(e){} label(); }
+  function stop(save){ on=false; if(master) master.gain.setTargetAtTime(0,ctx.currentTime,0.25); if(save!==false){ try{localStorage.setItem(KEY,'off')}catch(e){} } label(); }
+  function toggle(){ on?stop():start(); }
+  function wire(){
+    if(wired) return; wired=true;
+    let saved=null; try{saved=localStorage.getItem(KEY)}catch(e){}
+    if(saved!=='off'){
+      const first=e=>{ if(e.target.closest&&e.target.closest('#rainbtn')) return; document.removeEventListener('pointerdown',first,true); document.removeEventListener('keydown',first,true); if(!on) start(); };
+      document.addEventListener('pointerdown',first,true); document.addEventListener('keydown',first,true);
+    }
+    document.addEventListener('visibilitychange',()=>{ if(!ctx) return; if(document.hidden){ ctx.suspend&&ctx.suspend(); } else if(on){ ctx.resume&&ctx.resume(); } });
+  }
+  return {toggle,label,wire};
+})();
 function renderLangbar(){
   const bar=$('langbar'); bar.innerHTML='';
   const sel=document.createElement('select'); sel.className='langsel'; sel.setAttribute('aria-label','Language');
@@ -906,6 +973,8 @@ function renderLangbar(){
   const ic=document.createElementNS('http://www.w3.org/2000/svg','svg'); ic.setAttribute('viewBox','0 0 24 24'); ic.setAttribute('class','langic'); ic.setAttribute('aria-hidden','true');
   ic.innerHTML='<path d="M4 5h7"/><path d="M9 3v2c0 4.4-2.2 8-5 8"/><path d="M5 9c0 2.1 3 3.9 6.7 4"/><path d="M12 20l4-9 4 9"/><path d="M19.1 18h-6.2"/>';
   bar.appendChild(ic); bar.appendChild(sel);
+  const rb=document.createElement('button'); rb.type='button'; rb.id='rainbtn'; rb.className='rainbtn'; rb.onclick=()=>Rain.toggle();
+  bar.appendChild(rb); Rain.label(); Rain.wire();
 }
 function applyLang(){
   document.documentElement.lang = state.lang;
