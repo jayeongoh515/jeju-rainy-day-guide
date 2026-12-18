@@ -246,7 +246,8 @@ footer{font-size:13px}
 .sm{font-size:14px}
 
 /* 코스 도우미(챗봇) */
-.fab{position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
+.app{padding-bottom:84px}
+.fab{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
 .chat{position:fixed;left:50%;bottom:0;width:min(100%,400px);height:min(78vh,640px);z-index:50;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -8px 24px rgba(20,40,45,.3);display:flex;flex-direction:column;transform:translate(-50%,105%);visibility:hidden;transition:transform .25s ease,visibility .25s}
 .chat.open{transform:translate(-50%,0);visibility:visible}
 .chat-h{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--line);flex:none}
@@ -1323,7 +1324,7 @@ applyLang();
   const $c=id=>document.getElementById(id);
   const box=$c('chat'), msgs=$c('chat-m'), form=$c('chat-f'), inp=$c('chat-i'), sendBtn=$c('chat-s'), fab=$c('fab');
   const TX={
-    fab:["코스 도우미","Helper","ヘルパー","小助手","Ayudante"],
+    fab:["챗봇","Chatbot","チャットボット","聊天机器人","Chatbot"],
     title:["코스 도우미","Course helper","コースヘルパー","路线小助手","Ayudante del plan"],
     close:["닫기","Close","閉じる","关闭","Cerrar"],
     send:["보내기","Send","送信","发送","Enviar"],
@@ -1368,7 +1369,8 @@ applyLang();
     qbox.appendChild(h);qbox.appendChild(row);
   }
   let history=[], busy=false, greeted=false, sysCache=null;
-  function labels(){fab.textContent=tx('fab');$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
+  const BUB='<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9.5L5 21v-4H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><circle cx="8" cy="10" r="1.4" fill="#fff"/><circle cx="12" cy="10" r="1.4" fill="#fff"/><circle cx="16" cy="10" r="1.4" fill="#fff"/></svg>';
+  function labels(){fab.innerHTML=BUB+'<span>'+tx('fab')+'</span>';fab.setAttribute('aria-label',tx('title')+' · '+tx('fab'));$c('chat-t').textContent=tx('title');$c('chat-x').textContent=tx('close');sendBtn.textContent=tx('send');inp.placeholder=tx('ph');box.setAttribute('aria-label',tx('title'));
     if(msgs.firstChild&&msgs.firstChild.dataset.hi==='1') msgs.firstChild.textContent=tx('hi'); renderQ()}
   const add=(text,cls)=>{const d=document.createElement('div');d.className='b '+cls;d.textContent=text;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d};
   function open(){box.classList.add('open');fab.setAttribute('aria-expanded','true');
