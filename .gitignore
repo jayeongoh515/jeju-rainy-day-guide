@@ -31,3 +31,15 @@ test-ai/
 # 제출용 파일은 GitHub에 올리지 않습니다
 *차.txt
 Day*제출*.txt
+
+# ---- 안드로이드 앱: 서명 키와 빌드 결과는 올리지 않습니다 ----
+*.jks
+*.keystore
+keystore.properties
+key.properties
+local.properties
+android/.gradle/
+android/build/
+android/app/build/
+*.apk
+*.aab

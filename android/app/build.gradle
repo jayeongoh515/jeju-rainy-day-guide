@@ -1,0 +1,46 @@
+plugins {
+    id 'com.android.application'
+}
+
+// 서명 정보는 파일에 적지 않고 환경 변수로만 받습니다(GitHub Secrets). 없으면 디버그 서명으로 만듭니다.
+def keystorePath = System.getenv("KEYSTORE_FILE")
+
+android {
+    namespace 'com.jejurainyday.guide'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.jejurainyday.guide"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        // 앱이 보여 줄 배포 주소
+        buildConfigField "String", "HOME_URL", "\"https://jeju-rainy-day-guide.vercel.app/\""
+    }
+
+    buildFeatures { buildConfig true }
+
+    signingConfigs {
+        release {
+            if (keystorePath) {
+                storeFile file(keystorePath)
+                storePassword System.getenv("KEYSTORE_PASSWORD")
+                keyAlias System.getenv("KEY_ALIAS")
+                keyPassword System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePath) { signingConfig signingConfigs.release }
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
