@@ -292,6 +292,25 @@ header p,.hero p,.hint,.renote,.nowx,.nowx b,.nowx u,.card .meta,.card .time,.ca
 .chips[data-key=time]{grid-template-columns:repeat(2,1fr)}
 .chips[data-key=move]{grid-template-columns:repeat(3,1fr)}
 .chips[data-key] .chip.ic{min-width:0;padding:10px 4px;font-size:14.5px}
+/* 결과 화면 정리 */
+.modrow{display:flex;gap:8px;margin:16px 0 4px}
+.modrow .chip{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font-size:15px;background:#fff;border-color:var(--line)}
+.actions{grid-template-columns:repeat(3,1fr)!important;gap:10px!important;margin-top:12px!important}
+.btn.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:80px;padding:10px 4px;font-size:15px}
+.btn.tile.primary{background:var(--sea);color:#fff}
+.btn svg.bi,.chip svg.bi{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.modrow .chip svg.bi{width:22px;height:22px}
+.linkbtn{grid-column:1/-1;background:none;border:0;font:inherit;font-size:15px;font-weight:700;color:var(--sea-dark);text-decoration:underline;padding:12px;min-height:44px;cursor:pointer}
+#rv-hint{display:none}
+.card .alt{border:0!important;background:none!important;color:var(--stone)!important;font-size:14px!important;text-decoration:underline;font-weight:500!important;padding:8px 0!important}
+footer{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer}
+footer.open{display:block}
+details.txbox>summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:48px}
+details.txbox>summary::-webkit-details-marker{display:none}
+details.txbox>summary::after{content:"";width:10px;height:10px;border-right:2px solid var(--stone);border-bottom:2px solid var(--stone);transform:rotate(45deg);margin:0 4px 4px 6px;flex:none}
+details.txbox[open]>summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+details.txbox[open]>summary{margin-bottom:8px}
+.pager .btn,#tx-copy{display:flex;align-items:center;justify-content:center;gap:8px}
 /* 챗봇 */
 .app{padding-bottom:84px}
 .fab{display:flex;align-items:center;gap:6px;position:fixed;right:max(14px,calc(50% - 186px));bottom:20px;z-index:40;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--sea);background:#fff;color:var(--sea-dark,#14525e);font:inherit;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,45,.25)}
@@ -393,13 +412,15 @@ header p,.hero p,.hint,.renote,.nowx,.nowx b,.nowx u,.card .meta,.card .time,.ca
       <button type="button" class="btn ghost" id="rv-go"></button>
       <p class="aimsg" id="rv-msg" role="status"></p>
     </section>
+    <div class="modrow" id="modrow">
+      <button type="button" class="chip" data-mod="quiet" id="b-quiet"></button>
+      <button type="button" class="chip" data-mod="kids" id="b-kids"></button>
+    </div>
     <div class="actions" id="actions">
-      <button class="btn ghost" data-mod="quiet" id="b-quiet"></button>
-      <button class="btn ghost" data-mod="kids" id="b-kids"></button>
-      <button class="btn ghost" data-mod="again" id="b-again"></button>
-      <button class="btn ghost" id="b-taxi"></button>
-      <button class="btn primary wide" id="b-share"></button>
-      <button class="btn ghost wide" id="reset"></button>
+      <button class="btn ghost tile" data-mod="again" id="b-again"></button>
+      <button class="btn ghost tile" id="b-taxi"></button>
+      <button class="btn primary tile" id="b-share"></button>
+      <button type="button" class="linkbtn wide" id="reset"></button>
     </div>
     <p class="renote" id="renote"></p>
   </section>
@@ -425,14 +446,14 @@ header p,.hero p,.hint,.renote,.nowx,.nowx b,.nowx u,.card .meta,.card .time,.ca
       <div class="txsent" id="tx-sent" hidden><div id="tx-ko"></div><div id="tx-mean"></div></div>
       <div class="loc" id="tx-loc"></div>
     </div>
-    <section class="aibox txbox" id="txbox" aria-label="sentence">
-      <div class="aihead"><b id="tx-ai-t"></b><span class="aistat" id="tx-stat"></span></div>
+    <details class="aibox txbox" id="txbox" aria-label="sentence">
+      <summary class="aihead"><b id="tx-ai-t"></b><span class="aistat" id="tx-stat"></span></summary>
       <p class="aihint" id="tx-hint"></p>
       <div class="txchips" id="tx-chips"></div>
       <input type="text" id="tx-note-in" autocomplete="off" maxlength="120">
       <button type="button" class="btn primary" id="tx-go"></button>
       <p class="aimsg" id="tx-msg" role="status"></p>
-    </section>
+    </details>
     <div class="pager">
       <button class="btn ghost" id="tx-prev"></button>
       <button class="btn ghost" id="tx-next"></button>
@@ -1037,7 +1058,7 @@ function render(){
 
   const tl=$('timeline'), lead=$('lead'), hint=$('kakaohint');
   tl.innerHTML='';
-  const emptyRes=!lastCourse.length; $('actions').style.display=emptyRes?'none':''; $('renote').style.display=emptyRes?'none':''; $('reset').style.display=emptyRes?'none':'';
+  const emptyRes=!lastCourse.length; $('actions').style.display=emptyRes?'none':''; $('modrow').style.display=emptyRes?'none':''; $('renote').style.display=emptyRes?'none':''; $('reset').style.display=emptyRes?'none':'';
   renderAiBox(); if(emptyRes) $('aibox').style.display='none';
   const kh=T('kakao'); hint.style.display = kh ? 'block':'none'; hint.textContent=kh;
   renderExtras();
@@ -1476,6 +1497,33 @@ applyLang();
   form.onsubmit=e=>{e.preventDefault(); const v=inp.value; inp.value=''; send(v)};
   labels();
   if(typeof applyLang==='function'){const o=applyLang; window.applyLang=function(){const r=o.apply(this,arguments);labels();return r}}
+})();
+</script>
+
+<script>
+/* 결과·택시 화면 버튼 아이콘(언어를 바꿀 때마다 다시 붙임) */
+(function(){
+  const P={
+   'b-again':'<path d="M20 11a8 8 0 0 0-14.500-4M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.500 4M20 20v-4h-4"/>',
+   'b-taxi':'<path d="M10 4h4M12 4v2"/><path d="M4 18v-5l2-5h12l2 5v5zM4 13h16"/><circle cx="7.500" cy="17.500" r="1.800"/><circle cx="16.500" cy="17.500" r="1.800"/>',
+   'b-share':'<path d="M12 15V3M8 7l4-4 4 4"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/>',
+   'b-quiet':'<path d="M21 12.800A9 9 0 1 1 11.200 3 7 7 0 0 0 21 12.800z"/>',
+   'b-kids':'<circle cx="9" cy="7.500" r="3.500"/><path d="M3 21v-1.500A4.500 4.500 0 0 1 7.500 15h3a4.500 4.500 0 0 1 4.500 4.500V21"/><circle cx="18" cy="12" r="2.200"/><path d="M17 21v-2.500a2.500 2.500 0 0 1 2.500-2.500H21"/>',
+   'tx-prev':'<path d="M15 6l-6 6 6 6"/>','tx-next':'<path d="M9 6l6 6-6 6"/>',
+   'tx-copy':'<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'
+  };
+  function deco(){
+    Object.keys(P).forEach(id=>{
+      const b=document.getElementById(id); if(!b) return;
+      const t=b.querySelector('span')?b.querySelector('span').textContent:b.textContent;
+      const pre=(id==='tx-next')?'':'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">'+P[id]+'</svg>';
+      const post=(id==='tx-next')?'<svg class="bi" viewBox="0 0 24 24" aria-hidden="true">'+P[id]+'</svg>':'';
+      b.textContent=''; if(id==='tx-next'){const sp=document.createElement('span');sp.textContent=t;b.appendChild(sp);b.insertAdjacentHTML('beforeend',post);} else {b.insertAdjacentHTML('beforeend',pre);const sp=document.createElement('span');sp.textContent=t;b.appendChild(sp);}
+    });
+  }
+  const orig=window.applyLang; window.applyLang=function(){ const r=orig.apply(this,arguments); deco(); return r; };
+  deco();
+  document.getElementById('foot').onclick=function(){ this.classList.toggle('open'); };
 })();
 </script>
 </body>
