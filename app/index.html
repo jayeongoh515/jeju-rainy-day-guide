@@ -1383,7 +1383,7 @@ applyLang();
   function parse(raw){ // 서버가 {answer: ...}로 감싸 준다. 안쪽은 {answer:"..."} 또는 글자.
     let a=raw&&raw.answer; if(a&&typeof a==='object') a=a.answer; if(typeof a==='string'&&/^\s*\{/.test(a)){try{a=JSON.parse(a).answer}catch(e){}}
     if(typeof a!=='string') return null; a=a.trim();
-    if(!a||a.length>400) return null; if(/[?？]\s*$/.test(a)) return null; // 되묻는 답은 쓰지 않음
+    if(!a||a.length>600) return null; if(/[?？]\s*$/.test(a)) return null; // 되묻는 답은 쓰지 않음
     return a;
   }
   async function ask(q){
